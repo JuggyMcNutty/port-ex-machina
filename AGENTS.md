@@ -56,8 +56,9 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's port is begun, nothing of the game running on the console yet: the launcher's
-branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
+for. The Xbox 360's engine runs on the console as a dedicated server, its screen on the TV, the
+game not yet drawn there: the launcher's branch `xbox360` holds the port (`ports/xbox360`), the
+engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)
 lists. The launcher's `main` is the original `DeusEx.exe` recreated almost 1:1, and done: the
@@ -117,7 +118,8 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   [xsdk](https://github.com/xenosworks/xsdk)'s toolchain (nxdk is the original Xbox's), its SDL3
   (SDL-xenon) and its Vulkan (vulkan4xenon), each pinned by commit; the engine a title of its
   own first, DXLauncher's title after; the console reached over xbdm; the launcher's branch begun
-  from linux-x86_64, the console tailoring cherry-picked from trimui-smartpro's.
+  from linux-x86_64, the console tailoring cherry-picked from trimui-smartpro's, and its settings
+  cut to what the console can use: none it cannot take or that would hurt it there.
 - **Windows at 10 1903 or newer, x86_64**: the UCRT and a UTF-8 code page; built here by
   llvm-mingw (Clang), pinned as the SDKs are, the C++ runtime and SDL3 linked in, OpenAL Soft
   beside the engine as `OpenAL32.dll` (LGPL); proven under Proton's wine alone, there being no
@@ -146,10 +148,10 @@ Decided work for later sessions, each deleted when it is done.
 - **A net speed option in DXLauncher**: the rate a profile's game asks of servers
   (`[Engine.Player]`'s `ConfiguredInternetSpeed`), chosen in the launcher, where DXEngine
   takes the game's stock 2,600 for 20,000.
-- **The Xbox 360 port**: DXEngine's `xbox360` branch built into `DXEngine.xex` and played on the
-  console (byte order and 32-bit pointers on `main`; the console's display driver, Vulkan device
-  on vulkan4xenon, audio through SDL3), then DXLauncher as a title of its own handing over to
-  it with launch data.
+- **The Xbox 360 port**: the game played on the console -- an SDL3 video driver of the port's
+  own (the window, its Vulkan surface through vulkan4xenon's `VK_KHR_display`, XAM's keyboard),
+  the Vulkan device on vulkan4xenon, the sound through SDL3 heard -- then DXLauncher as a title
+  of its own handing over to the engine with launch data.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 
