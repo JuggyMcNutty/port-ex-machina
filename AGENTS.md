@@ -56,9 +56,11 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 8.5
-frames a second, and runs as a dedicated server: the launcher's branch `xbox360` holds the port
-(`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 9.3
+frames a second, saves crossing to and from the PC, and runs as a dedicated server; DXLauncher's
+title plays it there, handing the game to the engine's title and taking it back, its pages the
+console's (the Smart Pro's tailoring and the settings cut): the launcher's branch `xbox360` holds
+the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)
 lists. The launcher's `main` is the original `DeusEx.exe` recreated almost 1:1, and done: the
@@ -148,9 +150,9 @@ Decided work for later sessions, each deleted when it is done.
 - **A net speed option in DXLauncher**: the rate a profile's game asks of servers
   (`[Engine.Player]`'s `ConfiguredInternetSpeed`), chosen in the launcher, where DXEngine
   takes the game's stock 2,600 for 20,000.
-- **The Xbox 360 port**: the game played on the console -- at a playable rate, the CPU's 99 ms
-  of each frame's drawing the limit now; its pad, XAM's keyboard, the sound through SDL3 heard
-  -- then DXLauncher as a title of its own handing over to the engine with launch data.
+- **The Xbox 360 port**: the game played on the console at a playable rate, the CPU's 91 ms of
+  each frame's drawing the limit now; its pad, XAM's keyboard and the sound tried by hand there;
+  memory and frame times on Hong Kong and Area 51; its CI job; then its pins and release.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 
