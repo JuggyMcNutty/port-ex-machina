@@ -57,10 +57,14 @@ git is the record. Every session loads it, so keep it small.
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
 for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 9.3
-frames a second, saves crossing to and from the PC, and runs as a dedicated server; DXLauncher's
-title plays it there, handing the game to the engine's title and taking it back, its pages the
-console's (the Smart Pro's tailoring and the settings cut): the launcher's branch `xbox360` holds
-the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
+frames a second, saves crossing to and from the PC, a new game from the menu out of memory there
+(ENG.62), and runs as a dedicated server; DXLauncher's title plays it there, handing the game to
+the engine's title and taking it back, its pages the console's: the Smart Pro's tailoring, the
+settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
+`game:/Mods` and switched on there, DXController always on. DXCapture's scripted runs on the
+console (the port's `tools/consolecap.sh`) show it as the desktop but for REN.97. The launcher's
+branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
+The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)
 lists. The launcher's `main` is the original `DeusEx.exe` recreated almost 1:1, and done: the
@@ -150,9 +154,14 @@ Decided work for later sessions, each deleted when it is done.
 - **A net speed option in DXLauncher**: the rate a profile's game asks of servers
   (`[Engine.Player]`'s `ConfiguredInternetSpeed`), chosen in the launcher, where DXEngine
   takes the game's stock 2,600 for 20,000.
-- **The Xbox 360 port**: the game played on the console at a playable rate, the CPU's 91 ms of
-  each frame's drawing the limit now; its pad, XAM's keyboard and the sound tried by hand there;
-  memory and frame times on Hong Kong and Area 51; its CI job; then its pins and release.
+- **The Xbox 360 port**: a new game from the game's menu kept within the title's memory, which
+  runs out as Liberty Island starts (bugs.md ENG.62); the game played on the console at a
+  playable rate, 9.3 frames a second now, the engine's own work on one of the CPU's six hardware
+  threads the limit (the port's README, Performance): which of a coarser occlusion test, the
+  meshes' preparation on worker threads, or the next frame's visibility worked out while this one
+  draws, the owner's to choose; the game played with the pad and the sound listened to there,
+  the menus' pad and XAM's keyboard working; memory and frame times on Hong Kong and Area 51; its
+  CI job; then its pins and release.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 

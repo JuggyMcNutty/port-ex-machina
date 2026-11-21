@@ -21,7 +21,7 @@ the ports that exist are [the root README's](../README.md#engine-ports).
 | `linux-aarch64` | the default of aarch64 Linux with an ordinary distro: DXLauncher, as linux-x86_64 has it but for the engine's SDL window it asks for (`src/app/run.c`), each launcher commit cherry-picked from one to the other, with the port around it (`ports/linux-aarch64`, its presets), cross-built or native |
 | `windows-x86_64` | the default of Windows on x86_64: DXLauncher, as linux-x86_64 has it, on Windows' own calls (`src/platform/win32/`, the finder's Windows places in `src/core/finder_places_win32.c`), each launcher commit cherry-picked from linux-x86_64, with the port around it (`ports/windows-x86_64`, its presets), cross-built by llvm-mingw and tested under Wine |
 | `trimui-smartpro` | the TrimUI Smart Pro's: linux-aarch64's DXLauncher, each change for the device a commit of its own on it -- an SDL3 video driver, the spruceOS app, CPU modes, the big screen alone, no desktop -- with the port around it (`ports/trimui-smartpro`). Tag `trimui-smartpro-tabbed` holds the device's tabbed launcher |
-| `xbox360` | the Xbox 360's, on the retail kernel of an RGH or JTAG console: linux-x86_64's DXLauncher, built for the host's tests alone, and the port around it (`ports/xbox360`), the engine a title of its own, cross-built by xsdk's toolchain, from DXEngine's `xbox360` branch |
+| `xbox360` | the Xbox 360's, on the retail kernel of an RGH or JTAG console: linux-x86_64's DXLauncher, a title of its own on the console's calls (`src/platform/xbox360/`), the Smart Pro's tailoring cherry-picked -- the big screen alone, no desktop, deleting for good, the game full screen -- and the console's own: the game handed to the engine's title and handed back, the game and the mods in fixed folders, DXController always on, the settings cut; with the port around it (`ports/xbox360`), the engine a title of its own, cross-built by xsdk's toolchain from DXEngine's `xbox360` branch |
 
 A port branch lives while its platform or device is targeted. It holds only
 what it builds, with its own `README.md` and `docs/LAUNCHER.md`; every port
@@ -242,8 +242,10 @@ as DXLauncher's; its own start again for safe mode
 **Android** needs a different hand-over: the engine has to run inside the
 app's process. **The Xbox 360** is not POSIX and runs one title at a time:
 no child process, pipe or exit code passes from one to the next, so each
-seam needs a version of its own, as Windows has, and its port runs the
-engine alone. The original binary's own answers to the same questions are
+seam has a version of its own (`src/platform/xbox360/`), as Windows' has:
+the launcher's title hands the game to the engine's with launch data, and
+the engine's hands its end back the same way (the port's README). The
+original binary's own answers to the same questions are
 [launch-flow.md's platform seams](https://github.com/JuggyMcNutty/dx-reverse-info/blob/main/launch-flow.md#platform-seams).
 
 ## A port's README

@@ -34,16 +34,16 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 5 |
+| [REN](#ren-the-renderer) | the renderer | 6 |
 | [AUD](#aud-the-audio) | the audio | 1 |
-| [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 4 |
+| [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 5 |
 | [WIN](#win-the-game-window) | the game window | 12 |
 | [MAIN](#main-the-recreation-deusex-launchers-main) | the recreation: deusex-launcher's main | 0 |
 | [LAPP](#lapp-the-desktop-launchers-app-processes-and-posix-platform) | the desktop launcher's app, processes and POSIX platform | 0 |
 | [LCORE](#lcore-the-launchers-core-ini-config-keys-profiles) | the launchers' core (ini, config, keys, profiles) | 1 |
 | [LUI](#lui-the-launchers-screens-and-ui-kit) | the launchers' screens and UI kit | 2 |
 | [LPORT](#lport-the-launchers-ports-win32-the-smart-pro-the-sysroots) | the launchers' ports (Win32, the Smart Pro, the sysroots) | 7 |
-| [X](#x-the-harness-the-scripts-and-ci) | the harness, the scripts and CI | 0 |
+| [X](#x-the-harness-the-scripts-and-ci) | the harness, the scripts and CI | 1 |
 | [HX](#hx-hxs-game-on-dxengine) | HX's game on DXEngine: what `HX.dll` does that DXEngine does not yet | 0 |
 
 ## D: for the owner
@@ -102,6 +102,7 @@ owner rules.
 | REN.83 | Fixed by reading (DXEngine 2f6bd44a), its run due: the X11 window refused a depth-30 visual at the software device's first present, the game ending with "The X11 display's visual is not 8-bit BGRA"; it packs the frame to 10:10:10, each channel widened to 10 bits. By hand, or after SDL3 fails. Linux ports | The software device | Run due: a depth-30 X desktop (a 10-bit output) with `DXE_DISPLAY_BACKEND=X11` and the software device: the picture, its colours a depth-24 session's (the harness runs on the desktop's own display, which is 8-bit) |
 | REN.92 | Housekeeping, not seen directly: the X11 window's EGL path needs EGL 1.5 (`eglGetPlatformDisplay`, looked up by its address and refused cleanly where it is missing: `DXWidgets/src/window/x11/x11_display_window.cpp`), so a vendor's EGL 1.4 (Mali's, PowerVR's) gets the software device, by hand alone (DXLauncher asks for the SDL windows): an `EGL_KHR_create_context` path for 1.4 is a small feature, for the owner to weigh | Housekeeping, not seen directly | Read |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
+| REN.97 | The Xbox 360's Vulkan device lights surfaces the desktop leaves dark: in DXCapture's `CoronaConsole` on the console (the port's `tools/consolecap.sh`) the tops of two long walls left of the lamps and a roof's edge right of them come out tan and lit in five of the six shots, the first alone alike, where linux-x86_64's run of the same console has them dark (up to 49 levels brighter there), the two runs' logged lights, lamps and places the same. Not the palette lights' byte order (DXEngine 27f42c66), a run after which left them as they were; the console's software device is too slow there to compare, the player falling before the shots. The cause is not found. | -- | Run: `CoronaConsole` on the console and on linux-x86_64, 2026-11-21 (`build/dxcap/runs/x360-CoronaConsole-*`, `dxe-CoronaConsole-*`) |
 
 ## AUD: the audio
 
@@ -117,6 +118,7 @@ owner rules.
 | ENG.46 | Fixed by reading (DXEngine e794119e), its run due: on Windows the engine is a windowed program, so what it wrote to stderr or stdout before its widgets were up showed nowhere. It writes to the console it is started from where it has no output of its own, and with no console an error from before its error window can open shows in a message box (`MainGame.cpp`, `GameApp.cpp`) | Stops the game | Read. Run due, on Windows: `DXEngine.pk3` renamed and the engine started from Explorer: a message box; at a `cmd` prompt `DXEngine.exe --help`: the options printed |
 | ENG.59 | Housekeeping, not seen directly: a surface's texture falls back to `DefaultTexture` and is never read (`Render/VisibleFrame.cpp`, the surface's draw), its flags taken from `surface.Material` alone; whether the original takes `DefaultTexture`'s flags for a surface with no texture is unread |  | Read |
 | ENG.61 | Housekeeping, not seen directly: a mouse's move is offered to the root window before the console: the window's raw move goes to the root window first, and only one it leaves becomes the `MouseX` and `MouseY` axis events the console's `KeyEvent` then sees (`Engine.cpp`, `OnWindowRawMouseMove`, `UpdateInput`), where the original asks the console first of every key, button and axis (`UEngine::InputEvent`, Engine.dll `0x103814e0`; engine-dll.md, a key's binding). A key's and a button's press and release, and the wheel's, go the original's way (DXEngine 4932f007: `KeyOrderConsole`, the main menu up and keys held, both engines' consoles logging them). So while a window holds the mouse no move reaches the console's script; the stock console takes none. Every port | Housekeeping, not seen directly | Read |
+| ENG.62 | On the Xbox 360 a new game started from the game's main menu ends as Liberty Island starts, the title out of memory: after the map's collection it holds 415.2 MB of its 480, the GPU's memory among them, and the kernel refuses the next 16 MiB (`std::bad_alloc`, the engine's end, its hand-back to DXLauncher status 1). Liberty Island started by `--url` holds 340.3 MB after the same collection, and 3,125 objects fewer: the main menu's map and the intro leave some 75 MB the travel does not give back. What holds it is not found. | -- | Run: a game DXLauncher handed over on the console, 2026-11-21, its menus worked by hand with the pad (DXController's mode), XAM's keyboard taking the new game's name; its log (the profile's `last-run.log`): the collections at `DX.dx` 309.5 MB, `00_Intro` 378.8 MB, `01_NYC_UNATCOIsland` 415.2 MB, then `NtAllocateVirtualMemory(16388 KB) failed: 0xC0000017`; Liberty Island by `--url` the same day, 340.3 MB (the port's `scripts/dx.sh profile xbox360`) |
 
 ## WIN: the game window
 
@@ -174,6 +176,7 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
+| X.19 | A launch over xbdm (the Xbox 360 port's `tools/xbdm.py launch`) now and then starts no title: of some fifteen made 20 to 30 s after a run's engine ended, three did not start it -- the console froze until it was restarted once, the dashboard stayed once, the console restarted itself once -- none of the engine's code having run, its log over UDP without a line of them. DXLauncher's own hand-over to the engine's title (`xsdk_launch`) has never failed. The cause is not found; `tools/consolecap.sh` launches once, after the dashboard has run 45 s, and stops where no title comes. | -- | Run: `consolecap.sh`'s batches on the console, 2026-11-21 |
 
 ## HX: HX's game on DXEngine
 
