@@ -22,10 +22,11 @@ OpenMPT and OpenAL Soft projects of their own).
 
 Each is a folder of its own in one parent folder ([the layout](../README.md#layout)). This one
 is the workspace: its scripts find the others as its siblings (`DX_ROOT` in
-`scripts/lib/common.sh` is the parent), and `dx.sh fetch` clones them there. The engine is
-pinned at one commit (`ENGINE-PIN.txt`; `scripts/engine.sh` fetches, checks, builds and pins
-it), each port of the launcher at its own (`LAUNCHER-PIN.txt`; `scripts/launcher.sh`), the RE
-not at all.
+`scripts/lib/common.sh` is the parent), and `dx.sh fetch` clones them there. The engine's
+`main` is pinned at one commit (`ENGINE-PIN.txt`; `scripts/engine.sh` fetches, checks, builds and
+pins it), and a port's engine branch at its own, its worktree `DXEngine-<branch>/` beside the
+clone ([an engine branch](PORTING.md#an-engine-branch)); each port of the launcher at its own
+(`LAUNCHER-PIN.txt`; `scripts/launcher.sh`), the RE not at all.
 
 `deusex-launcher/main` is the clone; each port is a worktree of it, on the branch of its name,
 with `deps/` and `gamefiles/` linked in. The worktrees link to the clone by relative paths (git
@@ -65,7 +66,7 @@ Its packages, with pacman's multilib repository enabled:
 
 | For | Packages |
 |---|---|
-| building | `base-devel`, CMake, Ninja, `pkgconf`, `sdl2-compat` (with `sdl3` under it), `sdl2_ttf`, `sdl3_ttf` and `libxmp` (the desktop launcher's window), OpenAL, `waylandpp`, `vulkan-headers`, `vulkan-tools`; `desktop-file-utils` for the launcher's `test_desktop_mime_cache` |
+| building | `base-devel`, CMake, Ninja, `pkgconf`, `sdl2-compat` (with `sdl3` under it), `sdl2_ttf`, `sdl3_ttf` and `libxmp` (the desktop launcher's window), OpenAL, `waylandpp`, `vulkan-headers`, `vulkan-tools`; `desktop-file-utils` for the launcher's `test_desktop_mime_cache`; for the Xbox 360's toolchain, which `scripts/dx.sh deps xbox360` builds, `base-devel`'s `bison`, `flex` and `texinfo`, and GCC's `gmp`, `mpfr` and `libmpc` |
 | running | Mesa with the GPU's Vulkan driver, `libpulse` and `libpipewire` (the desktop's audio), `ttf-dejavu` |
 | the harness and `recreation.sh check` | `xdotool`, ImageMagick, gdb, Python 3 (pyenv's, below); MangoHud (`mangohud`, `lib32-mangohud`) for the harness's `DXCAP_FPS`; `vulkan-swrast` (Mesa's lavapipe) for the software device against Mesa's CPU drivers ([the software device](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-software-device)); `xorg-server-xvfb` for the recreation's private display |
 | deploying | `sshpass` |
@@ -157,7 +158,7 @@ loudly instead of leaving stale instructions:
   checkout has. A checkout git cannot read fails rather than going unchecked, and so does a
   missing `AGENTS.md`.
 - `scripts/engine.sh check`: the engine clone is at the commit `ENGINE-PIN.txt` names, on its
-  branch.
+  branch, and each port's engine branch's worktree at its own.
 - `scripts/launcher.sh check`: each port's worktree is at the commit `LAUNCHER-PIN.txt` names,
   on its branch (and git can read it).
 - `test_cpumode`, on trimui-smartpro: the Smart Pro's game hook, `port-hooks.sh`, run against
@@ -277,6 +278,7 @@ These apply everywhere:
   current engine does not log). Stage before running -- and never copy over an engine that still
   runs (`stage` into the app it runs from; `recreation.sh install` into `gamefiles/System`): the
   copy fails with `Text file busy` and the old binary stays.
-- **Every port's engine builds from the one tree** (`scripts/engine.sh build <port>`): an edit
-  made while a build runs goes into that build. Builds, harness runs and the Wine tests share
+- **Every port's engine builds from the one tree** (`scripts/engine.sh build <port>`), but a port
+  whose engine is a branch of its own, from that branch's worktree: an edit made while a build
+  runs goes into that build. Builds, harness runs and the Wine tests share
   that tree, the desktop's display and the Wine prefix: run them one at a time.

@@ -44,7 +44,8 @@ load_port() {
     # Defaults a port.sh may override.
     PORT_DESC=""
     PORT_ENGINE=0
-    PORT_LAUNCHER=deusex-launcher   # the launcher's program, which run starts
+    PORT_LAUNCHER=deusex-launcher   # the launcher's program, which run starts; none while a port has
+                                    # the engine alone (its first months), and stage takes the engine's
     PORT_ENGINE_FILES="DXEngine DXEngine.pk3"   # the engine's build that stage copies, its program first
     port_deps()   { say "$PORT: nothing to fetch"; }
     port_stage()  { :; }
@@ -64,8 +65,13 @@ cmd_build() {
     local what="${1:-all}"
     case "$what" in
         all|launcher)
-            has_preset "$PORT" || die "$PORT has no build preset -- see its ports/$PORT/README.md"
-            (cd "$SRC" && cmake --preset "$PORT" && cmake --build --preset "$PORT" -j"$(nproc)")
+            if [ -z "$PORT_LAUNCHER" ]; then
+                [ "$what" = all ] || die "$PORT has no launcher program yet -- see its ports/$PORT/README.md"
+                say "$PORT has no launcher program yet: the engine alone"
+            else
+                has_preset "$PORT" || die "$PORT has no build preset -- see its ports/$PORT/README.md"
+                (cd "$SRC" && cmake --preset "$PORT" && cmake --build --preset "$PORT" -j"$(nproc)")
+            fi
             ;;
     esac
     case "$what" in
@@ -85,12 +91,17 @@ cmd_build() {
 # binaries and what the launcher's install rules add, the port's own
 # packaging/ over them (a device's app files: its entry script, icon and
 # hooks), and the engine's files (PORT_ENGINE_FILES: DXEngine with its
-# DXEngine.pk3, unless the port names others).
+# DXEngine.pk3, unless the port names others). A port with no launcher
+# program yet stages its packaging/ and the engine alone.
 cmd_stage() {
-    [ -x "$LAUNCHER_BUILD/$PORT_LAUNCHER" ] || die "no launcher build -- scripts/dx.sh build $PORT"
+    if [ -n "$PORT_LAUNCHER" ]; then
+        [ -x "$LAUNCHER_BUILD/$PORT_LAUNCHER" ] || die "no launcher build -- scripts/dx.sh build $PORT"
+    else
+        [ -f "$BUILD/engine/${PORT_ENGINE_FILES%% *}" ] || die "no engine build -- scripts/dx.sh build $PORT"
+    fi
     rm -rf "$APP"
     mkdir -p "$APP"
-    cmake --install "$LAUNCHER_BUILD" --prefix "$APP" >/dev/null
+    [ -z "$PORT_LAUNCHER" ] || cmake --install "$LAUNCHER_BUILD" --prefix "$APP" >/dev/null
     [ ! -d "$PORT_DIR/packaging" ] || cp -a "$PORT_DIR/packaging/." "$APP/"
     local sh
     for sh in "$APP"/*.sh; do
@@ -99,13 +110,13 @@ cmd_stage() {
 
     if [ "$PORT_ENGINE" = 1 ]; then
         local e="$BUILD/engine" f
-        if [ -x "$e/${PORT_ENGINE_FILES%% *}" ]; then
+        if [ -f "$e/${PORT_ENGINE_FILES%% *}" ]; then
             for f in $PORT_ENGINE_FILES; do
                 [ -f "$e/$f" ] || die "the engine build in $e lacks $f -- scripts/dx.sh build $PORT"
                 cp "$e/$f" "$APP/"
             done
             # Its notices, and those of the code it carries, with it.
-            cp "$DX_ENGINE/LICENSE.md" "$APP/DXEngine-LICENSE.md"
+            cp "$(dx_engine_dir "$PORT")/LICENSE.md" "$APP/DXEngine-LICENSE.md"
         else
             say "warning: no engine build in $e -- staged the launcher only (scripts/dx.sh build $PORT engine)"
         fi
@@ -213,17 +224,19 @@ cmd_check() {
         "$src/scripts/check-abi.sh" $abi "${bins[@]}" || rc=1
     done
 
-    # The builds of Deus Ex a launcher takes are the engine's: it plays a
+    # The builds of Deus Ex a launcher takes are its engine's: it plays a
     # DeusEx.exe whose SHA1 its own list has, or one of another beside the
     # packages of 1112fm, by the GUIDs its own list has (bugs.md D.89).
     say "== the launchers' game builds against the engine's"
-    local engine_db="$DX_ENGINE/DXEngine/UE1GameDatabase.h" want have want_pkg have_pkg
-    if [ -f "$engine_db" ]; then
-        want="$(grep -oE '"[0-9a-f]{40}"' "$engine_db" | tr -d '"' | sort)"
-        want_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$engine_db" | tr -d '" ' | sort)"
+    local engine_db want have want_pkg have_pkg
+    if [ -f "$DX_ENGINE/DXEngine/UE1GameDatabase.h" ]; then
         for p in $(dx_ports); do
             local db="$DX_LAUNCHER/$p/src/core/gamedb.c"
             [ -f "$db" ] || continue
+            engine_db="$(dx_engine_dir "$p")/DXEngine/UE1GameDatabase.h"
+            [ -f "$engine_db" ] || { echo "FAIL $p: no ${engine_db#"$DX_ROOT"/} -- scripts/engine.sh fetch" >&2; rc=1; continue; }
+            want="$(grep -oE '"[0-9a-f]{40}"' "$engine_db" | tr -d '"' | sort)"
+            want_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$engine_db" | tr -d '" ' | sort)"
             have="$(grep -oE '"[0-9a-f]{40}"' "$db" | tr -d '"' | sort)"
             have_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$db" | tr -d '" ' | sort)"
             if [ "$have" = "$want" ] && [ -n "$want_pkg" ] && [ "$have_pkg" = "$want_pkg" ]; then
@@ -258,8 +271,8 @@ cmd_ports() {
 cmd_deploy() {
     cmd_build
     cmd_stage
-    local eng="$DX_ENGINE"
-    if [ "$PORT_ENGINE" = 1 ] && [ -d "$eng/.git" ] && ! git -C "$eng" diff --quiet HEAD -- . ':(exclude)docs' ':(exclude)tools'; then
+    local eng; eng="$(dx_engine_dir "$PORT")"
+    if [ "$PORT_ENGINE" = 1 ] && [ -e "$eng/.git" ] && ! git -C "$eng" diff --quiet HEAD -- . ':(exclude)docs' ':(exclude)tools'; then
         say "warning: the engine has uncommitted changes (profiling hooks? tools/perf/perf.sh off) -- deploying them"
     fi
     port_deploy "$@"
@@ -274,7 +287,7 @@ case "$cmd" in
     stage)  load_port "${1:-}"; cmd_stage ;;
     deploy) load_port "${1:-}"; shift || true; cmd_deploy "$@" ;;
     run)    load_port "${1:-}"; shift || true
-            [ -x "$APP/$PORT_LAUNCHER" ] || die "nothing staged -- scripts/dx.sh stage $PORT"
+            [ -f "$APP/${PORT_LAUNCHER:-${PORT_ENGINE_FILES%% *}}" ] || die "nothing staged -- scripts/dx.sh stage $PORT"
             port_run "$@" ;;
     profile) load_port "${1:-}"; shift || true; port_profile "$@" ;;
     test)   cmd_test "$@" ;;

@@ -140,7 +140,8 @@ Port Ex Machina is four repositories, each a folder of its own beside the others
 - **[DXEngine](https://github.com/JuggyMcNutty/DXEngine)**, the engine: our hard fork of
   [Surreal Engine](https://github.com/dpjudas/SurrealEngine), an open-source reimplementation of
   Unreal Engine 1, made to play Deus Ex as the original does and to run on our ports. Its branch
-  `main` is pinned in `ENGINE-PIN.txt`.
+  `main` is pinned in `ENGINE-PIN.txt`, and so is the branch of a port whose engine has code of
+  its own, the Xbox 360's `xbox360`.
 - **[deusex-launcher](https://github.com/JuggyMcNutty/deusex-launcher)**, the launcher: `main`
   recreates the original `DeusEx.exe` almost 1:1, and each port is a branch of its own, for its
   platform or device, its commit pinned in `LAUNCHER-PIN.txt`.
@@ -221,7 +222,8 @@ none of them owns. The parent is not versioned itself.
 deusex/                  the parent folder (a name without a space: no build is tried in one)
   port-ex-machina/       this repository:
     AGENTS.md              rules, status, decisions, to do, open items (CLAUDE.md imports it)
-    ENGINE-PIN.txt         the engine's version: DXEngine's repository, branch and commit
+    ENGINE-PIN.txt         the engine's version: DXEngine's repository, branch and commit, and a
+                           port's engine branch and its commit
     LAUNCHER-PIN.txt       the launcher's: deusex-launcher's repository, and each port's commit
     docs/                  DEVELOPMENT, PORTING, bugs, the README's screenshots
     scripts/               dx.sh (the entry point), engine.sh, launcher.sh, recreation.sh,
@@ -231,7 +233,8 @@ deusex/                  the parent folder (a name without a space: no build is 
     .github/workflows/     the CI: ports.yml, the jobs every repository's build.yml calls,
                            and this repository's build.yml
     tools/probes/          device probes (docs/PORTING.md)
-  DXEngine/              the engine, a clone (scripts/engine.sh)
+  DXEngine/              the engine, a clone, on main (scripts/engine.sh)
+  DXEngine-xbox360/      the engine's xbox360 branch, the Xbox 360's: a worktree of the clone
   deusex-launcher/       the launcher: main/, and a worktree per port (scripts/launcher.sh)
   dx-reverse-info/       the RE, a clone (scripts/dx.sh fetch)
   gamefiles/             your Deus Ex install: for running on this machine, test_gamefiles

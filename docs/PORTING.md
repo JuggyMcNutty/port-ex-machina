@@ -21,6 +21,7 @@ the ports that exist are [the root README's](../README.md#engine-ports).
 | `linux-aarch64` | the default of aarch64 Linux with an ordinary distro: DXLauncher, as linux-x86_64 has it but for the engine's SDL window it asks for (`src/app/run.c`), each launcher commit cherry-picked from one to the other, with the port around it (`ports/linux-aarch64`, its presets), cross-built or native |
 | `windows-x86_64` | the default of Windows on x86_64: DXLauncher, as linux-x86_64 has it, on Windows' own calls (`src/platform/win32/`, the finder's Windows places in `src/core/finder_places_win32.c`), each launcher commit cherry-picked from linux-x86_64, with the port around it (`ports/windows-x86_64`, its presets), cross-built by llvm-mingw and tested under Wine |
 | `trimui-smartpro` | the TrimUI Smart Pro's: linux-aarch64's DXLauncher, each change for the device a commit of its own on it -- an SDL3 video driver, the spruceOS app, CPU modes, the big screen alone, no desktop -- with the port around it (`ports/trimui-smartpro`). Tag `trimui-smartpro-tabbed` holds the device's tabbed launcher |
+| `xbox360` | the Xbox 360's, on the retail kernel of an RGH or JTAG console: linux-x86_64's DXLauncher, built for the host's tests alone, and the port around it (`ports/xbox360`), the engine a title of its own, cross-built by xsdk's toolchain, from DXEngine's `xbox360` branch |
 
 A port branch lives while its platform or device is targeted. It holds only
 what it builds, with its own `README.md` and `docs/LAUNCHER.md`; every port
@@ -36,6 +37,16 @@ few and as small as they can be, each listed with the shared files it
 touches in the port's README: that list is where a cherry-pick from its
 base may meet them.
 
+### An engine branch
+
+A port whose engine needs code the other ports must not carry -- a console's own build, display
+and GPU, as the Xbox 360's -- builds a branch of DXEngine named after it, checked out beside the
+clone as a worktree, `DXEngine-<branch>/`, its commit a line of its own in `ENGINE-PIN.txt`
+(`scripts/engine.sh fetch`, `check`, `status`, `pin <port>`). The branch holds that code alone and
+takes `main` by merging it, at each pin of `main`; a change that serves every port goes on `main`
+first, where it changes nothing for the ports that do not need it. Before its pin, a worktree
+`DXEngine-<port>` alone makes it the port's, with a warning.
+
 ## The layers
 
 DXLauncher's, every port branch's.
@@ -46,7 +57,7 @@ DXLauncher's, every port branch's.
 | The OS: the game as a child, the GPU probe, the single instance and its waits, the file system and folders, the network ([its seams](#other-operating-systems)) | `src/platform/`, a header per seam: POSIX's in `src/platform/posix/`, Windows' in `src/platform/win32/` | For a non-POSIX platform (windows-x86_64's), a device without a desktop (trimui-smartpro's, which deletes for good), and Android's hand-over (below) |
 | One start and the game | `src/app/`, no SDL | A device branch's hook around the game (trimui-smartpro's `gamehook.c`) |
 | The screens | `src/screens/`, on its UI kit, `src/ui/` (SDL3 and SDL3_ttf); SDL3 with a video driver of the port's own where only the vendor's draws | A device branch's own choices (trimui-smartpro's) |
-| The engine | DXEngine, its clone beside the workspace in `DXEngine/`, pinned by `ENGINE-PIN.txt` | Built per port from its `ports/<id>/engine.cmake` |
+| The engine | DXEngine, its clone beside the workspace in `DXEngine/`, pinned by `ENGINE-PIN.txt` | Built per port from its `ports/<id>/engine.cmake`; a port whose engine has code of its own (`xbox360`) builds a branch of DXEngine's, below |
 | The app around the binaries | `cmake --install`'s (the programs, `data/`, `THIRD-PARTY.md`) + `ports/<id>/packaging/` | A device's app files laid over it |
 
 ## What a port is
@@ -229,9 +240,10 @@ as DXLauncher's; its own start again for safe mode
 `sysinfo`).
 
 **Android** needs a different hand-over: the engine has to run inside the
-app's process. **Xbox 360** is not POSIX, so it would need its own version of
-each, as Windows has; the original binary's own answers to the same
-questions are
+app's process. **The Xbox 360** is not POSIX and runs one title at a time:
+no child process, pipe or exit code passes from one to the next, so each
+seam needs a version of its own, as Windows has, and its port runs the
+engine alone. The original binary's own answers to the same questions are
 [launch-flow.md's platform seams](https://github.com/JuggyMcNutty/dx-reverse-info/blob/main/launch-flow.md#platform-seams).
 
 ## A port's README

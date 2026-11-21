@@ -40,8 +40,11 @@ git is the record. Every session loads it, so keep it small.
   ([how it is kept](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#how-it-is-kept)).
 - **Launcher branches**: `main`, the original recreated as close to 1:1 as possible, and a
   branch per targeted platform, each tailored to it, so far that includes (`linux-x86_64`,
-  `linux-aarch64`, `windows-x86_64`, `trimui-smartpro`). None merges another: a change crosses
-  only by a deliberate cherry-pick ([the branches](docs/PORTING.md#the-branches)).
+  `linux-aarch64`, `windows-x86_64`, `trimui-smartpro`, `xbox360`). None merges another: a change
+  crosses only by a deliberate cherry-pick ([the branches](docs/PORTING.md#the-branches)).
+- **Engine branches**: `main`, and a branch for a port whose engine has code of its own
+  (`xbox360`), which holds that code alone and merges `main` at each pin; a change that serves
+  every port goes on `main` ([an engine branch](docs/PORTING.md#an-engine-branch)).
 - **Done** means `scripts/dx.sh test` and `scripts/dx.sh check` pass, and every cross port that
   ships ([the list](docs/DEVELOPMENT.md#the-development-platform-linux-x86_64)) builds
   warning-free, Windows' tests passing under Wine (`scripts/dx.sh test windows-x86_64`). An
@@ -53,7 +56,8 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
+for. The Xbox 360's port is begun, nothing of the game running on the console yet: the launcher's
+branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`). The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)
 lists. The launcher's `main` is the original `DeusEx.exe` recreated almost 1:1, and done: the
@@ -109,6 +113,11 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   each port's launcher alone in deusex-launcher's; DXEngine and the launcher run the same jobs
   on pull requests and by hand, never on a push, which would build against the old pins
   ([CI](docs/DEVELOPMENT.md#ci)).
+- **The Xbox 360 on xsdk**: titles on the retail kernel of an RGH or JTAG console, built by
+  [xsdk](https://github.com/xenosworks/xsdk)'s toolchain (nxdk is the original Xbox's), its SDL3
+  (SDL-xenon) and its Vulkan (vulkan4xenon), each pinned by commit; the engine a title of its
+  own first, DXLauncher's title after; the console reached over xbdm; the launcher's branch begun
+  from linux-x86_64, the console tailoring cherry-picked from trimui-smartpro's.
 - **Windows at 10 1903 or newer, x86_64**: the UCRT and a UTF-8 code page; built here by
   llvm-mingw (Clang), pinned as the SDKs are, the C++ runtime and SDL3 linked in, OpenAL Soft
   beside the engine as `OpenAL32.dll` (LGPL); proven under Proton's wine alone, there being no
@@ -137,6 +146,10 @@ Decided work for later sessions, each deleted when it is done.
 - **A net speed option in DXLauncher**: the rate a profile's game asks of servers
   (`[Engine.Player]`'s `ConfiguredInternetSpeed`), chosen in the launcher, where DXEngine
   takes the game's stock 2,600 for 20,000.
+- **The Xbox 360 port**: DXEngine's `xbox360` branch built into `DXEngine.xex` and played on the
+  console (byte order and 32-bit pointers on `main`; the console's display driver, Vulkan device
+  on vulkan4xenon, audio through SDL3), then DXLauncher as a title of its own handing over to
+  it with launch data.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 

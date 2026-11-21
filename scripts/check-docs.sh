@@ -9,7 +9,8 @@
 # (docs/DEVELOPMENT.md#the-repositories). The docs checked: this
 # repository's; dx-reverse-info's; each branch of deusex-launcher checked out
 # in deusex-launcher/<branch>/; and DXEngine's own (its README and docs/,
-# not its libraries' or the third-party code's).
+# not its libraries' or the third-party code's), on main in DXEngine/ and on
+# each port's branch checked out in DXEngine-<branch>/.
 #
 # In each doc, the `inline code` spans and the link targets -- markdown's, and
 # an HTML tag's src and href, a screenshot's -- that look like
@@ -25,10 +26,11 @@
 #
 # A link to https://github.com/JuggyMcNutty/<repository>/(blob|tree)/<branch>/<path>
 # must name a branch the workspace has -- main of port-ex-machina,
-# dx-reverse-info and DXEngine, deusex-launcher's main and the ports
-# LAUNCHER-PIN.txt pins -- and a path that exists in that repository's
-# checkout here: port-ex-machina at main is this one, dx-reverse-info and
-# DXEngine at main are their clones, and deusex-launcher at <branch> is
+# dx-reverse-info and DXEngine, the engine branches ENGINE-PIN.txt pins,
+# deusex-launcher's main and the ports LAUNCHER-PIN.txt pins -- and a path
+# that exists in that repository's checkout here: port-ex-machina at main is
+# this one, dx-reverse-info and DXEngine at main are their clones, DXEngine at
+# a port's branch is DXEngine-<branch>/, and deusex-launcher at <branch> is
 # deusex-launcher/<branch>/. A link to a commit of one of the four must name
 # one its checkout has (deusex-launcher's share one repository); one to a
 # repository itself, to its issues, to its releases or to a file of its
@@ -77,6 +79,10 @@ done
 checkouts=("$ROOT port-ex-machina main")
 [ -d "$DX_RE/.git" ] && checkouts+=("$DX_RE dx-reverse-info main")
 [ -d "$ENGINE/.git" ] && checkouts+=("$ENGINE DXEngine main")
+for d in "$DX_ROOT"/DXEngine-*/; do
+    d="${d%/}"
+    [ -e "$d/.git" ] && checkouts+=("$d DXEngine ${d##*/DXEngine-}")
+done
 for d in "$DX_LAUNCHER"/*/; do
     d="${d%/}"
     [ -e "$d/.git" ] && checkouts+=("$d deusex-launcher $(basename "$d")")
@@ -168,10 +174,12 @@ fail() { echo "$1" >&2; failed=$((failed + 1)); }
 # The branches a link into one of our repositories may name: the ones the
 # workspace builds. Any other fails, even with a leftover folder of its name.
 LAUNCHER_BRANCHES=" main $(dx_ports | tr '\n' ' ')"
+ENGINE_BRANCHES=" main $(awk '$1 == "port" { printf "%s ", $3 }' "$ROOT/ENGINE-PIN.txt")"
 known_branch() {
     case "$1" in
         deusex-launcher) [[ "$LAUNCHER_BRANCHES" == *" $2 "* ]] ;;
-        port-ex-machina|dx-reverse-info|DXEngine) [ "$2" = main ] ;;
+        DXEngine) [[ "$ENGINE_BRANCHES" == *" $2 "* ]] ;;
+        port-ex-machina|dx-reverse-info) [ "$2" = main ] ;;
         *) return 0 ;;                      # not a repository of the workspace
     esac
 }

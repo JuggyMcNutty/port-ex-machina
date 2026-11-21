@@ -21,6 +21,24 @@ dx_ports() {
     awk '$1 == "port" { print $2 }' "$DX_WORKSPACE/LAUNCHER-PIN.txt"
 }
 
+# dx_engine_dir <port>: the engine checkout a port builds. A port whose engine
+# is a branch of its own (a port line of ENGINE-PIN.txt) builds its worktree,
+# DXEngine-<branch>, beside the clone; before its pin, a worktree
+# DXEngine-<port> alone makes it one, with a warning. Any other port builds
+# the clone, DXEngine, on main.
+dx_engine_dir() {
+    local b
+    b="$(awk -v p="$1" '$1 == "port" && $2 == p { print $3 }' "$DX_WORKSPACE/ENGINE-PIN.txt")"
+    if [ -n "$b" ]; then
+        printf '%s\n' "$DX_ROOT/DXEngine-$b"
+    elif [ -e "$DX_ROOT/DXEngine-$1/.git" ]; then
+        say "warning: the engine's branch $1 is not pinned in ENGINE-PIN.txt -- DXEngine-$1's branch, unpushed"
+        printf '%s\n' "$DX_ROOT/DXEngine-$1"
+    else
+        printf '%s\n' "$DX_ENGINE"
+    fi
+}
+
 # dx_link_workspace <launcher checkout>
 #
 # A port's toolchain files find deps/ beside its sources, and test_gamefiles
@@ -239,6 +257,102 @@ dx_fetch_llvm_mingw() {
     fi
     touch "$dir/.dx-ready"
     say "toolchain ready: $name ($("$dir/bin/x86_64-w64-mingw32-clang" --version | head -n 1))"
+}
+
+# ---- a repository at one commit ----------------------------------------------
+# dx_fetch_git <url> <commit> <dir>
+#
+# The tree of a repository that publishes nothing else to pin (xsdk and the
+# libraries ported to it), at one whole commit id, into <dir>: that commit
+# alone fetched, no history, checked out detached with its submodules, and
+# refused unless HEAD is it. A <dir> at another commit moves to this one; what
+# a build left in the tree stays.
+dx_fetch_git() {
+    local url="$1" commit="$2" dir="$3"
+    [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || die "dx_fetch_git takes a whole commit id, not '$commit'"
+    if [ -e "$dir/.git" ] && [ "$(git -C "$dir" rev-parse HEAD 2>/dev/null)" = "$commit" ]; then
+        say "source present: ${dir##*/} at ${commit:0:12}"
+        return 0
+    fi
+    if [ ! -e "$dir/.git" ]; then
+        mkdir -p "$dir"
+        git -C "$dir" init -q
+        git -C "$dir" remote add origin "$url"
+    fi
+    say "fetching ${dir##*/} at ${commit:0:12} ..."
+    git -C "$dir" fetch -q --depth 1 origin "$commit" || die "$url has no commit $commit"
+    git -C "$dir" checkout -q --detach FETCH_HEAD
+    [ "$(git -C "$dir" rev-parse HEAD)" = "$commit" ] || die "$dir is not at $commit"
+    if [ -f "$dir/.gitmodules" ]; then
+        git -C "$dir" submodule update -q --init --depth 1 --recursive || die "${dir##*/}'s submodules would not fetch"
+    fi
+}
+
+# ---- xsdk --------------------------------------------------------------------
+# dx_fetch_xsdk <commit>
+#
+# xsdk (github.com/xenosworks/xsdk), the Xbox 360's homebrew SDK, at one
+# commit, in deps/toolchains/xsdk-<commit's first 12>, and the cross toolchain
+# its tools/toolchain/build.sh builds from the sources that script pins (GCC,
+# binutils and newlib for powerpc-xsdk-elf) in
+# deps/toolchains/xsdk-gcc-<hash of tools/toolchain/>: another xsdk commit
+# takes the same toolchain until that script or its patches change. A build
+# needs about 10 GB while it runs and keeps 1.5 GB; its own checks end it. Then
+# the SDK's library and the host's shader compiler are built in place (the
+# toolchain file links build/libxsdk.a from the checkout), and a C++20 title
+# with a thread, an exception and std::filesystem, built through xsdk's CMake
+# toolchain file, must come out as a .xex. Sets what dx_xsdk_paths sets.
+dx_fetch_xsdk() {
+    local commit="$1"
+    dx_fetch_git https://github.com/xenosworks/xsdk.git "$commit" "$DX_DEPS/toolchains/xsdk-${commit:0:12}"
+    dx_xsdk_paths "$commit"
+    local hash="${DX_XSDK_GCC##*-}" work="${DX_XSDK_SRC%/src}"
+    if [ -f "$DX_XSDK_GCC/.dx-ready" ]; then
+        say "toolchain present: xsdk-gcc-$hash"
+    else
+        say "building xsdk's toolchain into deps/toolchains/xsdk-gcc-$hash (10 GB while it builds) ..."
+        PREFIX="$DX_XSDK_GCC" WORK="$work" bash "$DX_XSDK/tools/toolchain/build.sh" >&2 ||
+            die "xsdk's toolchain did not build -- its logs: $work/logs"
+        touch "$DX_XSDK_GCC/.dx-ready"
+        # The sources' archives stay, for a rebuild; their trees and the build go.
+        rm -rf "$work/build"
+        find "$work/src" -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
+        say "toolchain ready: $("$DX_XSDK_GCC/bin/powerpc-xsdk-elf-gcc" --version | head -n 1)"
+    fi
+    if [ ! -f "$DX_XSDK/build/.dx-ready" ] || [ "$(cat "$DX_XSDK/build/.dx-ready")" != "$hash" ]; then
+        say "building xsdk's library ..."
+        local tc="$DX_XSDK_GCC/bin/powerpc-xsdk-elf-"
+        make -C "$DX_XSDK" -j"$(nproc)" TOOLCHAIN="$tc" build/libxsdk.a build/host/libxsc.so >&2 ||
+            die "xsdk's library did not build"
+        local tmp; tmp="$(mktemp -d)"
+        printf '%s\n' 'cmake_minimum_required(VERSION 3.25)' 'project(dx_check CXX)' \
+            'find_package(Threads REQUIRED)' 'add_executable(dx_check main.cpp)' \
+            'target_compile_features(dx_check PRIVATE cxx_std_20)' \
+            'target_link_libraries(dx_check PRIVATE Threads::Threads)' 'xsdk_add_xex(dx_check)' > "$tmp/CMakeLists.txt"
+        printf '%s\n' '#include <filesystem>' '#include <stdexcept>' '#include <thread>' \
+            'int main() {' '    int r = 1;' \
+            '    std::thread t([&] { try { throw std::runtime_error("x"); } catch (const std::exception &) { r = 0; } });' \
+            '    t.join();' '    return std::filesystem::exists("game:\\") ? r : 1;' '}' > "$tmp/main.cpp"
+        cmake -S "$tmp" -B "$tmp/build" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$DX_XSDK/cmake/xsdk.cmake" \
+            -DXSDK_TOOLCHAIN="$DX_XSDK_GCC" >"$tmp/log" 2>&1 && cmake --build "$tmp/build" >>"$tmp/log" 2>&1 ||
+            { tail -30 "$tmp/log" >&2; die "xsdk builds no C++ title through CMake"; }
+        [ -s "$tmp/build/dx_check.xex" ] || die "xsdk's C++ title came out as no .xex"
+        rm -rf "$tmp"
+        echo "$hash" > "$DX_XSDK/build/.dx-ready"
+    fi
+}
+
+# dx_xsdk_paths <commit>: where dx_fetch_xsdk puts xsdk at that commit, built
+# or not. DX_XSDK, the SDK's checkout; DX_XSDK_GCC, its toolchain's prefix;
+# DX_XSDK_SRC, the archives of the toolchain's sources (newlib's notices are
+# in its).
+dx_xsdk_paths() {
+    DX_XSDK="$DX_DEPS/toolchains/xsdk-${1:0:12}"
+    [ -d "$DX_XSDK/tools/toolchain" ] || die "no xsdk at ${1:0:12} -- scripts/dx.sh deps xbox360"
+    local hash
+    hash="$(cd "$DX_XSDK/tools/toolchain" && cat build.sh ./*.patch | sha256sum | cut -c1-12)"
+    DX_XSDK_GCC="$DX_DEPS/toolchains/xsdk-gcc-$hash"
+    DX_XSDK_SRC="$DX_DEPS/toolchains/.xsdk-gcc-$hash.work/src"
 }
 
 # ---- Wine -------------------------------------------------------------------
