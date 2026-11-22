@@ -56,7 +56,7 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 9.3
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 9.5
 frames a second, saves crossing to and from the PC, a new game from the menu out of memory there
 (ENG.62), and runs as a dedicated server; DXLauncher's title plays it there, handing the game to
 the engine's title and taking it back, its pages the console's: the Smart Pro's tailoring, the
@@ -158,7 +158,7 @@ Decided work for later sessions, each deleted when it is done.
   takes the game's stock 2,600 for 20,000.
 - **The Xbox 360 port**: a new game from the game's menu kept within the title's memory, which
   runs out as Liberty Island starts (bugs.md ENG.62); the game played on the console at a
-  playable rate, 9.3 frames a second now, the engine's own work on one of the CPU's six hardware
+  playable rate, 9.5 frames a second now, the engine's own work on one of the CPU's six hardware
   threads the limit (the port's README, Performance): which of a coarser occlusion test, the
   meshes' preparation on worker threads, or the next frame's visibility worked out while this one
   draws, the owner's to choose; the game played with the pad and the sound listened to there,
