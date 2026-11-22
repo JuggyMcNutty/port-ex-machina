@@ -62,7 +62,8 @@ frames a second, saves crossing to and from the PC, a new game from the menu out
 the engine's title and taking it back, its pages the console's: the Smart Pro's tailoring, the
 settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
 `game:/Mods` and switched on there, DXController always on. DXCapture's scripted runs on the
-console (the port's `tools/consolecap.sh`) show it as the desktop but for REN.97. The launcher's
+console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
+what the port's README's Verified names, REN.97 the largest. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
@@ -161,8 +162,7 @@ Decided work for later sessions, each deleted when it is done.
   threads the limit (the port's README, Performance): which of a coarser occlusion test, the
   meshes' preparation on worker threads, or the next frame's visibility worked out while this one
   draws, the owner's to choose; the game played with the pad and the sound listened to there,
-  the menus' pad and XAM's keyboard working; memory and frame times on Hong Kong and Area 51; its
-  CI job; then its pins and release.
+  the menus' pad and XAM's keyboard working; its CI job; then its pins and release.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 
