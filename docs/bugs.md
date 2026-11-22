@@ -35,7 +35,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 3 |
 | [REN](#ren-the-renderer) | the renderer | 7 |
-| [AUD](#aud-the-audio) | the audio | 2 |
+| [AUD](#aud-the-audio) | the audio | 3 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 8 |
 | [WIN](#win-the-game-window) | the game window | 12 |
 | [MAIN](#main-the-recreation-deusex-launchers-main) | the recreation: deusex-launcher's main | 0 |
@@ -116,6 +116,7 @@ owner rules.
 |---|---|---|---|
 | AUD.27 | Fixed (DXEngine 8d0ce868), its run on Windows due: the sound stayed on the output that was the default at the start, the bundled OpenAL Soft 1.23.1's WASAPI backend following no change of the default device, so a headset plugged in and made the default, or another output picked from the taskbar, was not followed until the game started again, where the original's DirectSound follows the new default. The engine carries OpenAL Soft 1.25.2, asks for its default-device event (`ALC_SOFT_system_events`) and the mixing thread opens the output on the new default a quarter second after the last one, unless it plays there already (`Audio/AudioDevice.cpp`, `WatchDefaultDevice`). Run here: the Linux build's recorded sound before and after within 0.3 dB, the Windows build playing under Wine, which has no default to switch. A platform matter, windows-x86_64 alone | Sound | Run due: real Windows, the default output switched during play: the log's `Audio: the output follows the system's default device`, the sound on the new output |
 | AUD.29 | Housekeeping, not seen directly: on a big-endian machine (the Xbox 360) dr_wav reads a 24-bit PCM sound as noise and an A-law or µ-law one garbled: its big-endian read swaps each sample's bytes (`drwav_read_pcm_frames_be`) before a decode that takes them little endian, the A-law and µ-law bytes swapped in pairs as 16-bit words (`Thirdparty/dr_wav.h`), and a Debug build stops at its assert on 8-bit PCM. The game's sounds are 8- and 16-bit PCM, as Galaxy's samples are (galaxy-dll.md), and read right in a Release build: only a mod's sound of those kinds meets it | Housekeeping, not seen directly | Read |
+| AUD.30 | On the Xbox 360 the music does not play as the desktop's: `MusicConsole`'s segments of the harness's song `CapTone`, its tone A at 441 Hz at the Music slider's 255, 153 and 64, hold no 441 Hz tone in the console's recording (-58.6 dB of it at 255) but sound near 1 kHz at one level whatever the slider, where the desktop's hold the tone at Galaxy's steps (-8.92 and -24.53 dB); and `EngineWordsConsole`'s `SongSection` stays 0 for 1.5 s after `MUSICORDER 1`, where the desktop's is 1. The cause is not found. | -- | Run: `MusicConsole` on the console (the port's `tools/consolecap.sh`, `DXCAP_SOUND=1 DXCAP_MUSIC=1`) and on linux-x86_64 (`DXCAP_RECORD=1 DXCAP_MUSIC=1`), 2026-11-21, each read by `tools/dxcap/sound.py --music`; `EngineWordsConsole` the same day |
 
 ## ENG: the engine, its input and its config
 
