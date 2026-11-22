@@ -26,23 +26,23 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 
 | Section | Area | Open |
 |---|---|---|
-| [D](#d-for-the-owner) | differences made on purpose, for the owner to rule on or ruled to change | 0 |
+| [D](#d-for-the-owner) | differences made on purpose, for the owner to rule on or ruled to change | 1 |
 | [VM](#vm-the-script-vm-and-the-object-system) | the script VM and the object system | 1 |
-| [PKG](#pkg-saving-loading-travel-and-the-loading-screen) | saving, loading, travel and the loading screen | 0 |
+| [PKG](#pkg-saving-loading-travel-and-the-loading-screen) | saving, loading, travel and the loading screen | 2 |
 | [PHYS](#phys-physics-traces-and-movers) | physics, traces and movers | 0 |
 | [AI](#ai-the-npcs) | the NPCs | 0 |
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
 | [REN](#ren-the-renderer) | the renderer | 6 |
-| [AUD](#aud-the-audio) | the audio | 1 |
-| [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 5 |
+| [AUD](#aud-the-audio) | the audio | 2 |
+| [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 6 |
 | [WIN](#win-the-game-window) | the game window | 12 |
 | [MAIN](#main-the-recreation-deusex-launchers-main) | the recreation: deusex-launcher's main | 0 |
 | [LAPP](#lapp-the-desktop-launchers-app-processes-and-posix-platform) | the desktop launcher's app, processes and POSIX platform | 0 |
 | [LCORE](#lcore-the-launchers-core-ini-config-keys-profiles) | the launchers' core (ini, config, keys, profiles) | 1 |
 | [LUI](#lui-the-launchers-screens-and-ui-kit) | the launchers' screens and UI kit | 2 |
-| [LPORT](#lport-the-launchers-ports-win32-the-smart-pro-the-sysroots) | the launchers' ports (Win32, the Smart Pro, the sysroots) | 7 |
+| [LPORT](#lport-the-launchers-ports-win32-the-smart-pro-the-sysroots) | the launchers' ports (Win32, the Smart Pro, the sysroots) | 9 |
 | [X](#x-the-harness-the-scripts-and-ci) | the harness, the scripts and CI | 1 |
 | [HX](#hx-hxs-game-on-dxengine) | HX's game on DXEngine: what `HX.dll` does that DXEngine does not yet | 0 |
 
@@ -55,6 +55,7 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
+| D.110 | On the Xbox 360, as on aarch64, a NaN that an operation makes is positive, where x86's, the original's CPU's, is negative: its text `1.#QNAN0` where the original's is `-1.#IND00` (`Utils/StrTools.cpp`, `float_text`), and `Abs`, `FMax` and `FMin` of it give the other sign, the engine's code the original's and the sign alone the CPU's. The choices: keep the CPU's own NaN, its text and sign differing from the original's on those CPUs alone; or give every NaN the script's natives make x86's sign there. Recommendation: keep it, by choice, the sign showing only in a NaN's text and in what `Abs`, `FMax` and `FMin` give of one | [the natives' edges](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#implemented-not-as-the-original) | Run: `NaNConsole` and `Nat6Console` on the console (the port's `tools/consolecap.sh`) and on linux-x86_64, 2026-11-21: 3 of the first's 20 lines and 5 of the second's 49 apart, each a NaN's sign, the rest alike |
 
 ## VM: the script VM and the object system
 
@@ -66,6 +67,8 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
+| PKG.66 | On the Xbox 360 the Save Game screen's free space is the largest it can show, 2,097,151 MB, whatever the drive holds: the console's C++ library is built without `statvfs` (the toolchain's `c++config.h`, `_GLIBCXX_HAVE_SYS_STATVFS_H` undefined), so `fs::space` fails there and `GetSaveFreeSpace` gives its cap, the largest int, as for space it cannot read (`Packages/DeusEx/UGameDirectory.cpp`), and the screen's refusal of a save for want of room (`minFreeDiskSpace`) never comes: a save on a full drive fails at its write, the slot kept whole and the player told (D.87, D.88). Should: the save drive's free space read from the kernel's volume information on the console. xbox360 alone | -- | Read |
+| PKG.67 | Housekeeping, not seen directly: on the Xbox 360 `std::filesystem::remove_all` fails on a folder that holds a folder, xsdk opening each with no sharing and libstdc++ deleting the inner one while it holds it open (a sharing violation: xsdk's HARDWARE.md, files renamed on the console). The engine's removals of a save slot (`Engine.cpp`: a save's new and old folders, `TidySaveSlots`, `DeleteGame`, DELETEGAME) meet folders of files alone, so only a folder a player put in a slot, which no save makes, would stay | Housekeeping, not seen directly | Read |
 
 ## PHYS: physics, traces and movers
 
@@ -109,6 +112,7 @@ owner rules.
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
 | AUD.27 | Fixed (DXEngine 8d0ce868), its run on Windows due: the sound stayed on the output that was the default at the start, the bundled OpenAL Soft 1.23.1's WASAPI backend following no change of the default device, so a headset plugged in and made the default, or another output picked from the taskbar, was not followed until the game started again, where the original's DirectSound follows the new default. The engine carries OpenAL Soft 1.25.2, asks for its default-device event (`ALC_SOFT_system_events`) and the mixing thread opens the output on the new default a quarter second after the last one, unless it plays there already (`Audio/AudioDevice.cpp`, `WatchDefaultDevice`). Run here: the Linux build's recorded sound before and after within 0.3 dB, the Windows build playing under Wine, which has no default to switch. A platform matter, windows-x86_64 alone | Sound | Run due: real Windows, the default output switched during play: the log's `Audio: the output follows the system's default device`, the sound on the new output |
+| AUD.29 | Housekeeping, not seen directly: on a big-endian machine (the Xbox 360) dr_wav reads a 24-bit PCM sound as noise and an A-law or µ-law one garbled: its big-endian read swaps each sample's bytes (`drwav_read_pcm_frames_be`) before a decode that takes them little endian, the A-law and µ-law bytes swapped in pairs as 16-bit words (`Thirdparty/dr_wav.h`), and a Debug build stops at its assert on 8-bit PCM. The game's sounds are 8- and 16-bit PCM, as Galaxy's samples are (galaxy-dll.md), and read right in a Release build: only a mod's sound of those kinds meets it | Housekeeping, not seen directly | Read |
 
 ## ENG: the engine, its input and its config
 
@@ -119,6 +123,7 @@ owner rules.
 | ENG.59 | Housekeeping, not seen directly: a surface's texture falls back to `DefaultTexture` and is never read (`Render/VisibleFrame.cpp`, the surface's draw), its flags taken from `surface.Material` alone; whether the original takes `DefaultTexture`'s flags for a surface with no texture is unread |  | Read |
 | ENG.61 | Housekeeping, not seen directly: a mouse's move is offered to the root window before the console: the window's raw move goes to the root window first, and only one it leaves becomes the `MouseX` and `MouseY` axis events the console's `KeyEvent` then sees (`Engine.cpp`, `OnWindowRawMouseMove`, `UpdateInput`), where the original asks the console first of every key, button and axis (`UEngine::InputEvent`, Engine.dll `0x103814e0`; engine-dll.md, a key's binding). A key's and a button's press and release, and the wheel's, go the original's way (DXEngine 4932f007: `KeyOrderConsole`, the main menu up and keys held, both engines' consoles logging them). So while a window holds the mouse no move reaches the console's script; the stock console takes none. Every port | Housekeeping, not seen directly | Read |
 | ENG.62 | On the Xbox 360 a new game started from the game's main menu ends as Liberty Island starts, the title out of memory: after the map's collection it holds 415.2 MB of its 480, the GPU's memory among them, and the kernel refuses the next 16 MiB (`std::bad_alloc`, the engine's end, its hand-back to DXLauncher status 1). Liberty Island started by `--url` holds 340.3 MB after the same collection, and 3,125 objects fewer: the main menu's map and the intro leave some 75 MB the travel does not give back. What holds it is not found. | -- | Run: a game DXLauncher handed over on the console, 2026-11-21, its menus worked by hand with the pad (DXController's mode), XAM's keyboard taking the new game's name; its log (the profile's `last-run.log`): the collections at `DX.dx` 309.5 MB, `00_Intro` 378.8 MB, `01_NYC_UNATCOIsland` 415.2 MB, then `NtAllocateVirtualMemory(16388 KB) failed: 0xC0000017`; Liberty Island by `--url` the same day, 340.3 MB (the port's `scripts/dx.sh profile xbox360`) |
+| ENG.63 | Housekeeping, not seen directly, the Xbox 360's: MEMSTAT answers `Phys=0K Pagef=0K`, `/proc/meminfo` being Linux's (`Engine.cpp`, `SystemExec`), where the kernel's figure the collector logs (`MmQueryStatistics`) would give the title's free memory; an exception thrown while `GameApp::main` reports one, as out of memory in the report itself, leaves the engine's thread without the hand-back to DXLauncher, the console at its dashboard (`MainGame.cpp`, `EngineThread`); and the script VM's function cache and the Vulkan device's texture cache are keyed by 64 bits, which the console's 32-bit `size_t` hashes by their low half, a function's states sharing a bucket (`VM/ScriptCall.cpp`, `RenderDevice/Vulkan/TextureManager.h`) | Housekeeping, not seen directly | Read |
 
 ## WIN: the game window
 
@@ -171,6 +176,8 @@ owner rules.
 | LPORT.18 | Fixed (linux-x86_64's 52d0f86, linux-aarch64's e74bc00), its run on GNOME due: on a Wayland session whose compositor draws no window's frame (GNOME's; SDL3 takes Wayland there from GNOME 48, mutter having fifo-v1) SDL3 draws the frame with libdecor, loaded at run time and not shipped, and with `libdecor-0.so.0` missing the launcher's window and the engine's SDL3 one had no title bar, no close button, no move or resize by the mouse. A start asks SDL for X11 first (`SDL_VIDEO_DRIVER=x11,wayland`, which the engine inherits) where X11 is at hand, libdecor does not open and the compositor, asked in one round trip, offers no xdg-decoration; a compositor that draws the frame keeps Wayland, and a driver the player chose is kept (`test_startup`; the probe run on KWin, which answers that it draws it). The engine run by hand on such a session, with no launcher, has no title bar still. linux-x86_64 and linux-aarch64 |  | Run due: GNOME 48 or later with libdecor removed (`rpm -e --nodeps libdecor`): the launcher's window and the game's with their title bars |
 | LPORT.19 | Housekeeping, not seen directly: small defects of the Windows port left: `dxl_path_mtime` and a run's end time are a `long`, 32 bits there, good to 2038 (`src/core/paths.h`, `src/core/lastrun.h`); and `deusex-launcher.exe --install-desktop` and `--remove-desktop` say a failure on stderr alone (`src/screens/window.c`, `dxl_window_desktop_entry`), which a start with no console to borrow (a shortcut's, the Run box's) shows nowhere: the Start menu's entry is not made and nothing says so, where a box of the system's, as a start that stops short has, would say it. windows-x86_64 alone |  | Read |
 | LPORT.22 | Fixed (windows-x86_64's 1f81660), its run on Windows due: a sign-out, a shutdown or an update's restart while the game played ended both programs where they were, the next start opening Recovery. Each program keeps a hidden top-level window whose `WM_ENDSESSION` is the launcher's stop, the run recorded as stopped and `Running.ini` taken away inside the 5 s Windows gives (`test_gamefiles`' `test_session_end` under Wine, the messages sent by the test). Whether Windows' broadcast reaches the hidden window, in what order and how soon it ends the game and the launcher, and the 5 s itself, Windows alone tells (Wine sends no session's end). windows-x86_64 alone |  | Run due: on Windows, Play, then `shutdown /r /t 0` (and a sign-out): after it, `LastRun.ini` says the run was stopped, no `Running.ini`, and the next start opens Home |
+| LPORT.25 | On the Xbox 360 the launcher's own pad mappings reach the engine cut: it gives the engine `SDL_GAMECONTROLLERCONFIG`, a line a mapping and a line its copy (`src/app/run.c`, `engine_env`; `src/core/padmap.c`), as an `--env=` word of the launch data (`src/platform/xbox360/process.c`, `launch_data`), which checks its words for a line break but not the environment, and the engine splits its launch data at each line (DXEngine's `MainGame.cpp`, `ConsoleArgs`): the first mapping is set, and each other line is a word of the engine's, examined as a game folder and passed over; two or three mappings with their copies pass the launch data's 1,020 bytes, and the start is refused, the words said too long. The console has no mapping wizard (`DXL_DXC_ALWAYS`): a `gamecontrollerdb.txt` put in `game:/DXLauncher/data` by hand meets it. Should: a value with a line break refused, as a word's is, or the launch data's lines escaped. xbox360 alone |  | Read. Run due: a mapping in `game:/DXLauncher/data/gamecontrollerdb.txt` and Home's Play: the engine's log with the mapping's copy as a word |
+| LPORT.26 | Housekeeping, not seen directly: the Xbox 360's `long` is 32 bits, as Windows' is (LPORT.19): `dxl_path_mtime` and a run's end time are good to 2038 (`src/core/paths.h`, `src/core/lastrun.h`), and the server browser's clock, milliseconds since the console's start in a `long` (`src/platform/xbox360/net.c`, `now_ms`), wraps after 24.8 days, a lookup's deadline with it. xbox360 alone |  | Read |
 
 ## X: the harness, the scripts and CI
 
