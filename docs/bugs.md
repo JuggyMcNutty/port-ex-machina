@@ -33,7 +33,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [AI](#ai-the-npcs) | the NPCs | 0 |
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
-| [NET](#net-the-network) | the network | 1 |
+| [NET](#net-the-network) | the network | 3 |
 | [REN](#ren-the-renderer) | the renderer | 6 |
 | [AUD](#aud-the-audio) | the audio | 2 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 8 |
@@ -95,6 +95,8 @@ owner rules.
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
 | NET.45 | Housekeeping, not seen directly: a client's `?Class=` makes the server look the class up by name before the game's `Login` picks the pawn (`Engine.cpp:3687-3690`), opening the tables of any package on its own paths (`Package/PackageManager.cpp:1013-1018`, a failure caught), the original's: unread; the net priority's `(int)std::lrint` of a product that overflows in a client's first second of stats (`Network/NetServer.cpp:184`) gives a 64-bit long cut on Linux and `LONG_MIN` on Windows, the original's conversion unread | Housekeeping, not seen directly | Read. Each needs a reading of the original: whether its `SpawnPlayActor` loads a client's `Class=` package before `Login`, and its float-to-int there |
+| NET.47 | On the Xbox 360 the engine's title has 8 UDP sockets, XAM's own number, its network log taking one: the game's Join Internet screen pings its servers several at once, a `DeusExServerPing` (a UdpLink) each, and from the eighth socket on its `BindPort` fails (`BindPort: socket failed`, `DeusExServerPing: Port failed to bind. Attempt 0`, then 1), the ping given up after its attempts, those servers left unpinged; a script's eighth link of any kind fails the same. xsdk raises XAM's limits for a title that defines `xsdk_network_limits` (up to 232 sockets of each kind and 63 KB buffers: xsdk's `net.h`), which the engine's title does not, so its buffers are XAM's 16 KB too. Should: the title defining it, with datagram sockets for the most the game opens at once and buffers for a server's traffic. DXLauncher's server browser asks every server on one socket. xbox360 alone | -- | Run: `LinkConsole` on the console (the port's `tools/consolecap.sh`) and on linux-x86_64, 2026-11-21: 7 of its 20 UdpLinks bound on the console, 20 on the desktop; `NetConsole`, the game's Join Internet screen opened: 4 pings' `socket failed` and their 8 `Port failed to bind` lines on the console, none on the desktop |
+| NET.48 | Housekeeping, not seen directly: on the Xbox 360 `InternetLink`'s `GetLocalIP` gives 127.0.0.1: the UDP socket it connects outward names no local address there (`Packages/IpDrv/UInternetLink.cpp`), where the console's own is xsdk's `xsdk_net_address`, as the net driver's `-PRIMARYNET` takes it; no stock script calls it | Housekeeping, not seen directly | Run: `NetConsole` on the console, 2026-11-21: `local address 127.0.0.1:0`, the desktop's its own address |
 
 ## REN: the renderer
 
