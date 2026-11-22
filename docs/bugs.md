@@ -26,9 +26,9 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 
 | Section | Area | Open |
 |---|---|---|
-| [D](#d-for-the-owner) | differences made on purpose, for the owner to rule on or ruled to change | 1 |
+| [D](#d-for-the-owner) | differences made on purpose, for the owner to rule on or ruled to change | 0 |
 | [VM](#vm-the-script-vm-and-the-object-system) | the script VM and the object system | 2 |
-| [PKG](#pkg-saving-loading-travel-and-the-loading-screen) | saving, loading, travel and the loading screen | 2 |
+| [PKG](#pkg-saving-loading-travel-and-the-loading-screen) | saving, loading, travel and the loading screen | 1 |
 | [PHYS](#phys-physics-traces-and-movers) | physics, traces and movers | 0 |
 | [AI](#ai-the-npcs) | the NPCs | 0 |
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
@@ -55,7 +55,6 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
-| D.110 | On the Xbox 360, as on aarch64, a NaN that an operation makes is positive, where x86's, the original's CPU's, is negative: its text `1.#QNAN0` where the original's is `-1.#IND00` (`Utils/StrTools.cpp`, `float_text`), and `Abs`, `FMax` and `FMin` of it give the other sign, the engine's code the original's and the sign alone the CPU's. The choices: keep the CPU's own NaN, its text and sign differing from the original's on those CPUs alone; or give every NaN the script's natives make x86's sign there. Recommendation: keep it, by choice, the sign showing only in a NaN's text and in what `Abs`, `FMax` and `FMin` give of one | [the natives' edges](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#implemented-not-as-the-original) | Run: `NaNConsole` and `Nat6Console` on the console (the port's `tools/consolecap.sh`) and on linux-x86_64, 2026-11-21: 3 of the first's 20 lines and 5 of the second's 49 apart, each a NaN's sign, the rest alike |
 
 ## VM: the script VM and the object system
 
@@ -69,7 +68,6 @@ owner rules.
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
 | PKG.67 | Housekeeping, not seen directly: on the Xbox 360 `std::filesystem::remove_all` fails on a folder that holds a folder, xsdk opening each with no sharing and libstdc++ deleting the inner one while it holds it open (a sharing violation: xsdk's HARDWARE.md, files renamed on the console). The engine's removals of a save slot (`Engine.cpp`: a save's new and old folders, `TidySaveSlots`, `DeleteGame`, DELETEGAME) meet folders of files alone, so only a folder a player put in a slot, which no save makes, would stay | Housekeeping, not seen directly | Read |
-| PKG.68 | Housekeeping, not seen directly: `SaveGame` returns before the level is saved: DXEngine's native takes the slot, the description and the snapshot (`Packages/DeusEx/UDeusExPlayer.cpp`, `SaveGame`) and writes the save after the tick or the frame it was asked in (`Engine.cpp`, `WritePendingSave`), where the original's saves within the call. The script's lines after the call run first, and the save holds what they did: the Save Game screen's `localRoot.Show()`, after its `SaveGame` (`MenuScreenSaveGame.SaveGame`), comes before the save and its `SAVING` frame; what that frame shows there is not measured | Housekeeping, not seen directly | Run: `LoadingConsole` and `MissingSlotConsole`, both engines, linux-x86_64, 2026-10-30 to 2026-11-19: the `SAVING` tick and frame before the line `SaveHelper` logs after its call in each of the original's 8 runs, after it in each of DXEngine's 32 |
 
 ## PHYS: physics, traces and movers
 
