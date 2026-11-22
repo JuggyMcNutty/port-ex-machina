@@ -120,7 +120,8 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   each port's launcher alone in deusex-launcher's; DXEngine and the launcher run the same jobs
   on pull requests and by hand, never on a push, which would build against the old pins
   ([CI](docs/DEVELOPMENT.md#ci)).
-- **The Xbox 360 on xsdk**: titles on the retail kernel of an RGH or JTAG console, built by
+- **The Xbox 360 on xsdk**: titles on the retail kernel of an RGH or JTAG console, developed and
+  verified there, never on a devkit kernel shadowbooted (RGLoader), built by
   [xsdk](https://github.com/xenosworks/xsdk)'s toolchain (nxdk is the original Xbox's), its SDL3
   (SDL-xenon) and its Vulkan (vulkan4xenon), each pinned by commit; the engine a title of its
   own first, DXLauncher's title after; the console reached over xbdm; the launcher's branch begun
