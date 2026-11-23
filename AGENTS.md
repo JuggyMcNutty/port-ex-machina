@@ -64,7 +64,7 @@ the engine's title and taking it back, its pages the console's: the Smart Pro's 
 settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
 `game:/Mods` and switched on there, DXController always on. DXCapture's scripted runs on the
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
-what the port's README's Verified names, REN.97 the largest. The launcher's
+what the port's README's Verified names; the engine starts in 12.6 s (ENG.65). The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
