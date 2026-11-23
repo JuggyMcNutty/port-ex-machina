@@ -64,7 +64,7 @@ the engine's title and taking it back, its pages the console's: the Smart Pro's 
 settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
 `game:/Mods` and switched on there, DXController always on. DXCapture's scripted runs on the
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
-what the port's README's Verified names; the engine starts in 12.6 s (ENG.65). The launcher's
+what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
@@ -164,7 +164,9 @@ Decided work for later sessions, each deleted when it is done.
   threads the limit (the port's README, Performance): which of a coarser occlusion test, the
   meshes' preparation on worker threads, or the next frame's visibility worked out while this one
   draws, the owner's to choose; the game played with the pad and the sound listened to there,
-  the menus' pad and XAM's keyboard working; its CI job; then its pins and release.
+  the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
+  sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
+  port's README, the start); its CI job; then its pins and release.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 
