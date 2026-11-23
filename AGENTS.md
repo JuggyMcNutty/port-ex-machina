@@ -56,7 +56,7 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 11.3
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 12.6
 frames a second, saves crossing to and from the PC, a new game from the menu within its memory
 by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
 dedicated server; DXLauncher's title plays it there, handing the game to
@@ -160,10 +160,11 @@ Decided work for later sessions, each deleted when it is done.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at a
-  playable rate, 11.3 frames a second now, the engine's own work on one of the CPU's six hardware
-  threads the limit (the port's README, Performance): a coarser occlusion grid first, conservative
-  (the owner's choice), then the meshes' preparation on worker threads or the next frame's
-  visibility worked out while this one draws; the game played with the pad and the sound listened to there,
+  playable rate, 12.6 frames a second now, the engine's own work on one of the CPU's six hardware
+  threads the limit (the port's README, Performance): the meshes' preparation on worker threads
+  or the next frame's visibility worked out while this one draws, the owner's to choose (a coarser
+  occlusion grid, the owner's first choice, measured slower than the exact one, its row ends
+  batched); the game played with the pad and the sound listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
