@@ -161,12 +161,15 @@ Decided work for later sessions, each deleted when it is done.
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's aim of 720p at 60 frames a second or 1080p at 30,
   15.4 at 720p now (Hong Kong's market 19.8, Area 51's bunker 23.4), the GPU's frame 12.3 ms
-  there, the engine's thread the limit (the port's README, Performance): the owner's choice
-  (2026-11-23), each giving the same picture, the meshes' vertices and lights worked out on
-  worker threads (done, DXEngine `4228f390`), then the visibility walk split by the screen's rows
-  among three cores, its results merged in the walk's order (the next frame's visibility worked
-  out while this one draws not chosen; a coarser occlusion grid measured slower than the exact
-  one); the game played with the pad and the sound listened to there,
+  there, the engine's thread the limit (the port's README, Performance): the owner's choices
+  (2026-11-23), each giving the same picture: the meshes' vertices and lights worked out on
+  worker threads (done, DXEngine `4228f390`); the render device on a thread of its own, its calls
+  recorded on the engine's thread and made there a frame behind (~6 ms of the frame), then the
+  game tick overlapped with the drawing decided with its numbers (it needs a frozen copy of the
+  game state for the renderer); not the visibility walk split by rows, which cannot give the
+  same picture (a surface fills a row past its node's box, an actor's box sticks out of it), nor
+  a coarser occlusion grid (measured slower); the game played with the pad and the sound
+  listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
