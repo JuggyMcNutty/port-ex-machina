@@ -56,7 +56,7 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 14.0
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 14.6
 frames a second, saves crossing to and from the PC, a new game from the menu within its memory
 by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
 dedicated server; DXLauncher's title plays it there, handing the game to
@@ -160,10 +160,10 @@ Decided work for later sessions, each deleted when it is done.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's aim of 720p at 60 frames a second or 1080p at 30,
-  14.0 at 720p now, the GPU's frame 12.3 ms there, the engine's own work on one of the
-  CPU's six hardware threads the limit (the port's README, Performance): the owner's choice
-  (2026-11-23), each giving the same picture, the meshes' vertices and lights worked out on worker
-  threads, then the visibility walk split by the screen's rows among three cores, its results
+  14.6 at 720p now, the GPU's frame 12.3 ms there, the engine's thread the limit (the port's
+  README, Performance): the owner's choice (2026-11-23), each giving the same picture, the meshes'
+  vertices and lights worked out on worker threads (done, DXEngine `4228f390`), then the
+  visibility walk split by the screen's rows among three cores, its results
   merged in the walk's order (the next frame's visibility worked out while this one draws not
   chosen; a coarser occlusion grid measured slower than the exact one); the game played with the
   pad and the sound listened to there,
