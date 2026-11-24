@@ -165,11 +165,14 @@ Decided work for later sessions, each deleted when it is done.
   (2026-11-23), each giving the same picture: the meshes' vertices and lights worked out on
   worker threads (done, DXEngine `4228f390`); the render device on a thread of its own, its calls
   recorded on the engine's thread (done, DXEngine-xbox360 `e23695c2`, and the sound's threads
-  moved off the engine's hardware thread, `0f543ec4`); then the
-  game tick overlapped with the drawing decided with its numbers (it needs a frozen copy of the
-  game state for the renderer); not the visibility walk split by rows, which cannot give the
-  same picture (a surface fills a row past its node's box, an actor's box sticks out of it), nor
-  a coarser occlusion grid (measured slower); the game played with the pad and the sound
+  moved off the engine's hardware thread, `0f543ec4`); then exact increments, each 1-3 ms: the
+  BSP surfaces' light and fog maps built on the worker threads ahead of their draws, as the
+  meshes' are, then the tick's scripts and the visibility walk's internals, each profiled on the
+  console first; not the next tick overlapped with the drawing (only the scene's drawing could
+  overlap it, the visibility pass stamping what the tick reads: some 10 ms at best, from a frozen
+  copy of the game state), nor the visibility walk split by rows, which cannot give the same
+  picture (a surface fills a row past its node's box, an actor's box sticks out of it), nor a
+  coarser occlusion grid (measured slower); the game played with the pad and the sound
   listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
