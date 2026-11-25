@@ -44,7 +44,11 @@ git is the record. Every session loads it, so keep it small.
   crosses only by a deliberate cherry-pick ([the branches](docs/PORTING.md#the-branches)).
 - **Engine branches**: `main`, and a branch for a port whose engine has code of its own
   (`xbox360`), which holds that code alone and merges `main` at each pin; a change that serves
-  every port goes on `main` ([an engine branch](docs/PORTING.md#an-engine-branch)).
+  every port goes on `main` ([an engine branch](docs/PORTING.md#an-engine-branch)). A change for
+  speed that gives the original's results by another route, proven so, goes where any change
+  goes; one whose results differ from the original's, or that would hold back another port or
+  make another target harder to maintain, goes on `experimental-performance`, branched from
+  `xbox360` and merging it, made when the first such change comes.
 - **Done** means `scripts/dx.sh test` and `scripts/dx.sh check` pass, and every cross port that
   ships ([the list](docs/DEVELOPMENT.md#the-development-platform-linux-x86_64)) builds
   warning-free, Windows' tests passing under Wine (`scripts/dx.sh test windows-x86_64`). An
@@ -159,22 +163,26 @@ Decided work for later sessions, each deleted when it is done.
   takes the game's stock 2,600 for 20,000.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
-  the game played on the console at the owner's aim of 720p at 60 frames a second or 1080p at 30,
-  19.0 at 720p now (Hong Kong's market 23.9, Area 51's bunker 28.5), the GPU's frame 12.3 ms
-  there, the engine's thread the limit (the port's README, Performance): the owner's choices
-  (2026-11-23), each giving the same picture: the meshes' vertices and lights worked out on
-  worker threads (done, DXEngine `4228f390`); the render device on a thread of its own, its calls
-  recorded on the engine's thread (done, DXEngine-xbox360 `e23695c2`, and the sound's threads
-  moved off the engine's hardware thread, `0f543ec4`); then exact increments, each 1-3 ms (done:
-  the level's actors' passes for its lights, ambient sounds and brushes on the workers, a wet
-  texture's step, the workers off the engine's core, `0ab985e4`): the BSP surfaces' light and fog
-  maps built on the worker threads ahead of their draws, as the meshes' are, the tick's scripts
-  and the visibility walk's internals, each profiled on the console first; not the next tick overlapped with the drawing (only the scene's drawing could
-  overlap it, the visibility pass stamping what the tick reads: some 10 ms at best, from a frozen
-  copy of the game state), nor the visibility walk split by rows, which cannot give the same
-  picture (a surface fills a row past its node's box, an actor's box sticks out of it), nor a
-  coarser occlusion grid (measured slower); the game played with the pad and the sound
-  listened to there,
+  the game played on the console at the owner's target of 720p at 30 frames a second
+  (2026-11-24; 60 beyond the Xenon with the original's results, an island frame some 78 ms of
+  work on all its threads; native 1080p wanting a display mode xsdk has not), 19.0 at 720p now
+  (Hong Kong's market 23.9, Area 51's bunker 28.5), the GPU's frame 12.3 ms there, the engine's
+  thread the limit (the port's README, Performance): the owner's choices (2026-11-23), each
+  giving the same picture: the meshes' vertices and lights worked out on worker threads (done,
+  DXEngine `4228f390`); the render device on a thread of its own, its calls recorded on the
+  engine's thread (done, DXEngine-xbox360 `e23695c2`, and the sound's threads moved off the
+  engine's hardware thread, `0f543ec4`); then exact increments, each 1-3 ms (done: the level's
+  actors' passes for its lights, ambient sounds and brushes on the workers, a wet texture's step,
+  the workers off the engine's core, `0ab985e4`): the BSP surfaces' light and fog maps built on
+  the worker threads ahead of their draws, as the meshes' are; the visibility walk's geometry
+  (its polygons' clip, projection and row ends, its boxes' frustum tests and rectangles) worked
+  out on the workers ahead of the walk, its decisions on the engine's thread in the original's
+  order, the same walk on every port; the tick's scripts; each profiled on the console first;
+  then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 8-10
+  ms), the owner's to decide once those are measured; not the visibility walk split by rows,
+  which cannot give the same picture (a surface fills a row past its node's box, an actor's box
+  sticks out of it), nor a coarser occlusion grid (measured slower); the game played with the pad
+  and the sound listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
