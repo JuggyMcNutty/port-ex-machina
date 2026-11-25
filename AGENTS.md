@@ -60,7 +60,7 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 19.0
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 20.6
 frames a second, saves crossing to and from the PC, a new game from the menu within its memory
 by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
 dedicated server; DXLauncher's title plays it there, handing the game to
@@ -165,19 +165,19 @@ Decided work for later sessions, each deleted when it is done.
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second
   (2026-11-24; 60 beyond the Xenon with the original's results, an island frame some 78 ms of
-  work on all its threads; native 1080p wanting a display mode xsdk has not), 19.0 at 720p now
-  (Hong Kong's market 23.9, Area 51's bunker 28.5), the GPU's frame 12.3 ms there, the engine's
-  thread the limit (the port's README, Performance): the owner's choices (2026-11-23), each
+  work on all its threads; native 1080p wanting a display mode xsdk has not), 20.6 at 720p now
+  (Hong Kong's market 27.0, Area 51's bunker 29.7, 33.2 ms by 300-frame means), the GPU's frame
+  12.3 ms there, the engine's thread the limit (the port's README, Performance): the owner's
+  choices (2026-11-23), each
   giving the same picture: the meshes' vertices and lights worked out on worker threads (done,
   DXEngine `4228f390`); the render device on a thread of its own, its calls recorded on the
   engine's thread (done, DXEngine-xbox360 `e23695c2`, and the sound's threads moved off the
   engine's hardware thread, `0f543ec4`); then exact increments, each 1-3 ms (done: the level's
   actors' passes for its lights, ambient sounds and brushes on the workers, a wet texture's step,
-  the workers off the engine's core, `0ab985e4`): the BSP surfaces' light and fog maps built on
-  the worker threads ahead of their draws, as the meshes' are; the visibility walk's geometry
-  (its polygons' clip, projection and row ends, its boxes' frustum tests and rectangles) worked
-  out on the workers ahead of the walk, its decisions on the engine's thread in the original's
-  order, the same walk on every port; the tick's scripts; each profiled on the console first;
+  the workers off the engine's core, `0ab985e4`; the light maps' casts by tables and in runs,
+  their builds few and costly, DXEngine `f5a6ff38`, DXEngine-xbox360 `08ad5a59`; the visibility
+  walk's geometry worked out on the workers ahead of the walk, its decisions the engine thread's
+  in the original's order, DXEngine `bd1f73fe`): the tick's scripts, profiled on the console first;
   then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 8-10
   ms), the owner's to decide once those are measured; not the visibility walk split by rows,
   which cannot give the same picture (a surface fills a row past its node's box, an actor's box
