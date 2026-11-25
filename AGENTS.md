@@ -179,8 +179,10 @@ Decided work for later sessions, each deleted when it is done.
   walk's geometry worked out on the workers ahead of the walk, its decisions the engine thread's
   in the original's order, DXEngine `bd1f73fe`, `29ee7509`, `b8691c95`; the tick's scripts
   profiled, some 6 ms on the island spread over some 50 functions, none alone over a fifth);
-  then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 8-10
-  ms), the owner's to decide once those are measured; not the visibility walk split by rows,
+  then, the owner's choice (2026-11-25), more exact increments first, each 0.5-2 ms: the walk's
+  surface steps, the proxies' set-up, the light maps' lookups, the HUD, the script interpreter;
+  then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 5-10
+  ms), on `experimental-performance`, its upkeep the other targets'; not the visibility walk split by rows,
   which cannot give the same picture (a surface fills a row past its node's box, an actor's box
   sticks out of it), nor a coarser occlusion grid (measured slower); the game played with the pad
   and the sound listened to there,
