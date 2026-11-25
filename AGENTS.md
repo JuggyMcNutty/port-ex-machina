@@ -60,7 +60,7 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 23.3
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at 25.1
 frames a second, saves crossing to and from the PC, a new game from the menu within its memory
 by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
 dedicated server; DXLauncher's title plays it there, handing the game to
@@ -165,9 +165,9 @@ Decided work for later sessions, each deleted when it is done.
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second
   (2026-11-24; 60 beyond the Xenon with the original's results, an island frame some 78 ms of
-  work on all its threads; native 1080p wanting a display mode xsdk has not), 23.3 at 720p now
-  (42.4 ms by 300-frame means; Hong Kong's market 28.8, 36.6 ms; Area 51's bunker 34.8, 31.1
-  ms, past the target), the GPU's frame 12.3 ms there, the engine's thread the limit (the port's
+  work on all its threads; native 1080p wanting a display mode xsdk has not), 25.1 at 720p now
+  (39.3 ms by 300-frame means; Hong Kong's market 28.8, 35.7 ms; Area 51's bunker 34.1, past
+  the target), the GPU's frame 12.3 ms there, the engine's thread the limit (the port's
   README, Performance): the owner's choices (2026-11-23), each giving the same picture: the
   meshes' vertices and lights worked out on worker threads (done,
   DXEngine `4228f390`); the render device on a thread of its own, its calls recorded on the
@@ -179,8 +179,10 @@ Decided work for later sessions, each deleted when it is done.
   walk's geometry worked out on the workers ahead of the walk, its decisions the engine thread's
   in the original's order, DXEngine `bd1f73fe`, `29ee7509`, `b8691c95`; the tick's scripts
   profiled, some 6 ms on the island spread over some 50 functions, none alone over a fifth);
-  then, the owner's choice (2026-11-25), more exact increments first, each 0.5-2 ms: the walk's
-  surface steps, the proxies' set-up, the light maps' lookups, the HUD, the script interpreter;
+  then, the owner's choice (2026-11-25), more exact increments first, each 0.5-2 ms (done: the
+  sky's spans appended where they go, its frame's grid from bits, its walk ahead, DXEngine
+  `50a10a7a`, `6b39f9ca`): the proxies' set-up, the light maps' lookups, the HUD, the script
+  interpreter;
   then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 5-10
   ms), on `experimental-performance`, its upkeep the other targets'; not the visibility walk split by rows,
   which cannot give the same picture (a surface fills a row past its node's box, an actor's box
