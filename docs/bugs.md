@@ -34,7 +34,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 5 |
+| [REN](#ren-the-renderer) | the renderer | 4 |
 | [AUD](#aud-the-audio) | the audio | 3 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 4 |
 | [WIN](#win-the-game-window) | the game window | 12 |
@@ -75,7 +75,7 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
-| AI.25 | Paul Denton on Liberty Island's dock runs up to the player for his first conversation, reaches him, backs off for a moment, then the conversation starts; the original's Paul stops and talks. Not yet known whether the overlap's late LastRenderTime (DXE_OVERLAP) or the engine's own pawn movement does it | -- | Seen: the owner's play on the console, 2026-11-27 18:22-18:55, DXEngine-xbox360 experimental-performance 798c41a4 with DXE_OVERLAP=1, its network log build/xbox360/play/20261127/. Due: the same approach in DXEngine serial, overlapped, and the original (AIConsole's census around MeetPaul) |
+| AI.25 | Paul Denton on Liberty Island's dock runs up to the player for his first conversation, reaches him, backs off for a moment, then the conversation starts; the original's Paul stops and talks. Seen with the overlap alone (DXE_OVERLAP, shelved), whose LastRenderTime comes a tick late; not yet known whether the serial engine's pawn movement does it too | -- | Seen: the owner's play on the console, 2026-11-27 18:22-18:55, DXEngine-xbox360 experimental-performance 798c41a4 with DXE_OVERLAP=1, its network log build/xbox360/play/20261127/. Due: the same approach in DXEngine serial and the original (AIConsole's census around MeetPaul) |
 
 ## DX: DeusEx's natives
 
@@ -104,7 +104,6 @@ owner rules.
 | REN.83 | Fixed by reading (DXEngine 2f6bd44a), its run due: the X11 window refused a depth-30 visual at the software device's first present, the game ending with "The X11 display's visual is not 8-bit BGRA"; it packs the frame to 10:10:10, each channel widened to 10 bits. By hand, or after SDL3 fails. Linux ports | The software device | Run due: a depth-30 X desktop (a 10-bit output) with `DXE_DISPLAY_BACKEND=X11` and the software device: the picture, its colours a depth-24 session's (the harness runs on the desktop's own display, which is 8-bit) |
 | REN.92 | Housekeeping, not seen directly: the X11 window's EGL path needs EGL 1.5 (`eglGetPlatformDisplay`, looked up by its address and refused cleanly where it is missing: `DXWidgets/src/window/x11/x11_display_window.cpp`), so a vendor's EGL 1.4 (Mali's, PowerVR's) gets the software device, by hand alone (DXLauncher asks for the SDL windows): an `EGL_KHR_create_context` path for 1.4 is a small feature, for the owner to weigh | Housekeeping, not seen directly | Read |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
-| REN.103 | With the overlap (DXE_OVERLAP, experimental-performance) world items and NPCs show a "predictive trail" as the player walks past, the held weapon not: the scene thread draws them while the next tick moves them (its races, accepted in the prototype). Should: the scene drawn from a snapshot of what it reads, taken before the next tick | -- | Seen: the owner's play on the console, 2026-11-27 18:22-18:55, DXEngine-xbox360 experimental-performance 798c41a4 with DXE_OVERLAP=1, its network log build/xbox360/play/20261127/ |
 
 ## AUD: the audio
 

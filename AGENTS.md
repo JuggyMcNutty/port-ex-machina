@@ -184,16 +184,15 @@ Decided work for later sessions, each deleted when it is done.
   `50a10a7a`, `6b39f9ca`; the light maps' lookups, 1.67 ms where 2.05, and the proxies' set-up,
   1.50 where 1.73, DXEngine `50de2372`, `cfaeeed8`; the HUD's 1.6 ms its scripts', none of the
   engine's own; the script interpreter's cost spread thin on the console, a virtual call's kept
-  lookup measured no faster there); the owner's ruling (2026-11-27): increments that small no
-  longer, the overlap next;
-  the drawing overlapped with the next tick on `experimental-performance` (DXEngine-xbox360
-  `678270d4`, `09100e77`, with `--env=DXE_OVERLAP=1`): a prototype that accepts races, the scene's
-  walk and draws on a thread of their own, Liberty Island 31.9-32.7 ms where 38.3, Hong Kong's
-  market 27.2-28.6 where 34.6, Area 51's bunker 23.4-25.1 where 29.0; the owner's play of it
-  (2026-11-27, bugs.md's items "Seen: the owner's play") showed its trail on moving things
-  (REN.103) and ended out of memory in UNATCO HQ (ENG.69); next, the owner's to choose, the
-  scene drawn from a snapshot taken before the next tick, the memory found, and a launcher
-  switch for it; not the visibility walk split by rows,
+  lookup measured no faster there); the owner's ruling (2026-11-28): next, the exact work the
+  engine's thread still does moved to the other hardware threads, and other exact gains, then
+  a Quality/Performance preset of the console's own in DXLauncher, its settings measured
+  there; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
+  prototype on `experimental-performance` (DXEngine-xbox360 `678270d4`, `09100e77`,
+  `--env=DXE_OVERLAP=1`, Liberty Island 31.9-32.7 ms where 38.3) races the tick, which a net
+  game's replication makes a crash, takes the frame's `LastRenderTime` a tick late into the AI
+  and the server's relevancy, and puts the device a frame behind the pad, kept as a record,
+  never offered; not the visibility walk split by rows,
   which cannot give the same picture (a surface fills a row past its node's box, an actor's box
   sticks out of it), nor a coarser occlusion grid (measured slower); the game played with the pad
   and the sound listened to there,
