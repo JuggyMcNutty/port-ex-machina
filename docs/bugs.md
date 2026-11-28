@@ -70,7 +70,6 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
-| PHYS.44 | A poison barrel shot on Liberty Island makes no gas: `Barrel1.Active.TakeDamage` logs "Could not find usable location when trying to spawn: PoisonGas", so the friendly UNATCO troops beside it take no poison. The spawn's free-place search refuses the cloud where the original's places it (an effect with no collision). Should: Spawn's placement for an actor that blocks nothing as the original's (Engine.dll SpawnActor, its FindSpot) | -- | Seen: the owner's play on the console, 2026-11-27 18:22-18:55, DXEngine-xbox360 experimental-performance 798c41a4 with DXE_OVERLAP=1, its network log build/xbox360/play/20261127/, the log at 18:46:49. Due: the barrel shot in both engines, the gas's spawn logged |
 
 ## AI: the NPCs
 
@@ -266,6 +265,7 @@ What HX's `HX.dll` does that DXEngine does not yet, for the player's own HX ([HX
 | ENG | On the Xbox 360 the travel from the intro warns `Accessed None` (`ThemeConsole`) | `MissionIntro.PreTravel`'s `Player`, None because the console's slow first frames (ENG.64) let the console's script travel before the intro's mission script began (no `InitStateMachine` line), so the intro had lowered no volume to put back |
 | NET | A DXEngine client never runs `PostNetBeginPlay` for an actor whose first bunch carries no value (`ViewsJoinConsole`'s marker from the original's server) | The original's `UActorChannel::ReceivedBunch` runs it at the same place, after a run of values (Engine.dll `0x103fd980`); it is the servers' bunches that differ (NET.51) |
 | NET | The first client of a DXEngine server just started logs some 200 `Accessed None` in its first 3 s, the next none (a lead the fixes after the dxcap data sweep met: `JoinConsole` and `MoverJoinConsole`, 2026-11-22) | The game's own, either engine on either side: the client's `PlayerPawn.ReplicateMove` reads its own `PlayerReplicationInfo.Ping` and `AugmentationDisplayWindow.GetTargetReticleColor` another player's `PlayerName` before the first player's replication info reaches it (a temporary hook naming the None context). DXCapture's `MoverJoinConsole` as the first client and then a second, linux-x86_64, 2026-11-22: of DXEngine's server, the original's client 130 and 7 of them, DXEngine's 205 and 10; of the original's server, DXEngine's 195 and 12; each second client none |
+| PHYS | A poison barrel shot on Liberty Island poisons no friendly UNATCO troop (the owner's play with the overlap, 2026-11-27, PHYS.44 then): `Barrel1.Active.TakeDamage` logged "Could not find usable location when trying to spawn: PoisonGas" | DXCapture's `GasConsole` (the barrels broken, a cloud brought to each standing troop), linux-x86_64 against the original, 2026-11-27: the gas made in both (19 to 30 clouds of each barrel's random spread, the original 25), and the troops' health alike to the point, 100 to 84, 96, 96 and 100 in both: the cloud's 1 point a second as the game's, a moving troop out of it at once. DXEngine logs each spot the spawn refuses, the original refuses them silently |
 
 ## Not yet read
 
