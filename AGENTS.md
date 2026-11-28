@@ -183,15 +183,27 @@ Decided work for later sessions, each deleted when it is done.
   sky's spans appended where they go, its frame's grid from bits, its walk ahead, DXEngine
   `50a10a7a`, `6b39f9ca`; the light maps' lookups, 1.67 ms where 2.05, and the proxies' set-up,
   1.50 where 1.73, DXEngine `50de2372`, `cfaeeed8`; the HUD's 1.6 ms its scripts', none of the
-  engine's own): the script interpreter;
-  then the drawing overlapped with the next tick, from a frozen copy of what it reads (some 5-10
-  ms), on `experimental-performance`, its upkeep the other targets'; not the visibility walk split by rows,
+  engine's own; the script interpreter's cost spread thin on the console, a virtual call's kept
+  lookup measured no faster there); the owner's ruling (2026-11-27): increments that small no
+  longer, the overlap next;
+  the drawing overlapped with the next tick on `experimental-performance` (DXEngine-xbox360
+  `678270d4`, `09100e77`, with `--env=DXE_OVERLAP=1`): a prototype that accepts races, the scene's
+  walk and draws on a thread of their own, Liberty Island 31.9-32.7 ms where 38.3, Hong Kong's
+  market 27.2-28.6 where 34.6, Area 51's bunker 23.4-25.1 where 29.0; the owner's play of it
+  (2026-11-27, bugs.md's items "Seen: the owner's play") showed its trail on moving things
+  (REN.103) and ended out of memory in UNATCO HQ (ENG.69); next, the owner's to choose, the
+  scene drawn from a snapshot taken before the next tick, the memory found, and a launcher
+  switch for it; not the visibility walk split by rows,
   which cannot give the same picture (a surface fills a row past its node's box, an actor's box
   sticks out of it), nor a coarser occlusion grid (measured slower); the game played with the pad
   and the sound listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
+- **Cheats with the pad** (the owner's, 2026-11-27): a player with no keyboard has no console
+  for `god`, `allammo` and the rest. To choose: a Cheats page in DXLauncher (switches kept with
+  the profile, given to the game at its start), an in-game menu on a pad combination through
+  DXController's windows, or both.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 
