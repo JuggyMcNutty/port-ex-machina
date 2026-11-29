@@ -30,7 +30,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [VM](#vm-the-script-vm-and-the-object-system) | the script VM and the object system | 0 |
 | [PKG](#pkg-saving-loading-travel-and-the-loading-screen) | saving, loading, travel and the loading screen | 0 |
 | [PHYS](#phys-physics-traces-and-movers) | physics, traces and movers | 0 |
-| [AI](#ai-the-npcs) | the NPCs | 1 |
+| [AI](#ai-the-npcs) | the NPCs | 0 |
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
@@ -75,7 +75,6 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
-| AI.25 | Paul Denton on Liberty Island's dock runs up to the player for his first conversation, reaches him, backs off for a moment, then the conversation starts; the original's Paul stops and talks. Seen with the overlap alone (DXE_OVERLAP, shelved), whose LastRenderTime comes a tick late; not yet known whether the serial engine's pawn movement does it too | -- | Seen: the owner's play on the console, 2026-11-27 18:22-18:55, DXEngine-xbox360 experimental-performance 798c41a4 with DXE_OVERLAP=1, its network log build/xbox360/play/20261127/. Due: the same approach in DXEngine serial and the original (AIConsole's census around MeetPaul) |
 
 ## DX: DeusEx's natives
 
@@ -265,6 +264,7 @@ What HX's `HX.dll` does that DXEngine does not yet, for the player's own HX ([HX
 | DX | After an InfoLink, a conversation that follows logs `DataLinkPlay.ProcessAction` Accessed None, then `ConPlayBase.TerminateConversation` twice Accessed None and "Attempt to assigned variable through None" (the owner's play on the console, 2026-11-27, after Leo Gold and at the island's exit to HQ; DX.11 then) | The original's script, as at a map exit (the infolink's end row above): a third-person conversation started in the InfoLink's END TRANSMISSION blink, its `con` already None, aborts it (`DeusExPlayer.StartConversation`, `DataLinkPlay.AbortAndSaveHistory`), whose `PlayNextEvent` reads the ended event's `nextEvent` and whose `TerminateConversation` runs a second time. DXCapture's `DataLinkEndConsole` on linux-x86_64 against the original, 2026-11-29: DL_StartGame played, MeetPaul started in its blink: the same four warnings at the same step in both, MeetPaul then playing and the InfoLink gone in both |
 | DX | A frob of a pickup logs `Pickup.Frob` Accessed None (the owner's play on the console, 2026-11-27, 14 s after Leo Gold's conversation at the statue's top; DX.12 then) | The augmentation canister there, `AugmentationCannister0`, whose `SpawnCopy` returns nothing (the canister's row above). DXCapture's `DataLinkEndConsole` on linux-x86_64 against the original, 2026-11-29: the canister frobbed, the warning in both, the canister in the inventory in both |
 | X | The console's scripted runs draw darker than DXLauncher's game: their ini has no `[Engine.DXEngineClient]`, so its Brightness taken for the engine's 0.5 where the profile's is 0.6 (a reading of PlayMemConsole's ini, 2026-11-27; X.21 then) | With no engine sections the engine reads the client's settings from the game's `[WinDrv.WindowsClient]` (`Engine::LoadEngineSettings`), whose Brightness is 0.6, as the profile's; each run's ini as it left it says 0.6. `CommandConsole` on Liberty Island on the console, 2026-11-29, the run's ini as `consolecap.sh` makes it, then with the default profile's engine sections, then with those and the profile's `Settings.json` and render device too: the three shots' mean luma 10.20 each, the mean of their difference under 0.01 of 255, what differs the island's moving things |
+| AI | Paul Denton on Liberty Island's dock runs up to the player for his first conversation, reaches him, backs off for a moment, then the conversation starts, where the original's Paul stops and talks (the owner's play on the console with the overlap, DXE_OVERLAP, 2026-11-27; AI.25 then) | Not the engine's serial tick. DXCapture's `PaulRunConsole`, 2026-11-29: DL_StartGame played on its trigger off the dock, Paul's run logged every 0.1 s from its end -- the player still, and with `Walk` walking toward him: on linux-x86_64 against the original the same path node by node, the same velocities, MeetPaul starting at 176 units and Paul coming to rest at 162 to 164 in both, no step back; on the console (DXEngine-xbox360 73d0783e, the serial build) the same, at rest at 161 and 167. The overlap that showed it, its LastRenderTime a tick late, is shelved and never offered |
 
 ## Not yet read
 
