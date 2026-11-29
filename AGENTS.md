@@ -165,8 +165,8 @@ Decided work for later sessions, each deleted when it is done.
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second
   (2026-11-24; 60 beyond the Xenon with the original's results, an island frame some 78 ms of
-  work on all its threads; native 1080p wanting a display mode xsdk has not), 24.8 to 25.1 at 720p now
-  (38.1 to 39.3 ms by 300-frame means; Hong Kong's market 29.1, 34.4 ms; Area 51's bunker 34.5,
+  work on all its threads; native 1080p wanting a display mode xsdk has not), 25.8 at 720p now
+  (37.1 ms by 300-frame means; Hong Kong's market 30.2, 33.1 ms; Area 51's bunker 38.1,
   past the target), the GPU's frame 12.3 ms there, the engine's thread the limit (the port's
   README, Performance): the owner's choices (2026-11-23), each giving the same picture: the
   meshes' vertices and lights worked out on worker threads (done,
@@ -187,7 +187,11 @@ Decided work for later sessions, each deleted when it is done.
   lookup measured no faster there); the owner's ruling (2026-11-28): next, the exact work the
   engine's thread still does moved to the other hardware threads, and other exact gains, then
   a Quality/Performance preset of the console's own in DXLauncher, its settings measured
-  there; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
+  there (done: a mesh's faces on the workers, DXEngine `0b9aee7b`; tried and not kept, the
+  meshes' lights and the light maps' builds on the workers, and the preset, no setting moving
+  the island's frame past a run's noise, the engine's thread the limit, the port's README);
+  next, exact gains within the visibility walk and the tick, the engine thread's 9.6 and 9.5 ms
+  of the island's 37; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
   prototype on `experimental-performance` (DXEngine-xbox360 `678270d4`, `09100e77`,
   `--env=DXE_OVERLAP=1`, Liberty Island 31.9-32.7 ms where 38.3) races the tick, which a net
   game's replication makes a crash, takes the frame's `LastRenderTime` a tick late into the AI
