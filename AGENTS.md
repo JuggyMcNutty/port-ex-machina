@@ -190,8 +190,12 @@ Decided work for later sessions, each deleted when it is done.
   there (done: a mesh's faces on the workers, DXEngine `0b9aee7b`; tried and not kept, the
   meshes' lights and the light maps' builds on the workers, and the preset, no setting moving
   the island's frame past a run's noise, the engine's thread the limit, the port's README);
-  next, exact gains within the visibility walk and the tick, the engine thread's 9.6 and 9.5 ms
-  of the island's 37; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
+  next, exact gains within the visibility walk and the tick, the engine thread's 9.9 and 9.5 ms
+  of the island's 37: the walk's shares by temporary hooks (which stretch it to 13 ms) its
+  surfaces' grid tests and fills 4.6, the nodes' boxes 2.4, the planes' sides 1.9, the actors
+  filed in its nodes 2.0, of which `VisibleActor::PassedOver`'s checks 0.76 for 1,030 actors a
+  frame, 102 of them reaching their box's test -- a check kept a frame for each actor first, as
+  the occlusion proxies' candidates keep it; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
   prototype on `experimental-performance` (DXEngine-xbox360 `678270d4`, `09100e77`,
   `--env=DXE_OVERLAP=1`, Liberty Island 31.9-32.7 ms where 38.3) races the tick, which a net
   game's replication makes a crash, takes the frame's `LastRenderTime` a tick late into the AI
@@ -203,6 +207,13 @@ Decided work for later sessions, each deleted when it is done.
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
+- **Two pieces of work left uncommitted in DXEngine's `main` checkout**, each the owner's to
+  keep or drop: the opaque surfaces' textures taken once for a run of one material
+  (`VisibleNode.cpp`, `VisibleFrame.*`, `RenderSubsystem.*`; measured on the console by the
+  `nodetex-*` profiles, `build/xbox360/profile/`: 39.6 ms where 40.4, one run each, within a run's
+  spread, not yet checked against the original's picture), and `MedBotConsole`
+  (`tools/dxcap/Classes/`), a MedicalBot's Heal All in both engines for ENG.72, not yet run. The
+  probes and the tried offloads' patches are in `build/xbox360/probe/`.
 - **Cheats with the pad** (the owner's, 2026-11-27): a player with no keyboard has no console
   for `god`, `allammo` and the rest. To choose: a Cheats page in DXLauncher (switches kept with
   the profile, given to the game at its start), an in-game menu on a pad combination through
