@@ -27,7 +27,8 @@ DXEngine's clone one piece of work is stashed, not part of the round
    made without "Latest", which the first one took from `main`'s (set back by hand). A push of
    it builds every port and makes a release of this repository's, the builds the same: it goes
    with the next pins.
-2. **Upstream**: the port's vulkan4xenon patch dropped once
+2. **Upstream**: the port's vulkan4xenon patch offered as
+   [vulkan4xenon#2](https://github.com/xenosworks/vulkan4xenon/pull/2), dropped once
    [vulkan4xenon#1](https://github.com/xenosworks/vulkan4xenon/issues/1) is taken; xbdm's
    screenshot of a title started from the dashboard
    ([xsdk#6](https://github.com/xenosworks/xsdk/issues/6),
