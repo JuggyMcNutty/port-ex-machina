@@ -13,7 +13,9 @@ A change is clean when it builds and tests there *and* builds warning-free for e
 that ships: the Smart Pro and linux-aarch64 build with the same GCC 13.2, but code linux-x86_64
 does not (the engine's SDL2 backend and the software device's NEON lanes, each port's own
 files); windows-x86_64 with Clang, code linux-x86_64 does not either (`src/platform/win32/`, the
-engine's Win32 window and D3D11), its tests passing under Wine; the engine with `-Wall` on
+engine's Win32 window and D3D11), its tests passing under Wine; xbox360 with xsdk's GCC 15.3
+for a big-endian PowerPC, code no other port builds (`src/platform/xbox360/`, the engine's
+`xbox360` branch), its console code tested on the host by `test_xbox360`; the engine with `-Wall` on
 DXCommon, DXEngine, DXWidgets and DXGPU, the third-party code in them too where it builds clean
 (glslang and VMA at the compilers' defaults, picoPNG without its one `maybe-uninitialized`;
 OpenMPT and OpenAL Soft projects of their own).
@@ -94,6 +96,8 @@ Besides:
   are public.
 - **The Smart Pro awake on the network**, for its `deps` (the sysroot comes from the device)
   and `deploy`.
+- **The Xbox 360 on the network, its xbdm answering**, for its `deploy`, `run` and `profile`;
+  its `deps`, build, stage and tests need no console.
 
 ## Commits
 
@@ -154,13 +158,19 @@ loudly instead of leaving stale instructions:
   and every link's target, in its doc's folder as GitHub has it, must exist; every link to a
   heading (`#anchor`) must find one; and every link into another of the repositories must name
   a branch the workspace has (the launcher's `main` and the ports `LAUNCHER-PIN.txt` pins,
-  `main` elsewhere) and resolve in that repository's checkout here, a commit link to one the
-  checkout has. A checkout git cannot read fails rather than going unchecked, and so does a
-  missing `AGENTS.md`.
+  `main` elsewhere, and in DXEngine the engine branches `ENGINE-PIN.txt` pins) and resolve in
+  that repository's checkout here, a commit link to one the checkout has. An engine branch's
+  docs resolve against its own worktree first; a folder `DXEngine-<name>` that is no worktree
+  of the engine clone is passed over. A checkout git cannot read fails rather than going
+  unchecked, and so does a missing `AGENTS.md`.
 - `scripts/engine.sh check`: the engine clone is at the commit `ENGINE-PIN.txt` names, on its
   branch, and each port's engine branch's worktree at its own.
 - `scripts/launcher.sh check`: each port's worktree is at the commit `LAUNCHER-PIN.txt` names,
   on its branch (and git can read it).
+- `test_xbox360`, on xbox360: the console's code built for the host with the port's macros and a
+  stand-in for xsdk's launch calls: the hand-over's note and the hand-back, the launch data and
+  its 1,020 bytes, a profile's id within FATX's 42 characters, the game and the mods in their
+  fixed folders, DXController always on, anti-aliasing Off.
 - `test_cpumode`, on trimui-smartpro: the Smart Pro's game hook, `port-hooks.sh`, run against
   stand-in spruceOS helpers: each CPU mode the launcher offers (`src/core/cpumode.c`) runs its
   own helper there, and one the hook does not know takes the launcher's default.
@@ -184,14 +194,15 @@ build against the old ones.
 | Workflow | Runs on | Builds |
 |---|---|---|
 | this repository's `.github/workflows/build.yml` | a push to `main`, a pull request into it, by hand | every pinned port, then the release |
-| DXEngine's `.github/workflows/build.yml` | a pull request into `main`, by hand | every pinned port, the engine at the pull request's commit |
+| DXEngine's `.github/workflows/build.yml`, the same file on every branch | a pull request into `main` or a port's engine branch (`xbox360`), by hand | into `main`: every pinned port, `main` at the pull request's commit, a port's engine branch at its pin; into a port's engine branch: that port alone, the branch at the pull request's commit |
 | each launcher branch's `.github/workflows/build.yml`, the same file on every branch | a pull request into the branch, by hand | the branch's port; on `main`, the recreation |
 
 Each calls this repository's `.github/workflows/ports.yml`, every step of which is a script
 here, so a run can be repeated on this machine:
 
 - `scripts/ci.sh plan` decides once what a run builds, and at which commits: the caller's own
-  repository at the event's, the others at the pins.
+  repository at the event's, the others at the pins. A port whose engine is a branch of its own
+  gets that branch's commit and its folder, `DXEngine-<branch>`, checked out beside `DXEngine/`.
 - A port's job checks the repositories out as the [layout](../README.md#layout) has them,
   installs what the runner lacks (`scripts/ci-apt-install.sh`, apt bounded in time), runs
   `scripts/dx.sh deps`, `build`, `stage` and `test`, and packs the staged app
@@ -199,8 +210,12 @@ here, so a run can be repeated on this machine:
   has, pinned in `scripts/ci.sh`, on an Xvfb display; the Smart Pro's libraries come from
   TrimUI's SDK
   ([the toolchains](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)).
-- A port's job fails on a compiler or linker warning in our own code, third-party code exempt
-  (`scripts/ci.sh warnings`), and on a skipped test but `test_gamefiles`, `test_gamefiles_saves`
+  The Xbox 360's job installs what xsdk's toolchain build needs and builds the toolchain from
+  source on its first run, its limits longer for it (90 minutes for `deps`, 150 for the job);
+  later runs restore the toolchain from the runner's cache, keyed on the port's `port.sh` and
+  `scripts/lib/common.sh`.
+- A port's job fails on a compiler or linker warning in our own code, third-party code exempt,
+  a console's toolchain and libraries' headers with it (`scripts/ci.sh warnings`), and on a skipped test but `test_gamefiles`, `test_gamefiles_saves`
   and `test_ui_scripts`, which need the game, and `test_gpu_probe`, which needs a GPU's Mesa
   driver (skipped where an OpenGL ES context the test makes itself is no GPU's of Mesa's; a
   probe that fails a failure) (`scripts/ci.sh skips`); `test_desktop_mime_cache` runs on the
@@ -224,12 +239,15 @@ before it (`scripts/ci.sh publish`):
 
 | Repository | Tagged | Holds, for each port | When |
 |---|---|---|---|
-| this one | `<date>-<sha8>`, its commit | `DX-<port>`: the app, launcher and engine | every run of the pins that builds |
-| DXEngine | `<date>-<sha8>`, the engine's commit; a rebuild of one commit the same day `<date>-<sha8>.2` and on | `DXEngine-<port>`: the engine alone, its notices with it | when its code changed since its last, or its build did since this repository's last: a port branch's `engine.cmake`, toolchain, `port.sh` or `cmake/deps.lock` (SDL3's version), the workspace's build scripts or `ports.yml` |
+| this one | `<date>-<sha8>`, its commit | every build of the run: `DX-<port>`, the app, launcher and engine, and a copy of `DXEngine-<port>` and `DXLauncher-<port>` | every run of the pins that builds |
+| DXEngine | `<date>-<sha8>`, the engine's commit; a rebuild of one commit the same day `<date>-<sha8>.2` and on | `DXEngine-<port>`: the engine alone, its notices with it, of each port that builds `main` | when its code changed since its last, or its build did since this repository's last: a port branch's `engine.cmake`, toolchain, `port.sh` or `cmake/deps.lock` (SDL3's version), the workspace's build scripts or `ports.yml` |
+| DXEngine, one per port whose engine is a branch of its own | `<port>-<date>-<sha8>`, the branch's commit | `DXEngine-<port>`: that port's engine alone | when the branch's code changed since its last, or its build did |
 | deusex-launcher, one per port | `<port>-<date>-<sha8>`, the branch's commit | `DXLauncher-<port>`: the launcher alone | when that branch's code changed since its last |
 
-Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port and
-the Smart Pro (the Smart Pro's app folder `DeusEx`, as spruceOS takes it); `scripts/ci.sh
+Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port,
+the Smart Pro and the Xbox 360 (the Smart Pro's and the console's app folder `DeusEx`, as
+spruceOS takes it and as the console's `Apps\DeusEx` is; the console's engine-alone zip with
+the `DXEngine.args` its title takes its words from); `scripts/ci.sh
 package` makes all three from the staged app, and they are each run's artifact too, kept two
 days (the releases keep the files), a pull request's among them.
 

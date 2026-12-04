@@ -43,7 +43,9 @@ A port whose engine needs code the other ports must not carry -- a console's own
 and GPU, as the Xbox 360's -- builds a branch of DXEngine named after it, checked out beside the
 clone as a worktree, `DXEngine-<branch>/`, its commit a line of its own in `ENGINE-PIN.txt`
 (`scripts/engine.sh fetch`, `check`, `status`, `pin <port>`). The branch holds that code alone and
-takes `main` by merging it, at each pin of `main`; a change that serves every port goes on `main`
+takes `main` by merging it, at each pin of `main` (`pin <port>` refuses a branch that lacks
+`main`'s pinned commit, and `pin` of `main` warns of a branch left without the new one); a
+change that serves every port goes on `main`
 first, where it changes nothing for the ports that do not need it. Before its pin, a worktree
 `DXEngine-<port>` alone makes it the port's, with a warning.
 

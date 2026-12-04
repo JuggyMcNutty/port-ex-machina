@@ -1,10 +1,10 @@
 # Port Ex Machina
 
-Deus Ex on modern systems, from the desktop to a handheld:
+Deus Ex on modern systems, from the desktop to a handheld and a console:
 [DXEngine](https://github.com/JuggyMcNutty/DXEngine), an engine made to play the game as the
 original does, and
 [DXLauncher](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/README.md), a
-launcher made for it, on Linux, Windows and the TrimUI Smart Pro.
+launcher made for it, on Linux, Windows, the TrimUI Smart Pro and the Xbox 360.
 
 <p align="center">
   <img src="docs/screenshots/lucky-money.jpg" width="100%"
@@ -30,9 +30,9 @@ None of the game's files are included. Made with AI assistance.
   their own ([which play](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)),
   dsgls's DXController for full controller support, recovery after a crash and a big screen
   for the television, all in the game's own look and sound.
-- **Linux, Windows and a handheld.** Desktop Linux on x86_64, Linux on aarch64, Windows 10
-  (1903) or newer, and the TrimUI Smart Pro, each port's launcher tailored to it
-  ([the ports](#engine-ports)).
+- **Linux, Windows, a handheld and a console.** Desktop Linux on x86_64, Linux on aarch64,
+  Windows 10 (1903) or newer, the TrimUI Smart Pro and the Xbox 360 (an RGH or JTAG console),
+  each port's launcher tailored to it ([the ports](#engine-ports)).
 - **The original launcher, recreated.** `DeusEx.exe`, its first-run wizard, safe mode and
   recovery, recreated almost 1:1 for desktop Linux
   ([the launcher's `main`](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md)).
@@ -82,11 +82,13 @@ and of the launcher in
 | [`linux-aarch64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-aarch64/README.md) | Linux on aarch64 | builds; untried on a device |
 | [`windows-x86_64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/README.md) | Windows 10 (1903) or newer | runs under Proton's wine; untried on Windows itself |
 | [`trimui-smartpro`](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/README.md) | the TrimUI Smart Pro | runs on the device |
+| [`xbox360`](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/README.md) | the Xbox 360, an RGH or JTAG console | runs on the console, on Vulkan at 720p |
 
 linux-x86_64 is **the development platform**, where the project is developed and tested.
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md) lists where
 the engine differs from the original, on every port. Each port is a branch of the launcher,
-its README saying what the port offers and how to install and build it
+its README saying what the port offers and how to install and build it; the Xbox 360's engine
+is a branch of DXEngine's too, `xbox360`, which holds the console's own code
 ([how ports work](docs/PORTING.md)).
 
 ## Download
@@ -106,10 +108,15 @@ Each port's app, DXLauncher and DXEngine together, with dsgls's
 - The TrimUI Smart Pro, running spruceOS:
   [`DX-trimui-smartpro.zip`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-trimui-smartpro.zip)
   ([installing it](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/README.md#download))
+- The Xbox 360, an RGH or JTAG console:
+  [`DX-xbox360.zip`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-xbox360.zip)
+  ([installing it](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/README.md#download))
 
 Every release is on
-[the releases page](https://github.com/JuggyMcNutty/port-ex-machina/releases); the engine alone
-is in [DXEngine's](https://github.com/JuggyMcNutty/DXEngine/releases) and each port's launcher
+[the releases page](https://github.com/JuggyMcNutty/port-ex-machina/releases), and holds every
+build of its run: each port's app, and beside it the port's engine alone (`DXEngine-<port>`)
+and its launcher alone (`DXLauncher-<port>`). The engine alone is in
+[DXEngine's](https://github.com/JuggyMcNutty/DXEngine/releases) too, and each port's launcher
 alone in [deusex-launcher's](https://github.com/JuggyMcNutty/deusex-launcher/releases). GitHub's
 CI builds them all from the exact engine and launcher commits this repository pins
 ([CI](docs/DEVELOPMENT.md#ci)).
@@ -129,8 +136,9 @@ Say which port and release (the line under the game's main menu names the engine
 GPU and the renderer, what you did and what happened, and attach the last run's log,
 `last-run.log`, which the launcher's log page opens: where it lives on
 [Linux](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#where-everything-lives),
-[Windows](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md#where-everything-lives) and
-[the Smart Pro](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md#where-everything-lives).
+[Windows](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md#where-everything-lives),
+[the Smart Pro](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md#where-everything-lives) and
+[the Xbox 360](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/docs/LAUNCHER.md#where-everything-lives).
 
 ## The repositories
 
@@ -186,7 +194,9 @@ The launcher finds the game, or is shown it on its first run. `run` names it the
 beside the repositories, copying nothing in (`--fresh`: a scratch home for the launcher's
 files): on linux-x86_64, on linux-aarch64 built natively, and on windows-x86_64 under Wine, by
 Wine's name for them (`Z:\...`). On the Smart Pro it finds the game in spruceOS's
-`/mnt/SDCARD/Roms/PORTS/DeusEx`.
+`/mnt/SDCARD/Roms/PORTS/DeusEx`. On the Xbox 360 the game is in the app's `Game` folder on the
+console, where `deploy xbox360 --game` sends it once; `run xbox360` starts the engine's title
+there and prints its log here.
 
 The original launcher recreated, the launcher's `main`:
 
@@ -206,9 +216,10 @@ scripts/recreation.sh uninstall [<GameDir>]  # the four files out again
 | [`AGENTS.md`](AGENTS.md) | the rules, where things stand, the decisions, the to-do list, what is open |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | how to work here: the repositories, dependencies, commits, docs, drift guards, CI, platform gotchas |
 | [`docs/PORTING.md`](docs/PORTING.md) | how ports work -- a branch of the launcher each -- and how to add one |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | what the Xbox 360's release still waits on: the checks not yet run, the review's findings not yet fixed or proven, and the order of the release round |
 | [`docs/bugs.md`](docs/bugs.md) | the bugs found and not yet fixed, in the engine, the launchers and the workspace, each with its proof; the differences made on purpose that the owner is to rule on; what no sweep has read |
 | [the launcher's README](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md) | `main`, the default branch: the original recreated |
-| `docs/LAUNCHER.md` on each port branch: [linux-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md), linux-aarch64's the same; [windows-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md), on Windows' own calls; [trimui-smartpro's](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md), with the device's changes | that branch's launcher: the files it writes and the settings the engine really reads, the screens, the game and the launcher, what it changes from the original |
+| `docs/LAUNCHER.md` on each port branch: [linux-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md), linux-aarch64's the same; [windows-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md), on Windows' own calls; [trimui-smartpro's](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md), with the device's changes; [xbox360's](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/docs/LAUNCHER.md), with the console's | that branch's launcher: the files it writes and the settings the engine really reads, the screens, the game and the launcher, what it changes from the original |
 | a port's `ports/<id>/README.md`, on its branch | one device: status, what differs from the branch it started from, measurements, what is verified |
 | DXEngine's [`docs/`](https://github.com/JuggyMcNutty/DXEngine/tree/main/docs) | the engine: how it is kept, run, profiled and what it changes from Surreal Engine ([`ENGINE.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md)); where it differs from the original ([`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)); working on it, the harness ([`DEVELOPMENT.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md)) |
 | [dx-reverse-info](https://github.com/JuggyMcNutty/dx-reverse-info) | the original binaries: `DeusEx.exe`, which `main` recreates, and the game's DLLs -- what they do |
@@ -225,7 +236,7 @@ deusex/                  the parent folder (a name without a space: no build is 
     ENGINE-PIN.txt         the engine's version: DXEngine's repository, branch and commit, and a
                            port's engine branch and its commit
     LAUNCHER-PIN.txt       the launcher's: deusex-launcher's repository, and each port's commit
-    docs/                  DEVELOPMENT, PORTING, bugs, the README's screenshots
+    docs/                  DEVELOPMENT, PORTING, HANDOFF, bugs, the README's screenshots
     scripts/               dx.sh (the entry point), engine.sh, launcher.sh, recreation.sh,
                            wine.sh, check-docs.sh, ci.sh and ci-apt-install.sh (the CI's),
                            lib/common.sh (shared with the ports' and the engine's own

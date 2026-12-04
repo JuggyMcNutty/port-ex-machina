@@ -207,13 +207,17 @@ Decided work for later sessions, each deleted when it is done.
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start); its CI job; then its pins and release.
-- **Two pieces of work left uncommitted in DXEngine's `main` checkout**, each the owner's to
-  keep or drop: the opaque surfaces' textures taken once for a run of one material
-  (`VisibleNode.cpp`, `VisibleFrame.*`, `RenderSubsystem.*`; measured on the console by the
-  `nodetex-*` profiles, `build/xbox360/profile/`: 39.6 ms where 40.4, one run each, within a run's
-  spread, not yet checked against the original's picture), and `MedBotConsole`
-  (`tools/dxcap/Classes/`), a MedicalBot's Heal All in both engines for ENG.72, not yet run. The
-  probes and the tried offloads' patches are in `build/xbox360/probe/`.
+- **The Xbox 360's release round**: what it still waits on, and its order, is
+  [`docs/HANDOFF.md`](docs/HANDOFF.md): the review's fixes uncommitted in the four working
+  trees, the checks not yet run, the findings not yet fixed or proven.
+- **One piece of work stashed in DXEngine's clone** (`git -C DXEngine stash list`; a copy of it
+  `build/review/diff/render-uncommitted-stashed.patch`), the owner's to verify before it is
+  committed: the opaque surfaces' textures taken once for a run of one material
+  (`VisibleNode.cpp`, `VisibleFrame.*`, `RenderSubsystem.*`). By reading it gives the same
+  picture; its `nodetex-*` profiles (`build/xbox360/profile/`) hold no sample of it, and
+  39.6 ms where 40.4 is one run each. Due: a scripted run of both engines over animated and
+  panning textures, detail and macro textures, a portal and a mirror, and several timed runs
+  each way. The probes and the tried offloads' patches are in `build/xbox360/probe/`.
 - **Cheats with the pad** (the owner's, 2026-11-27): a player with no keyboard has no console
   for `god`, `allammo` and the rest. To choose: a Cheats page in DXLauncher (switches kept with
   the profile, given to the game at its start), an in-game menu on a pad combination through
