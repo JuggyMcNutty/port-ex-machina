@@ -11,24 +11,28 @@ The review's reports, one a piece of code, are on the development machine alone,
 port's folder), `W` (this repository's scripts and CI), `CIFIX-worker` (what the CI's fixes
 changed and ran) and `RENDER-qwen` (the stashed render work). An item below names its report.
 
-## Pushed and pinned
+## Released
 
-The review's fixes are on GitHub and pinned here: DXEngine's `main` at `20c76b61` and its
-`xbox360` at `2127f96a`, the launcher's `xbox360` at `03505df`. `scripts/dx.sh check` passes.
-In DXEngine's clone one piece of work is stashed, not part of the round
+The port's first release is out: this repository's `2026.12.04-012d54d4`, with every port's
+builds and the port's announcement over its notes; DXEngine's `2026.12.04-20c76b61` and, for
+the console's engine branch, `xbox360-2026.12.04-2127f96a`; the launcher's
+`xbox360-2026.12.04-03505dfc`. The pins are DXEngine's `main` at `20c76b61`, its `xbox360` at
+`2127f96a` and the launcher's `xbox360` at `03505df`, and `scripts/dx.sh check` passes. In
+DXEngine's clone one piece of work is stashed, not part of the round
 ([`../AGENTS.md`](../AGENTS.md#to-do)).
 
-## What is left of the round
+## What is left
 
-1. **The first CI run of the pins** ([what GitHub has not run](#what-github-has-not-run)): the
-   Xbox 360's job builds xsdk's toolchain on a runner for the first time.
-2. **The release's notes**: the run's own, with the port's announcement written over them.
-3. **On GitHub**: the repositories' descriptions and topics name no Xbox 360 yet.
-4. **Upstream**: the port's vulkan4xenon patch dropped once
+1. **`scripts/ci.sh`'s change not yet pushed**: a port's engine branch's release in DXEngine
+   made without "Latest", which the first one took from `main`'s (set back by hand). A push of
+   it builds every port and makes a release of this repository's, the builds the same: it goes
+   with the next pins.
+2. **Upstream**: the port's vulkan4xenon patch dropped once
    [vulkan4xenon#1](https://github.com/xenosworks/vulkan4xenon/issues/1) is taken; xbdm's
    screenshot of a title started from the dashboard
    ([xsdk#6](https://github.com/xenosworks/xsdk/issues/6),
    [LUI.25](bugs.md#lui-the-launchers-screens-and-ui-kit)).
+3. The checks not yet run and the findings below.
 
 ## The checks run
 
@@ -62,17 +66,12 @@ On the development machine and the console, at the commits above:
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
   playback and an HX travel, the map's collection now within its load (`E5`).
 
-## What GitHub has not run
+## What GitHub has run
 
-The CI's changes are proven by the scripts alone, on this machine. Not run:
-
-- the workflow files themselves, as GitHub reads them;
-- xsdk's toolchain built on a runner: its packages, its time within the limits (90 minutes for
-  `deps`, 150 for the job), the runner's disk, its sources fetched with no retry;
-- the toolchain's cache, saved and restored;
-- `code_between` over the two `xbox360` branches, which were not on GitHub;
-- the releases made for real: this repository's with every build, DXEngine's of the engine's
-  branch, the launcher's first of the port.
+The run of the pins at `012d54d`: all five ports built, tested and packed, the Xbox 360's with
+xsdk's toolchain restored from the cache the run before it saved (that run built it on the
+runner, its `deps` 25 minutes); the releases made. Not run: a pull request's run in DXEngine
+or the launcher into an `xbox360` branch.
 
 ## Found and not yet fixed
 

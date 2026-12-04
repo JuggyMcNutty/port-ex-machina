@@ -206,7 +206,7 @@ Decided work for later sessions, each deleted when it is done.
   and the sound listened to there,
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
-  port's README, the start); its CI job; then its pins and release.
+  port's README, the start). Its first release is out (2026-12-04), built by the CI at the pins.
 - **The Xbox 360's release round**: what it still waits on, and its order, is
   [`docs/HANDOFF.md`](docs/HANDOFF.md): the review's fixes uncommitted in the four working
   trees, the checks not yet run, the findings not yet fixed or proven.
