@@ -367,7 +367,8 @@ cmd_publish() {
             for f in "$dist"/DXEngine-"$p".*; do [ ! -e "$f" ] || files+=("$f"); done
             notes_engine_branch "$p" "$b" "$last" "$c" "$sha" > "$CI_TMP/notes-engine-$p.md"
             tag="$(free_tag DXEngine "$p-$date-${c:0:8}")"
-            release JuggyMcNutty/DXEngine "$tag" "$c" "$CI_TMP/notes-engine-$p.md" ${files[@]+"${files[@]}"} || rc=1
+            RELEASE_NOT_LATEST=1 release JuggyMcNutty/DXEngine "$tag" "$c" "$CI_TMP/notes-engine-$p.md" \
+                ${files[@]+"${files[@]}"} || rc=1
         fi
     done
     for p in $(dx_ports); do
@@ -467,8 +468,12 @@ release() {
     fi
     token="${RELEASES_TOKEN:-}"
     [ "${repo##*/}" != port-ex-machina ] || token="${GH_TOKEN:-}"
+    # RELEASE_NOT_LATEST: a release beside the repository's own, which keeps
+    # its "Latest" (a port's engine branch's, in DXEngine)
+    local latest=()
+    [ -z "${RELEASE_NOT_LATEST:-}" ] || latest=(--latest=false)
     if ! GH_TOKEN="$token" gh release create "$tag" "$@" --repo "$repo" --target "$target" \
-            --title "$tag" --notes-file "$notes" 2> "$CI_TMP/gh.err"; then
+            --title "$tag" --notes-file "$notes" ${latest[@]+"${latest[@]}"} 2> "$CI_TMP/gh.err"; then
         echo "::error::$repo $tag: $(tr '\n' ' ' < "$CI_TMP/gh.err")"
         return 1
     fi
