@@ -13,8 +13,8 @@ changed and ran) and `RENDER-qwen` (the stashed render work). An item below name
 
 ## Pushed and pinned
 
-The review's fixes are on GitHub and pinned here: DXEngine's `main` at `ac12fe6f` and its
-`xbox360` at `c6533223`, the launcher's `xbox360` at `03505df`. `scripts/dx.sh check` passes.
+The review's fixes are on GitHub and pinned here: DXEngine's `main` at `20c76b61` and its
+`xbox360` at `2127f96a`, the launcher's `xbox360` at `03505df`. `scripts/dx.sh check` passes.
 In DXEngine's clone one piece of work is stashed, not part of the round
 ([`../AGENTS.md`](../AGENTS.md#to-do)).
 
@@ -59,8 +59,6 @@ On the development machine and the console, at the commits above:
 - **`main`'s fixes against the original**, those the runs above do not reach: STAT CACHE's
   figures read, the lip sync's lead timed on the console, the SDL3 mix loop, which the console
   alone builds.
-- **A clean build of the Xbox 360's**: every build here was on a tree and a `deps/` already
-  made.
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
   playback and an HX travel, the map's collection now within its load (`E5`).
 
