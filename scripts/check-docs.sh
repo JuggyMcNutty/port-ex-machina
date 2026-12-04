@@ -15,8 +15,8 @@
 # In each doc, the `inline code` spans and the link targets -- markdown's, and
 # an HTML tag's src and href, a screenshot's -- that look like
 # relative paths (they contain a "/") must resolve against, in order: the
-# doc's own directory; its checkout's root, src/, ports/*/packaging/ and
-# ports/*/; then the workspace's -- the folder the repositories share (so
+# doc's own directory; its checkout's root, src/, an engine checkout's
+# DXEngine/, ports/*/packaging/ and ports/*/; then the workspace's -- the folder the repositories share (so
 # DXEngine/..., gamefiles/... and reference/... resolve), this repository,
 # the engine clone and its source folder (DXEngine/DXEngine), dx-reverse-info,
 # gamefiles/ (the game install), deusex-launcher/ (so <branch>/... resolves),
@@ -81,7 +81,9 @@ checkouts=("$ROOT port-ex-machina main")
 [ -d "$ENGINE/.git" ] && checkouts+=("$ENGINE DXEngine main")
 for d in "$DX_ROOT"/DXEngine-*/; do
     d="${d%/}"
-    [ -e "$d/.git" ] && checkouts+=("$d DXEngine ${d##*/DXEngine-}")
+    # The clone's worktrees alone: a folder so named that is another
+    # repository's is no engine branch
+    if dx_engine_worktree "$d" "$ENGINE"; then checkouts+=("$d DXEngine ${d##*/DXEngine-}"); fi
 done
 for d in "$DX_LAUNCHER"/*/; do
     d="${d%/}"
@@ -240,6 +242,8 @@ for c in "${checkouts[@]}"; do
     ndocs=$((ndocs + ${#docs[@]}))
     roots=("$co")
     [ -d "$co/src" ] && roots+=("$co/src")
+    # An engine branch's source folder, before main's (the workspace's)
+    [ "$repo" = DXEngine ] && [ -d "$co/DXEngine" ] && roots+=("$co/DXEngine")
     for r in "$co"/ports/*/packaging "$co"/ports/*; do [ -d "$r" ] && roots+=("$r"); done
     roots+=("${workspace[@]}")
 

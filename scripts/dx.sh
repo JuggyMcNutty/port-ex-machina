@@ -235,10 +235,11 @@ cmd_check() {
             [ -f "$db" ] || continue
             engine_db="$(dx_engine_dir "$p")/DXEngine/UE1GameDatabase.h"
             [ -f "$engine_db" ] || { echo "FAIL $p: no ${engine_db#"$DX_ROOT"/} -- scripts/engine.sh fetch" >&2; rc=1; continue; }
-            want="$(grep -oE '"[0-9a-f]{40}"' "$engine_db" | tr -d '"' | sort)"
-            want_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$engine_db" | tr -d '" ' | sort)"
-            have="$(grep -oE '"[0-9a-f]{40}"' "$db" | tr -d '"' | sort)"
-            have_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$db" | tr -d '" ' | sort)"
+            # A file with none of them is a FAIL below, not grep's exit under pipefail
+            want="$(grep -oE '"[0-9a-f]{40}"' "$engine_db" | tr -d '"' | sort || true)"
+            want_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$engine_db" | tr -d '" ' | sort || true)"
+            have="$(grep -oE '"[0-9a-f]{40}"' "$db" | tr -d '"' | sort || true)"
+            have_pkg="$(grep -oE '"[A-Za-z]+\.u", "[0-9A-Fa-f]{32}"' "$db" | tr -d '" ' | sort || true)"
             if [ "$have" = "$want" ] && [ -n "$want_pkg" ] && [ "$have_pkg" = "$want_pkg" ]; then
                 echo "OK   $p: src/core/gamedb.c"
             else

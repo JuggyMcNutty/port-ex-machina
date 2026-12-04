@@ -21,17 +21,28 @@ dx_ports() {
     awk '$1 == "port" { print $2 }' "$DX_WORKSPACE/LAUNCHER-PIN.txt"
 }
 
+# dx_engine_worktree <dir> [<clone>]: whether <dir> is a worktree of the
+# engine's clone (DXEngine, or <clone>): a folder named DXEngine-* that is
+# another repository's, or a clone of its own, is no engine branch.
+dx_engine_worktree() {
+    local clone="${2:-$DX_ENGINE}" mine theirs
+    [ -e "$1/.git" ] && [ -e "$clone/.git" ] || return 1
+    mine="$(git -C "$1" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || return 1
+    theirs="$(git -C "$clone" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)" || return 1
+    [ "$mine" = "$theirs" ]
+}
+
 # dx_engine_dir <port>: the engine checkout a port builds. A port whose engine
 # is a branch of its own (a port line of ENGINE-PIN.txt) builds its worktree,
-# DXEngine-<branch>, beside the clone; before its pin, a worktree
-# DXEngine-<port> alone makes it one, with a warning. Any other port builds
-# the clone, DXEngine, on main.
+# DXEngine-<branch>, beside the clone; before its pin, a worktree of the
+# clone DXEngine-<port> alone makes it one, with a warning. Any other port
+# builds the clone, DXEngine, on main.
 dx_engine_dir() {
     local b
     b="$(awk -v p="$1" '$1 == "port" && $2 == p { print $3 }' "$DX_WORKSPACE/ENGINE-PIN.txt")"
     if [ -n "$b" ]; then
         printf '%s\n' "$DX_ROOT/DXEngine-$b"
-    elif [ -e "$DX_ROOT/DXEngine-$1/.git" ]; then
+    elif dx_engine_worktree "$DX_ROOT/DXEngine-$1"; then
         say "warning: the engine's branch $1 is not pinned in ENGINE-PIN.txt -- DXEngine-$1's branch, unpushed"
         printf '%s\n' "$DX_ROOT/DXEngine-$1"
     else
@@ -309,10 +320,23 @@ dx_fetch_xsdk() {
     local hash="${DX_XSDK_GCC##*-}" work="${DX_XSDK_SRC%/src}"
     if [ -f "$DX_XSDK_GCC/.dx-ready" ]; then
         say "toolchain present: xsdk-gcc-$hash"
+        # A toolchain built before the prefix kept newlib's notice
+        if [ ! -f "$DX_XSDK_NEWLIB" ] && compgen -G "$work/src/newlib-*.tar.gz" >/dev/null; then
+            dx_xsdk_newlib_notice "$work"
+        fi
     else
         say "building xsdk's toolchain into deps/toolchains/xsdk-gcc-$hash (10 GB while it builds) ..."
-        PREFIX="$DX_XSDK_GCC" WORK="$work" bash "$DX_XSDK/tools/toolchain/build.sh" >&2 ||
+        if ! PREFIX="$DX_XSDK_GCC" WORK="$work" bash "$DX_XSDK/tools/toolchain/build.sh" >&2; then
+            # The step that failed wrote its output to its own log: the newest
+            local newest
+            newest="$(ls -t "$work/logs"/*.log 2>/dev/null | head -n 1 || true)"
+            if [ -n "$newest" ]; then
+                say "the end of ${newest##*/}:"
+                tail -40 "$newest" >&2
+            fi
             die "xsdk's toolchain did not build -- its logs: $work/logs"
+        fi
+        dx_xsdk_newlib_notice "$work"
         touch "$DX_XSDK_GCC/.dx-ready"
         # The sources' archives stay, for a rebuild; their trees and the build go.
         rm -rf "$work/build"
@@ -344,8 +368,9 @@ dx_fetch_xsdk() {
 
 # dx_xsdk_paths <commit>: where dx_fetch_xsdk puts xsdk at that commit, built
 # or not. DX_XSDK, the SDK's checkout; DX_XSDK_GCC, its toolchain's prefix;
-# DX_XSDK_SRC, the archives of the toolchain's sources (newlib's notices are
-# in its).
+# DX_XSDK_SRC, the archives of the toolchain's sources; DX_XSDK_NEWLIB,
+# newlib's notice, kept in the prefix from its archive, so the prefix alone
+# (CI's cache of it) is enough to stage a title.
 dx_xsdk_paths() {
     DX_XSDK="$DX_DEPS/toolchains/xsdk-${1:0:12}"
     [ -d "$DX_XSDK/tools/toolchain" ] || die "no xsdk at ${1:0:12} -- scripts/dx.sh deps xbox360"
@@ -353,6 +378,21 @@ dx_xsdk_paths() {
     hash="$(cd "$DX_XSDK/tools/toolchain" && cat build.sh ./*.patch | sha256sum | cut -c1-12)"
     DX_XSDK_GCC="$DX_DEPS/toolchains/xsdk-gcc-$hash"
     DX_XSDK_SRC="$DX_DEPS/toolchains/.xsdk-gcc-$hash.work/src"
+    DX_XSDK_NEWLIB="$DX_XSDK_GCC/share/licenses/newlib/COPYING.NEWLIB"
+}
+
+# dx_xsdk_newlib_notice <work folder>: newlib's COPYING.NEWLIB, from its
+# source archive in the toolchain build's work folder, into the prefix
+# (DX_XSDK_NEWLIB).
+dx_xsdk_newlib_notice() {
+    local newlib
+    newlib="$(find "$1/src" -maxdepth 1 -name 'newlib-*.tar.gz' 2>/dev/null | sort | head -n 1 || true)"
+    [ -n "$newlib" ] ||
+        die "no newlib archive in $1/src for its notice -- remove ${DX_XSDK_GCC##*/} to build the toolchain again"
+    mkdir -p "$(dirname "$DX_XSDK_NEWLIB")"
+    tar -xOzf "$newlib" "$(basename "$newlib" .tar.gz)/COPYING.NEWLIB" > "$DX_XSDK_NEWLIB.part" ||
+        die "no COPYING.NEWLIB in $newlib"
+    mv "$DX_XSDK_NEWLIB.part" "$DX_XSDK_NEWLIB"
 }
 
 # ---- Wine -------------------------------------------------------------------

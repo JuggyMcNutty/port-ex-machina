@@ -71,18 +71,22 @@ jobs:
           CI_REF: ${{ github.ref }}
           CI_SHA: ${{ github.sha }}
           CI_BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+          # The branch a pull request goes into, or the one run by hand: in
+          # DXEngine, main's or a port's engine branch's (scripts/ci.sh plan)
+          CI_BASE: ${{ github.base_ref || github.ref_name }}
           RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
         run: port-ex-machina/scripts/ci.sh plan | tee -a "$GITHUB_OUTPUT"
 
   # One port: its launcher, its engine, staged, tested, packed. The layout is
   # the scripts' own (docs/DEVELOPMENT.md#the-repositories), each repository
-  # a plain checkout at the commit plan chose.
+  # a plain checkout at the commit plan chose. The Xbox 360's first run
+  # builds xsdk's toolchain from source, its later ones restore it.
   port:
     needs: plan
     if: needs.plan.outputs.ports != '0'
     name: ${{ matrix.port }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: ${{ matrix.port == 'xbox360' && 150 || 90 }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -110,6 +114,19 @@ jobs:
           path: DXEngine
           persist-credentials: false
 
+      # A port whose engine is a branch of its own (ENGINE-PIN.txt's port
+      # lines): the branch beside the clone, DXEngine-<branch>, at the commit
+      # plan chose; DXEngine/ stays, which the host's zipdir is built from.
+      - name: the port's engine branch
+        if: matrix.engine_dir
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event.repository.name == 'DXEngine' && github.repository || 'JuggyMcNutty/DXEngine' }}
+          ref: ${{ matrix.engine }}
+          token: ${{ (github.event.repository.name == 'DXEngine' || !secrets.RELEASES_TOKEN) && github.token || secrets.RELEASES_TOKEN }}
+          path: ${{ matrix.engine_dir }}
+          persist-credentials: false
+
       - name: the launcher
         uses: actions/checkout@v7
         with:
@@ -133,6 +150,14 @@ jobs:
           libwayland-bin libvulkan-dev libegl-dev desktop-file-utils
           libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxfixes-dev libxi-dev libxss-dev libxtst-dev
           libopengl0 libegl1 libx11-6 libxi6 libxext6 libdbus-1-3 libglib2.0-0t64 libfontconfig1 libfreetype6
+
+      # What xsdk's toolchain build needs (its docs/GETTING_STARTED.md): GCC's
+      # GMP, MPFR and MPC, its build's tools; Ninja for SDL-xenon's.
+      - name: the Xbox 360's packages
+        if: matrix.port == 'xbox360'
+        run: >
+          port-ex-machina/scripts/ci-apt-install.sh
+          build-essential bison flex texinfo libgmp-dev libmpfr-dev libmpc-dev curl xz-utils patch ninja-build
 
       # The pinned downloads, saved as soon as deps has them, so a run that
       # fails later still keeps them. No restore-keys: Debian's package
@@ -159,12 +184,32 @@ jobs:
           proton="$(port-ex-machina/scripts/ci.sh proton)"
           echo "DX_PROTON=$proton" >> "$GITHUB_ENV"
 
+      # xsdk's toolchain, its prefix alone (newlib's notice kept in it,
+      # scripts/lib/common.sh's dx_fetch_xsdk), keyed on what makes it: the
+      # port's xsdk commit (port.sh) and the script that builds it. Saved as
+      # soon as deps has it, as the downloads are.
+      - name: restore the Xbox 360's toolchain
+        if: matrix.port == 'xbox360'
+        id: restore-xsdk
+        uses: actions/cache/restore@v6
+        with:
+          path: deps/toolchains/xsdk-gcc-*
+          key: xsdk-gcc-${{ hashFiles('deusex-launcher/xbox360/ports/xbox360/port.sh', 'port-ex-machina/scripts/lib/common.sh') }}
+
       # Its own limit: a Wine prefix that never comes up (wineboot) would
-      # otherwise hold the job for all of it.
+      # otherwise hold the job for all of it. The Xbox 360's longer, for a
+      # run that builds xsdk's toolchain from source.
       - name: deps
         id: deps
-        timeout-minutes: 30
+        timeout-minutes: ${{ matrix.port == 'xbox360' && 90 || 30 }}
         run: port-ex-machina/scripts/dx.sh deps "$PORT"
+
+      - name: save the Xbox 360's toolchain
+        if: always() && matrix.port == 'xbox360' && steps.deps.outcome == 'success' && steps.restore-xsdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: deps/toolchains/xsdk-gcc-*
+          key: ${{ steps.restore-xsdk.outputs.cache-primary-key }}
 
       - name: save the downloads
         if: always() && steps.deps.outcome == 'success' && steps.restore.outputs.cache-hit != 'true'

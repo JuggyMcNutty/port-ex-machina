@@ -88,6 +88,7 @@ cmd_build() {
                             . "$pdir/port.sh"; echo "$PORT_ENGINE $PORT_ENGINE_FILES")
     [ "$ships" = 1 ] && [ -f "$cfg" ] || die "port $port does not build the engine here -- see its ports/$port/README.md"
     local edir; edir="$(dx_engine_dir "$port")"
+    [ "$edir" != "$DX_ENGINE" ] || edir="$ENGINE_DIR"   # main's: ENGINE_DIR's, where it names another
     [ -e "$edir/.git" ] || die "no engine checkout ${edir##*/} -- scripts/engine.sh fetch"
     local bdir="$DX_ROOT/build/$port/engine" extra=()
     if grep -q 'CMAKE_TOOLCHAIN_FILE' "$cfg"; then
@@ -112,8 +113,10 @@ cmd_build() {
 check_tree() {
     local t="$1" b="$2" want="$3" how="$4" head rc=0 name
     name="${t##*/}"
-    git -C "$t" cat-file -e "$want^{commit}" 2>/dev/null ||
-        die "the pinned commit $want is not in $name -- git -C $t fetch origin"
+    if ! git -C "$t" cat-file -e "$want^{commit}" 2>/dev/null; then
+        echo "FAIL the pinned commit $want is not in $name -- git -C $t fetch origin" >&2
+        return 1
+    fi
     head="$(git -C "$t" rev-parse HEAD)"
     if [ "$head" = "$want" ]; then
         echo "OK   $name is at its pin: $(git -C "$t" log -1 --format='%h %s')"
@@ -136,12 +139,13 @@ check_tree() {
     return "$rc"
 }
 
-# The worktrees of engine branches no port line names yet.
+# The worktrees of engine branches no port line names yet: the clone's own,
+# not a folder of that name that is another repository's.
 unpinned_branches() {
     local d b
     for d in "$DX_ROOT"/DXEngine-*/; do
         d="${d%/}"
-        [ -e "$d/.git" ] || continue
+        dx_engine_worktree "$d" "$ENGINE_DIR" || continue
         b="${d##*/DXEngine-}"
         [ -n "$(awk -v b="$b" '$1 == "port" && $3 == b' "$PIN_FILE")" ] || printf '%s\n' "$b"
     done
@@ -187,6 +191,10 @@ cmd_status() {
         b="$(port_branch "$p")"
         c="$(port_commit "$p")"
         printf '%-9s %s  (port %s)\n' "$b" "$(oneline "$c")" "$p"
+        if ! eng rev-parse -q --verify "$c^{commit}" >/dev/null; then
+            echo "          its pin is not in the clone -- scripts/engine.sh fetch"
+            continue
+        fi
         if eng rev-parse -q --verify "origin/$b" >/dev/null; then
             n=$(eng rev-list --count "$c..origin/$b")
             [ "$n" = 0 ] || echo "          $n newer commit(s) on origin/$b -- scripts/engine.sh pin $p"
@@ -195,8 +203,12 @@ cmd_status() {
         [ "$n" = 0 ] || echo "          $n commit(s) of origin/$BRANCH not merged into it"
     done
     for b in $(unpinned_branches); do
-        printf '%-9s %s  (not pinned)\n' "$b" "$(oneline "$b")"
-        n=$(eng rev-list --count "$b..origin/$BRANCH")
+        if ! eng rev-parse -q --verify "refs/heads/$b" >/dev/null; then
+            printf '%-9s (no such branch in the clone: DXEngine-%s is on another)\n' "$b" "$b"
+            continue
+        fi
+        printf '%-9s %s  (not pinned)\n' "$b" "$(oneline "refs/heads/$b")"
+        n=$(eng rev-list --count "refs/heads/$b..origin/$BRANCH")
         [ "$n" = 0 ] || echo "          $n commit(s) of origin/$BRANCH not merged into it"
     done
 }
@@ -213,6 +225,7 @@ cmd_pin() {
         [ -n "$b" ] || b="$port"           # a branch's first pin: named after its port
         t="$DX_ROOT/DXEngine-$b"
         [ -e "$t/.git" ] || die "no DXEngine-$b -- scripts/engine.sh fetch"
+        dx_engine_worktree "$t" "$ENGINE_DIR" || die "DXEngine-$b is no worktree of the engine's clone $ENGINE_DIR"
     fi
     local name="${t##*/}"
     [ "$(git -C "$t" rev-parse --abbrev-ref HEAD)" = "$b" ] || die "$name is not on $b"
@@ -224,9 +237,22 @@ cmd_pin() {
     git -C "$t" fetch --quiet origin
     git -C "$t" merge-base --is-ancestor "$head" "origin/$b" 2>/dev/null ||
         die "$name's HEAD is not on origin/$b -- push it first, or fetch cannot reproduce this pin"
-    local main_commit p lines=""
+    local main_commit p c lines=""
     main_commit="$(pinned commit)"
     [ -n "$port" ] || main_commit="$head"
+    # A port's branch merges main at each pin (docs/PORTING.md, an engine
+    # branch): one without main's pinned commit is refused; pinning main
+    # past a branch's pin says which branches it leaves behind.
+    if [ -n "$port" ]; then
+        git -C "$t" merge-base --is-ancestor "$main_commit" "$head" 2>/dev/null ||
+            die "$name's HEAD has not merged main's pin ${main_commit:0:8} -- merge main into $b first"
+    else
+        for p in $(branch_ports); do
+            c="$(port_commit "$p")"
+            git -C "$t" merge-base --is-ancestor "$main_commit" "$c" 2>/dev/null ||
+                say "warning: $(port_branch "$p")'s pin ${c:0:8} (port $p) has not merged ${main_commit:0:8} -- merge main into it, then scripts/engine.sh pin $p"
+        done
+    fi
     for p in $(branch_ports); do
         [ "$p" = "$port" ] && continue
         lines+="$(printf 'port    %-16s %-16s %s' "$p" "$(port_branch "$p")" "$(port_commit "$p")")"$'\n'
@@ -243,7 +269,8 @@ cmd_pin() {
             printf '# the branch is checked out beside the clone, in DXEngine-<branch>/.\n'
             printf '%s' "$lines"
         fi
-    } > "$PIN_FILE"
+    } > "$PIN_FILE.part"
+    mv "$PIN_FILE.part" "$PIN_FILE"
     say "pinned $b at $(git -C "$t" log -1 --format='%h %s') -- commit ENGINE-PIN.txt with what depends on it"
 }
 

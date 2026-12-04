@@ -14,17 +14,19 @@
 #
 # plan reads the caller's event from CI_PORTS (pins: the workspace's pinned
 # set; all: every pinned port; a port; main: the recreation), CI_REPO,
-# CI_EVENT, CI_REF, CI_SHA and CI_BEFORE (a push's previous commit, a pull
-# request's base). The repositories are public: plan and publish read them
-# over HTTPS, as RELEASES_TOKEN's owner where it is set, or on this machine
-# as DX_OWNER_GIT names them (git@github.com:JuggyMcNutty, over SSH).
+# CI_EVENT, CI_REF, CI_SHA, CI_BEFORE (a push's previous commit, a pull
+# request's base) and CI_BASE (the branch a pull request goes into, or the
+# one run by hand; main where unset). The repositories are public: plan and
+# publish read them over HTTPS, as RELEASES_TOKEN's owner where it is set,
+# or on this machine as DX_OWNER_GIT names them (git@github.com:JuggyMcNutty,
+# over SSH).
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
 OWNER_URL="https://github.com/JuggyMcNutty"
 OWNER_GIT="${DX_OWNER_GIT:-$OWNER_URL}"
 
-usage() { sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2; }
+usage() { sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2; }
 
 # What no build reads: the docs, and what is never built. Not the notices
 # the apps carry (the engine's LICENSE.md, the launcher's THIRD-PARTY.md).
@@ -53,6 +55,11 @@ owner_git() {
 
 engine_pin() { awk '$1 == "commit" { print $2 }'; }
 launcher_pin() { awk -v p="$1" '$1 == "port" && $2 == p { print $3 }'; }
+# A port whose engine is a branch of its own (ENGINE-PIN.txt's port lines):
+# the ports, and one's branch and commit.
+engine_branch_ports() { awk '$1 == "port" { print $2 }'; }
+engine_port_branch() { awk -v p="$1" '$1 == "port" && $2 == p { print $3 }'; }
+engine_port_pin() { awk -v p="$1" '$1 == "port" && $2 == p { print $4 }'; }
 
 # code_between <repository> <old> <new>: whether code changed between two of
 # its commits. A blobless bare clone has the trees git diff needs.
@@ -64,9 +71,12 @@ code_between() {
         return 0
     fi
     git -C "$dir" cat-file -e "$new^{commit}" 2>/dev/null || die "$repo has no commit $new"
+    # Taken first: a diff that fails is no "docs only"
+    local files
+    files="$(git -C "$dir" diff --no-renames --name-only "$old" "$new")" || die "$repo: no diff of ${old:0:7}..${new:0:7}"
     while read -r f; do
-        if is_code "$repo" "$f"; then say "$repo: code changed ($f)"; return 0; fi
-    done < <(git -C "$dir" diff --no-renames --name-only "$old" "$new")
+        if [ -n "$f" ] && is_code "$repo" "$f"; then say "$repo: code changed ($f)"; return 0; fi
+    done <<< "$files"
     say "$repo: docs only between ${old:0:7} and ${new:0:7}"
     return 1
 }
@@ -92,13 +102,24 @@ pins_changed_code() {
         say "cannot tell what changed -- building"
         return 0
     fi
+    local files
+    files="$(git -C "$DX_WORKSPACE" diff --no-renames --name-only "$before" "$sha")" ||
+        die "port-ex-machina: no diff of ${before:0:7}..${sha:0:7}"
     while read -r f; do
-        case "$f" in ENGINE-PIN.txt|LAUNCHER-PIN.txt) continue ;; esac
+        case "$f" in ''|ENGINE-PIN.txt|LAUNCHER-PIN.txt) continue ;; esac
         if is_code port-ex-machina "$f"; then say "port-ex-machina: code changed ($f)"; return 0; fi
-    done < <(git -C "$DX_WORKSPACE" diff --no-renames --name-only "$before" "$sha")
+    done <<< "$files"
     old="$(git -C "$DX_WORKSPACE" show "$before:ENGINE-PIN.txt" | engine_pin)"
     new="$(engine_pin < "$DX_WORKSPACE/ENGINE-PIN.txt")"
     if [ "$old" != "$new" ] && code_between DXEngine "$old" "$new"; then return 0; fi
+    # A port's engine branch: newly pinned, or moved with code
+    for p in $(engine_branch_ports < "$DX_WORKSPACE/ENGINE-PIN.txt"); do
+        old="$(git -C "$DX_WORKSPACE" show "$before:ENGINE-PIN.txt" | engine_port_pin "$p")"
+        new="$(engine_port_pin "$p" < "$DX_WORKSPACE/ENGINE-PIN.txt")"
+        [ "$old" != "$new" ] || continue
+        if [ -z "$old" ]; then say "$p: its engine branch newly pinned -- building"; return 0; fi
+        if code_between DXEngine "$old" "$new"; then return 0; fi
+    done
     for p in $(dx_ports); do
         old="$(git -C "$DX_WORKSPACE" show "$before:LAUNCHER-PIN.txt" | launcher_pin "$p")"
         new="$(launcher_pin "$p" < "$DX_WORKSPACE/LAUNCHER-PIN.txt")"
@@ -110,15 +131,31 @@ pins_changed_code() {
 }
 
 cmd_plan() {
-    local repo="${CI_REPO##*/}" ports="${CI_PORTS:?}" engine p list=() build=true release=false
+    local repo="${CI_REPO##*/}" ports="${CI_PORTS:?}" base="${CI_BASE:-main}" engine p b list=() build=true release=false
+    local pins="$DX_WORKSPACE/ENGINE-PIN.txt"
     CI_TMP="$(mktemp -d)"; trap 'rm -rf "$CI_TMP"' EXIT
-    engine="$(engine_pin < "$DX_WORKSPACE/ENGINE-PIN.txt")"
-    [ "$repo" != DXEngine ] || engine="$CI_SHA"
+    engine="$(engine_pin < "$pins")"
     case "$ports" in
         pins|all) mapfile -t list < <(dx_ports) ;;
         main)     ;;
         *)        list=("$ports") ;;
     esac
+    # DXEngine's own run: into main (or by hand on it), main at its commit,
+    # every port, a port's engine branch at its pin; into a port's branch,
+    # the ports of that branch alone, the branch at its commit, main at its
+    # pin.
+    if [ "$repo" = DXEngine ]; then
+        if [ "$base" = main ]; then
+            engine="$CI_SHA"
+        else
+            local mine=()
+            for p in "${list[@]}"; do
+                [ "$(engine_port_branch "$p" < "$pins")" != "$base" ] || mine+=("$p")
+            done
+            [ ${#mine[@]} -gt 0 ] || say "no pinned port's engine is the branch $base: nothing to build"
+            list=(${mine[@]+"${mine[@]}"})
+        fi
+    fi
     if [ "$ports" = pins ] && ! pins_changed_code; then
         build=false
         say "no code changed: nothing to build"
@@ -129,13 +166,23 @@ cmd_plan() {
     fi
     [ "$build" = true ] || list=()
 
-    # Each port's launcher commit: the caller's own, or the pin.
-    local matrix="" launcher
-    for p in "${list[@]}"; do
+    # Each port's launcher commit: the caller's own, or the pin; and a port
+    # whose engine is a branch, the branch's commit and folder (DXEngine-<branch>,
+    # checked out beside DXEngine/): DXEngine's own run's into that branch, or
+    # the pin.
+    local matrix="" launcher eng_port
+    for p in ${list[@]+"${list[@]}"}; do
         launcher="$(launcher_pin "$p" < "$DX_WORKSPACE/LAUNCHER-PIN.txt")"
         [ "$repo" != deusex-launcher ] || launcher="$CI_SHA"
         [ -n "$launcher" ] || die "$p is not pinned in LAUNCHER-PIN.txt"
-        matrix+="${matrix:+,}{\"port\":\"$p\",\"launcher\":\"$launcher\"}"
+        matrix+="${matrix:+,}{\"port\":\"$p\",\"launcher\":\"$launcher\""
+        b="$(engine_port_branch "$p" < "$pins")"
+        if [ -n "$b" ]; then
+            eng_port="$(engine_port_pin "$p" < "$pins")"
+            [ "$repo" != DXEngine ] || [ "$base" != "$b" ] || eng_port="$CI_SHA"
+            matrix+=",\"engine\":\"$eng_port\",\"engine_dir\":\"DXEngine-$b\""
+        fi
+        matrix+="}"
     done
     printf 'workspace=%s\n' "$(git -C "$DX_WORKSPACE" rev-parse HEAD)"
     printf 'engine=%s\n' "$engine"
@@ -169,13 +216,14 @@ cmd_proton() {
 }
 
 # Third-party code is not ours to fix: the engine's Thirdparty/ and what its
-# DXGPU carries (glslang, VMA, volk, Vulkan's headers), and the launcher's
-# dependencies, built in its *-prefix/.
+# DXGPU carries (glslang, VMA, volk, Vulkan's headers), the launcher's
+# dependencies, built in its *-prefix/, and a console's toolchain and
+# libraries' headers (deps/toolchains, deps/prefix, deps/src).
 cmd_warnings() {
     local log="${1:?which log?}" hits
     [ -f "$log" ] || die "no log $log"
     hits="$(grep -E ': warning:' "$log" |
-        grep -vE '/Thirdparty/|/DXGPU/src/(glslang|vk_mem_alloc|volk)/|/DXGPU/include/(vulkan|vk_video)/|-prefix/(src|tmp)/' |
+        grep -vE '/Thirdparty/|/DXGPU/src/(glslang|vk_mem_alloc|volk)/|/DXGPU/include/(vulkan|vk_video)/|-prefix/(src|tmp)/|/deps/(toolchains|prefix|src)/' |
         sort -u || true)"
     if [ -n "$hits" ]; then
         printf '%s\n' "$hits" | sed 's/^/::error::/'
@@ -209,9 +257,11 @@ cmd_failed() {
 # build/<port>/: DX-<port>, the app as it ships, launcher and engine;
 # DXEngine-<port>, the engine alone, its files as staging copies them
 # (PORT_ENGINE_FILES), its notices, OpenAL Soft's where the port ships it
-# and on Windows its runtime's; DXLauncher-<port>, the app but the engine. A zip for the Windows
-# port and the Smart Pro (whose app folder is DeusEx, as spruceOS's App/
-# takes it), else a tarball; DXLauncher's folder, DXEngine's, or DeusEx.
+# and on Windows its runtime's, and on the Xbox 360 the DXEngine.args its
+# title takes its words from; DXLauncher-<port>, the app but the engine. A
+# zip for the Windows port, the Smart Pro and the Xbox 360 (whose app folder
+# is DeusEx, as spruceOS's App/ takes it and as the console's Apps\DeusEx
+# is), else a tarball; DXLauncher's folder, DXEngine's, or DeusEx.
 cmd_package() {
     local p="${1:?which port?}" b="$DX_ROOT/build/${1:-}" tmp f files ext dir
     [ -d "$b/app" ] || die "nothing staged -- scripts/dx.sh stage $p"
@@ -220,8 +270,8 @@ cmd_package() {
     for f in $files DXEngine-LICENSE.md; do
         [ -f "$b/app/$f" ] || die "the staged app lacks $f -- scripts/dx.sh build $p, then stage"
     done
-    case "$p" in windows-x86_64|trimui-smartpro) ext=zip ;; *) ext=tar.gz ;; esac
-    case "$p" in trimui-smartpro) dir=DeusEx ;; *) dir=DXLauncher ;; esac
+    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; *) ext=tar.gz ;; esac
+    case "$p" in trimui-smartpro|xbox360) dir=DeusEx ;; *) dir=DXLauncher ;; esac
     tmp="$(mktemp -d "$b/.package.XXXXXX")"
     mkdir -p "$tmp/app" "$tmp/engine/DXEngine" "$tmp/launcher"
     cp -a "$b/app" "$tmp/app/$dir"
@@ -235,6 +285,11 @@ cmd_package() {
         rm -f "$tmp/launcher/$dir/licenses/OpenAL-Soft-COPYING.txt"
         # No folder left for it alone, where a port stages no other notice.
         rmdir "$tmp/launcher/$dir/licenses" 2>/dev/null || true
+    fi
+    # The console's engine title takes its words from the file beside it
+    if [ "$p" = xbox360 ]; then
+        [ -f "$b/app/DXEngine.args" ] || die "the staged app lacks DXEngine.args -- scripts/dx.sh stage $p"
+        cp -a "$b/app/DXEngine.args" "$tmp/engine/DXEngine/"
     fi
     archive "$tmp/app" "$dir" "$b/DX-$p.$ext"
     archive "$tmp/engine" DXEngine "$b/DXEngine-$p.$ext"
@@ -254,36 +309,67 @@ archive() {   # <parent folder> <its folder to pack> <file>
 }
 
 # The releases (docs/DEVELOPMENT.md#ci), of a run's files in <dir>: this
-# repository's, every port's app (DX-*), tagged <date>-<sha8>; DXEngine's,
-# the engine alone (DXEngine-*), tagged <date>-<sha8> on its commit, when its
+# repository's, every build of the run -- each port's app (DX-*), its engine
+# alone (DXEngine-*) and its launcher alone (DXLauncher-*) -- tagged
+# <date>-<sha8>; DXEngine's, the engine alone (DXEngine-*) of every port
+# whose engine is main's, tagged <date>-<sha8> on main's commit, when its
 # code changed since its last release or its build did since this
 # repository's last (engine_build_changed), a rebuild of one commit the same
-# day <date>-<sha8>.2 and on (free_tag); and deusex-launcher's, one per port,
-# its launcher alone (DXLauncher-<port>.*), tagged <port>-<date>-<sha8> on
-# its branch's commit, when that branch's code changed since its last. The
-# two others need RELEASES_TOKEN, a token that may write to them; GH_TOKEN is
-# this repository's own. Each is tried, a failure failing the whole at the end.
+# day <date>-<sha8>.2 and on (free_tag); DXEngine's again, one per port whose
+# engine is a branch of its own (ENGINE-PIN.txt's port lines), its engine
+# alone (DXEngine-<port>.*), tagged <port>-<date>-<sha8> on the branch's
+# commit, when its code or its build changed so; and deusex-launcher's, one
+# per port, its launcher alone (DXLauncher-<port>.*), tagged
+# <port>-<date>-<sha8> on its branch's commit, when that branch's code
+# changed since its last. The two others need RELEASES_TOKEN, a token that
+# may write to them; GH_TOKEN is this repository's own. Each is tried, a
+# failure failing the whole at the end.
 cmd_publish() {
-    local dist="${1:?which folder?}" ws="$DX_WORKSPACE" sha date eng p pin last prevws tag rc=0
+    local dist="${1:?which folder?}" ws="$DX_WORKSPACE" sha date eng p b c pin last prevws tag f rc=0
     [ -d "$dist" ] || die "no folder $dist"
     CI_TMP="$(mktemp -d)"; trap 'rm -rf "$CI_TMP"' EXIT
     sha="$(git -C "$ws" rev-parse HEAD)"
     date="$(date -u +%Y.%m.%d)"
     eng="$(engine_pin < "$ws/ENGINE-PIN.txt")"
     prevws="$(last_release port-ex-machina '20')"   # before this run's own
+    local branched=() mains=() files=() all=()
+    mapfile -t branched < <(engine_branch_ports < "$ws/ENGINE-PIN.txt")
+    for p in $(dx_ports); do
+        for b in ${branched[@]+"${branched[@]}"}; do [ "$b" != "$p" ] || continue 2; done
+        mains+=("$p")
+    done
+    for f in "$dist"/DX-* "$dist"/DXEngine-* "$dist"/DXLauncher-*; do [ ! -e "$f" ] || all+=("$f"); done
     notes_workspace "$sha" > "$CI_TMP/notes-ws.md"
     release "${GITHUB_REPOSITORY:-JuggyMcNutty/port-ex-machina}" "$date-${sha:0:8}" "$sha" "$CI_TMP/notes-ws.md" \
-        "$dist"/DX-* || rc=1
+        ${all[@]+"${all[@]}"} || rc=1
     if [ -z "${RELEASES_TOKEN:-}" ] && [ -z "${DX_CI_DRY:-}" ]; then
         echo "::warning::no RELEASES_TOKEN: neither DXEngine's release nor deusex-launcher's published"
         return "$rc"
     fi
+    # main's engine: the files of the ports that build it, not a branch's
+    for p in ${mains[@]+"${mains[@]}"}; do
+        for f in "$dist"/DXEngine-"$p".*; do [ ! -e "$f" ] || files+=("$f"); done
+    done
     last="$(last_release DXEngine '20')"
-    if [ -z "$last" ] || code_between DXEngine "$last" "$eng" || engine_build_changed "$prevws" "$sha"; then
+    if [ -z "$last" ] || code_between DXEngine "$last" "$eng" ||
+       engine_build_changed "$prevws" "$sha" ${mains[@]+"${mains[@]}"}; then
         notes_engine "$last" "$eng" "$sha" > "$CI_TMP/notes-engine.md"
         tag="$(free_tag DXEngine "$date-${eng:0:8}")"
-        release JuggyMcNutty/DXEngine "$tag" "$eng" "$CI_TMP/notes-engine.md" "$dist"/DXEngine-* || rc=1
+        release JuggyMcNutty/DXEngine "$tag" "$eng" "$CI_TMP/notes-engine.md" ${files[@]+"${files[@]}"} || rc=1
     fi
+    # Each engine branch's: its port's engine alone, on the branch's commit
+    for p in ${branched[@]+"${branched[@]}"}; do
+        b="$(engine_port_branch "$p" < "$ws/ENGINE-PIN.txt")"
+        c="$(engine_port_pin "$p" < "$ws/ENGINE-PIN.txt")"
+        last="$(last_release DXEngine "$p-20")"
+        if [ -z "$last" ] || code_between DXEngine "$last" "$c" || engine_build_changed "$prevws" "$sha" "$p"; then
+            files=()
+            for f in "$dist"/DXEngine-"$p".*; do [ ! -e "$f" ] || files+=("$f"); done
+            notes_engine_branch "$p" "$b" "$last" "$c" "$sha" > "$CI_TMP/notes-engine-$p.md"
+            tag="$(free_tag DXEngine "$p-$date-${c:0:8}")"
+            release JuggyMcNutty/DXEngine "$tag" "$c" "$CI_TMP/notes-engine-$p.md" ${files[@]+"${files[@]}"} || rc=1
+        fi
+    done
     for p in $(dx_ports); do
         pin="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
         last="$(last_release deusex-launcher "$p-20")"
@@ -296,32 +382,42 @@ cmd_publish() {
     return "$rc"
 }
 
-# engine_build_changed <workspace commit> <workspace commit>: whether what the
-# engine's binaries are built with, besides its code, changed between two of
-# this repository's commits: its build scripts or CI, or a pinned port
-# branch's engine.cmake, toolchain, port.sh or cmake/deps.lock (SDL3's
-# version among them). The first empty or unknown: changed.
+# engine_build_changed <workspace commit> <workspace commit> [<port>...]:
+# whether what the engine's binaries are built with, besides its code,
+# changed between two of this repository's commits: its build scripts or CI,
+# or a pinned port branch's engine.cmake, toolchain, port.sh or
+# cmake/deps.lock (SDL3's version among them) -- of the ports named, every
+# pinned one where none is; or a port named whose engine branch is newly
+# pinned. The first empty or unknown: changed.
 engine_build_changed() {
-    local old="$1" new="$2" f p a b dir="$CI_TMP/deusex-launcher.git"
+    local old="$1" new="$2" f p a b files dir="$CI_TMP/deusex-launcher.git"; shift 2
     [ -n "$old" ] && git -C "$DX_WORKSPACE" cat-file -e "$old^{commit}" 2>/dev/null || return 0
+    [ $# -gt 0 ] || set -- $(dx_ports)
+    files="$(git -C "$DX_WORKSPACE" diff --no-renames --name-only "$old" "$new")" ||
+        die "port-ex-machina: no diff of ${old:0:7}..${new:0:7}"
     while read -r f; do
         case "$f" in
             scripts/engine.sh|scripts/dx.sh|scripts/lib/*|.github/workflows/ports.yml)
                 say "the engine's build: $f changed"; return 0 ;;
         esac
-    done < <(git -C "$DX_WORKSPACE" diff --no-renames --name-only "$old" "$new")
-    for p in $(dx_ports); do
+    done <<< "$files"
+    for p in "$@"; do
+        a="$(git -C "$DX_WORKSPACE" show "$old:ENGINE-PIN.txt" | engine_port_pin "$p")"
+        b="$(git -C "$DX_WORKSPACE" show "$new:ENGINE-PIN.txt" | engine_port_pin "$p")"
+        [ -z "$b" ] || [ -n "$a" ] || { say "the engine's build: $p's engine branch newly pinned"; return 0; }
         a="$(git -C "$DX_WORKSPACE" show "$old:LAUNCHER-PIN.txt" | launcher_pin "$p")"
         b="$(git -C "$DX_WORKSPACE" show "$new:LAUNCHER-PIN.txt" | launcher_pin "$p")"
         [ "$a" != "$b" ] || continue
         [ -n "$a" ] || { say "the engine's build: $p newly pinned"; return 0; }
         [ -d "$dir" ] || owner_git clone -q --bare --filter=blob:none "$OWNER_GIT/deusex-launcher.git" "$dir"
+        files="$(git -C "$dir" diff --no-renames --name-only "$a" "$b")" ||
+            die "deusex-launcher: no diff of ${a:0:7}..${b:0:7}"
         while read -r f; do
             case "$f" in
                 "ports/$p/engine.cmake"|"ports/$p/"toolchain*.cmake|"ports/$p/port.sh"|cmake/deps.lock)
                     say "the engine's build: $p's $f changed"; return 0 ;;
             esac
-        done < <(git -C "$dir" diff --no-renames --name-only "$a" "$b")
+        done <<< "$files"
     done
     return 1
 }
@@ -385,13 +481,20 @@ notes_workspace() {   # <commit>
     local ws="$DX_WORKSPACE" sha="$1" prev p old new eng
     prev="$(git -C "$ws" describe --tags --abbrev=0 --match '20[0-9][0-9].[0-9][0-9].[0-9][0-9]-*' HEAD 2>/dev/null || true)"
     eng="$(engine_pin < "$ws/ENGINE-PIN.txt")"
-    printf 'Every port of [Port Ex Machina](%s/port-ex-machina), launcher and engine together, built at the commits its pins name, from [`%s`](%s/port-ex-machina/commit/%s). The engine alone is in [DXEngine'\''s releases](%s/DXEngine/releases), each port'\''s launcher alone in [deusex-launcher'\''s](%s/deusex-launcher/releases).\n\n' \
+    printf 'Every port of [Port Ex Machina](%s/port-ex-machina), built at the commits its pins name, from [`%s`](%s/port-ex-machina/commit/%s): each port'\''s app, launcher and engine together (`DX-<port>`), its engine alone (`DXEngine-<port>`) and its launcher alone (`DXLauncher-<port>`). The engine alone is in [DXEngine'\''s releases](%s/DXEngine/releases) too, each port'\''s launcher alone in [deusex-launcher'\''s](%s/deusex-launcher/releases).\n\n' \
         "$OWNER_URL" "${sha:0:8}" "$OWNER_URL" "$sha" "$OWNER_URL" "$OWNER_URL"
     game_files
     printf '### Built from\n\n| | Commit | Since the previous release |\n|---|---|---|\n'
     old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:ENGINE-PIN.txt" | engine_pin)"
     printf '| DXEngine | [`%s`](%s/DXEngine/commit/%s) | %s |\n' "${eng:0:7}" "$OWNER_URL" "$eng" \
         "$(compare DXEngine "$old" "$eng")"
+    # A port's engine branch: its own row
+    for p in $(engine_branch_ports < "$ws/ENGINE-PIN.txt"); do
+        new="$(engine_port_pin "$p" < "$ws/ENGINE-PIN.txt")"
+        old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:ENGINE-PIN.txt" | engine_port_pin "$p")"
+        printf '| DXEngine (%s) | [`%s`](%s/DXEngine/commit/%s) | %s |\n' "$p" "${new:0:7}" "$OWNER_URL" "$new" \
+            "$(compare DXEngine "$old" "$new")"
+    done
     for p in $(dx_ports); do
         new="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
         old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:LAUNCHER-PIN.txt" | launcher_pin "$p")"
@@ -407,10 +510,17 @@ notes_workspace() {   # <commit>
 }
 
 notes_engine() {   # <last released commit or nothing> <commit> <workspace commit>
-    printf 'DXEngine alone, at [`%s`](%s/DXEngine/commit/%s), for every port, each built as its launcher branch configures it at the commits [Port Ex Machina](%s/port-ex-machina) pins ([`%s`](%s/port-ex-machina/commit/%s)). With the launcher, each port'\''s app is in [Port Ex Machina'\''s releases](%s/port-ex-machina/releases).\n\n' \
+    printf 'DXEngine alone, at [`%s`](%s/DXEngine/commit/%s), for every port whose engine is main'\''s, each built as its launcher branch configures it at the commits [Port Ex Machina](%s/port-ex-machina) pins ([`%s`](%s/port-ex-machina/commit/%s)). With the launcher, each port'\''s app is in [Port Ex Machina'\''s releases](%s/port-ex-machina/releases).\n\n' \
         "${2:0:8}" "$OWNER_URL" "$2" "$OWNER_URL" "${3:0:8}" "$OWNER_URL" "$3" "$OWNER_URL"
     game_files
     changes DXEngine "$1" "$2"
+}
+
+notes_engine_branch() {   # <port> <branch> <last released commit or nothing> <commit> <workspace commit>
+    printf 'DXEngine for %s alone, at [`%s`](%s/DXEngine/commit/%s), the head of branch [`%s`](%s/DXEngine/tree/%s) that [Port Ex Machina](%s/port-ex-machina) pins ([`%s`](%s/port-ex-machina/commit/%s)), built as its launcher branch configures it. With the launcher, the app is in [Port Ex Machina'\''s releases](%s/port-ex-machina/releases).\n\n' \
+        "$1" "${4:0:8}" "$OWNER_URL" "$4" "$2" "$OWNER_URL" "$2" "$OWNER_URL" "${5:0:8}" "$OWNER_URL" "$5" "$OWNER_URL"
+    game_files
+    changes DXEngine "$3" "$4"
 }
 
 notes_launcher() {   # <port> <last released commit or nothing> <commit> <workspace commit>
