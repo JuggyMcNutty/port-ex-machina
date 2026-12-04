@@ -19,7 +19,7 @@ The review's fixes are committed in each repository and none is pushed or pinned
 |---|---|---|
 | DXEngine, `main` | `b679354b`, `ac12fe6f` | the fixes that reach every port; the CI's workflow for a port's engine branch; the README's Xbox 360 |
 | DXEngine, `xbox360` | `dac14df3`, and `c6533223`, `main` merged | the console's fixes: the hand-back, the log's queue, the device thread's error |
-| deusex-launcher, `xbox360` | `3f0f982`, `c98c7c6`, `524ad35` | the port's scripts and tools; the launcher's fixes and `test_xbox360`; the console's run verified |
+| deusex-launcher, `xbox360` | `3f0f982`, `c98c7c6`, `524ad35`, `03505df` | the port's scripts and tools; the launcher's fixes and `test_xbox360`; the console's run verified; the port's vulkan4xenon patch |
 | port-ex-machina | this file's commit and the one before it | the scripts and CI for a port whose engine is a branch; the docs |
 
 Beside them, in DXEngine's clone, one piece of work is stashed, not part of the round
@@ -35,8 +35,11 @@ Beside them, in DXEngine's clone, one piece of work is stashed, not part of the 
    then, its engine pin and its links to the `xbox360` branches.
 3. **Watch the first CI run** ([what GitHub has not run](#what-github-has-not-run)).
 4. **On GitHub**: the repositories' descriptions and topics name no Xbox 360 yet.
-5. **The owner's look at the TV** at DXLauncher's first start
-   ([LUI.25](bugs.md#lui-the-launchers-screens-and-ui-kit)).
+5. **Upstream**: the port's vulkan4xenon patch dropped once
+   [vulkan4xenon#1](https://github.com/xenosworks/vulkan4xenon/issues/1) is taken; xbdm's
+   screenshot of a title started from the dashboard
+   ([xsdk#6](https://github.com/xenosworks/xsdk/issues/6),
+   [LUI.25](bugs.md#lui-the-launchers-screens-and-ui-kit)).
 
 ## The checks run
 
@@ -54,6 +57,9 @@ On the development machine and the console, at the commits above:
 | AddressSanitizer and ThreadSanitizer builds of `main` at `23b2b808`, nine harness runs | one race, the mesh check's flag, since fixed; OpenAL Soft's own |
 | On the console, by UI scripts: Home, Play, a 40 s game, the launcher again, quit | the hand-back "0, cleanly", `launcher.log` with the game's start and end, the note gone |
 | On the console: Settings' Anti-aliasing pressed Right twice | `Settings.json`'s `Antialias` `Off` before and after |
+| On the console: a UI script's `shot` of Home, before a game and after it, with the port's vulkan4xenon patch | the page each, as the TV has it |
+| Scripted runs of both engines at DXEngine `ac12fe6f`, each beside the engine before the fixes (`23b2b808`): `MeshConsole`, `LipConsole`, `MouseLookConsole` by its timeline, `JoinConsole` of the original's server | the shots' ratio to the original the same before and after, the two builds' shots as far apart as one build's two runs; 30, 6 and 30 mouth shapes; 23.0 a count with the focus and with another window holding it; the join played to its end |
+| actionlint 1.7.12 on the four workflow files | nothing |
 
 ## The checks not yet run
 
@@ -61,9 +67,9 @@ On the development machine and the console, at the commits above:
   of memory, an exception off the engine's thread), the launcher's stop said on its window,
   the Mods page while a profile is made, `port.sh`'s profile and `consolecap.sh` since their
   fixes, and the game played by hand.
-- **`main`'s fixes against the original.** None is proven by a scripted run of both engines.
-  The timeline's mouse wants a run whose window has not the focus; the lip sync's lead a
-  `LipConsole` run, and its timing on the console; STAT CACHE its figures read.
+- **`main`'s fixes against the original**, those the runs above do not reach: STAT CACHE's
+  figures read, the lip sync's lead timed on the console, the SDL3 mix loop, which the console
+  alone builds.
 - **A clean build of the Xbox 360's**: every build here was on a tree and a `deps/` already
   made.
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
