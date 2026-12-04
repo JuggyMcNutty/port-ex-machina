@@ -6,3 +6,4 @@ port    linux-x86_64     289512e0a605c790cc91ac3fd03f74c71141a757
 port    trimui-smartpro  c3fb4f2fb13676a416881b5273a70592bc917c37
 port    linux-aarch64    bbda6eef4a7484357d8e8c2c27050e631a40136c
 port    windows-x86_64   0ae285608970b016ef3392a2261e4ad678d22ce2
+port    xbox360          03505dfcce2a6a50fdc0643986180123560e81d6

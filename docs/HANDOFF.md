@@ -11,31 +11,20 @@ The review's reports, one a piece of code, are on the development machine alone,
 port's folder), `W` (this repository's scripts and CI), `CIFIX-worker` (what the CI's fixes
 changed and ran) and `RENDER-qwen` (the stashed render work). An item below names its report.
 
-## Committed, not pushed
+## Pushed and pinned
 
-The review's fixes are committed in each repository and none is pushed or pinned:
-
-| Repository | Commits | Hold |
-|---|---|---|
-| DXEngine, `main` | `b679354b`, `ac12fe6f` | the fixes that reach every port; the CI's workflow for a port's engine branch; the README's Xbox 360 |
-| DXEngine, `xbox360` | `dac14df3`, and `c6533223`, `main` merged | the console's fixes: the hand-back, the log's queue, the device thread's error |
-| deusex-launcher, `xbox360` | `3f0f982`, `c98c7c6`, `524ad35`, `03505df` | the port's scripts and tools; the launcher's fixes and `test_xbox360`; the console's run verified; the port's vulkan4xenon patch |
-| port-ex-machina | this file's commit and the one before it | the scripts and CI for a port whose engine is a branch; the docs |
-
-Beside them, in DXEngine's clone, one piece of work is stashed, not part of the round
+The review's fixes are on GitHub and pinned here: DXEngine's `main` at `ac12fe6f` and its
+`xbox360` at `c6533223`, the launcher's `xbox360` at `03505df`. `scripts/dx.sh check` passes.
+In DXEngine's clone one piece of work is stashed, not part of the round
 ([`../AGENTS.md`](../AGENTS.md#to-do)).
 
-## The round, in order
+## What is left of the round
 
-1. **Push**, with the owner's go-ahead: DXEngine's `main` and `xbox360`, the launcher's
-   `xbox360`, dx-reverse-info, and this repository's scripts, which must be on GitHub before
-   or with the pins: the run that builds a port's engine branch is theirs.
-2. **Pin** (`scripts/engine.sh pin`, `scripts/engine.sh pin xbox360`,
-   `scripts/launcher.sh pin xbox360`) and push the pins: `scripts/dx.sh check` passes from
-   then, its engine pin and its links to the `xbox360` branches.
-3. **Watch the first CI run** ([what GitHub has not run](#what-github-has-not-run)).
-4. **On GitHub**: the repositories' descriptions and topics name no Xbox 360 yet.
-5. **Upstream**: the port's vulkan4xenon patch dropped once
+1. **The first CI run of the pins** ([what GitHub has not run](#what-github-has-not-run)): the
+   Xbox 360's job builds xsdk's toolchain on a runner for the first time.
+2. **The release's notes**: the run's own, with the port's announcement written over them.
+3. **On GitHub**: the repositories' descriptions and topics name no Xbox 360 yet.
+4. **Upstream**: the port's vulkan4xenon patch dropped once
    [vulkan4xenon#1](https://github.com/xenosworks/vulkan4xenon/issues/1) is taken; xbdm's
    screenshot of a title started from the dashboard
    ([xsdk#6](https://github.com/xenosworks/xsdk/issues/6),
