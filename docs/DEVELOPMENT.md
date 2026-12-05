@@ -235,12 +235,17 @@ same. A push to `main` is compared with the last release, not with the commit be
 still pending is cancelled by the next push's, and a failed run releases nothing, so the next
 run builds what they would have.
 
-**Releases**, each with notes naming the commits built and linking what changed since the one
-before it (`scripts/ci.sh publish`):
+**Releases** (`scripts/ci.sh publish`). This repository's are for players: their notes are
+[`RELEASE-NOTES.md`](../RELEASE-NOTES.md), the owner's own words on what a player will notice,
+written for each release and pushed with its pins (where it has not changed since the last
+release, a line that the builds are the latest's stands in), then a table of the downloads and
+their install steps, then a link to the comparison of each engine and launcher pin that moved.
+DXEngine's and deusex-launcher's name the commits built and list what changed since the release
+before them, commit by commit.
 
 | Repository | Tagged | Holds, for each port | When |
 |---|---|---|---|
-| this one | `<date>-<sha8>`, its commit | every build of the run: `DX-<port>`, the app, launcher and engine, and a copy of `DXEngine-<port>` and `DXLauncher-<port>` | every run of the pins that builds |
+| this one | `<date>-<sha8>`, its commit | `DX-<port>` of each port: the app, launcher and engine together | every run of the pins that builds |
 | DXEngine | `<date>-<sha8>`, the engine's commit; a rebuild of one commit the same day `<date>-<sha8>.2` and on | `DXEngine-<port>`: the engine alone, its notices with it, of each port that builds `main` | when its code changed since its last, or its build did since this repository's last: a port branch's `engine.cmake`, toolchain, `port.sh` or `cmake/deps.lock` (SDL3's version), the workspace's build scripts or `ports.yml` |
 | DXEngine, one per port whose engine is a branch of its own | `<port>-<date>-<sha8>`, the branch's commit | `DXEngine-<port>`: that port's engine alone | when the branch's code changed since its last, or its build did |
 | deusex-launcher, one per port | `<port>-<date>-<sha8>`, the branch's commit | `DXLauncher-<port>`: the launcher alone | when that branch's code changed since its last |

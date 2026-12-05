@@ -113,12 +113,10 @@ Each port's app, DXLauncher and DXEngine together, with dsgls's
   ([installing it](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/README.md#download))
 
 Every release is on
-[the releases page](https://github.com/JuggyMcNutty/port-ex-machina/releases), and holds every
-build of its run: each port's app, and beside it the port's engine alone (`DXEngine-<port>`)
-and its launcher alone (`DXLauncher-<port>`). The engine alone is in
-[DXEngine's](https://github.com/JuggyMcNutty/DXEngine/releases) too, and each port's launcher
-alone in [deusex-launcher's](https://github.com/JuggyMcNutty/deusex-launcher/releases). GitHub's
-CI builds them all from the exact engine and launcher commits this repository pins
+[the releases page](https://github.com/JuggyMcNutty/port-ex-machina/releases). The engine alone
+is in [DXEngine's releases](https://github.com/JuggyMcNutty/DXEngine/releases), and each port's
+launcher alone in [deusex-launcher's](https://github.com/JuggyMcNutty/deusex-launcher/releases).
+GitHub's CI builds them all from the exact engine and launcher commits this repository pins
 ([CI](docs/DEVELOPMENT.md#ci)).
 
 ## Reporting bugs
@@ -216,6 +214,7 @@ scripts/recreation.sh uninstall [<GameDir>]  # the four files out again
 | [`AGENTS.md`](AGENTS.md) | the rules, where things stand, the decisions, the to-do list, what is open |
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | how to work here: the repositories, dependencies, commits, docs, drift guards, CI, platform gotchas |
 | [`docs/PORTING.md`](docs/PORTING.md) | how ports work -- a branch of the launcher each -- and how to add one |
+| [`RELEASE-NOTES.md`](RELEASE-NOTES.md) | the next release's notes for players: what they will notice, in the owner's words |
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | what the Xbox 360's release still waits on: the checks not yet run, the review's findings not yet fixed or proven, and the order of the release round |
 | [`docs/bugs.md`](docs/bugs.md) | the bugs found and not yet fixed, in the engine, the launchers and the workspace, each with its proof; the differences made on purpose that the owner is to rule on; what no sweep has read |
 | [the launcher's README](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md) | `main`, the default branch: the original recreated |

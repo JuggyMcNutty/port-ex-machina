@@ -10,6 +10,7 @@
 #   scripts/ci.sh skips <log> [<test>]...    fails on a skipped test not named
 #   scripts/ci.sh failed <log>               the tests that failed, as GitHub annotations
 #   scripts/ci.sh package <port>             a staged port as the releases' files: DX-, DXEngine-, DXLauncher-<port>
+#                                            (this repository's release takes DX-<port> alone)
 #   scripts/ci.sh publish <dir>              the releases, of the files in <dir> (DX_CI_DRY=1: say what, publish nothing)
 #
 # plan reads the caller's event from CI_PORTS (pins: the workspace's pinned
@@ -332,15 +333,18 @@ cmd_publish() {
     date="$(date -u +%Y.%m.%d)"
     eng="$(engine_pin < "$ws/ENGINE-PIN.txt")"
     prevws="$(last_release port-ex-machina '20')"   # before this run's own
+    RELEASE_TAG="$date-${sha:0:8}"
     local branched=() mains=() files=() all=()
     mapfile -t branched < <(engine_branch_ports < "$ws/ENGINE-PIN.txt")
     for p in $(dx_ports); do
         for b in ${branched[@]+"${branched[@]}"}; do [ "$b" != "$p" ] || continue 2; done
         mains+=("$p")
     done
-    for f in "$dist"/DX-* "$dist"/DXEngine-* "$dist"/DXLauncher-*; do [ ! -e "$f" ] || all+=("$f"); done
-    notes_workspace "$sha" > "$CI_TMP/notes-ws.md"
-    release "${GITHUB_REPOSITORY:-JuggyMcNutty/port-ex-machina}" "$date-${sha:0:8}" "$sha" "$CI_TMP/notes-ws.md" \
+    # This repository's release: each port's app alone, the engine and the
+    # launcher alone being their own repositories'
+    for f in "$dist"/DX-*; do [ ! -e "$f" ] || all+=("$f"); done
+    notes_workspace "$sha" "$prevws" > "$CI_TMP/notes-ws.md"
+    release "${GITHUB_REPOSITORY:-JuggyMcNutty/port-ex-machina}" "$RELEASE_TAG" "$sha" "$CI_TMP/notes-ws.md" \
         ${all[@]+"${all[@]}"} || rc=1
     if [ -z "${RELEASES_TOKEN:-}" ] && [ -z "${DX_CI_DRY:-}" ]; then
         echo "::warning::no RELEASES_TOKEN: neither DXEngine's release nor deusex-launcher's published"
@@ -482,36 +486,69 @@ release() {
 
 # The notes. Each names what it is built from, links what changed since the
 # release before it, and says where the others are.
-notes_workspace() {   # <commit>
-    local ws="$DX_WORKSPACE" sha="$1" prev p old new eng
-    prev="$(git -C "$ws" describe --tags --abbrev=0 --match '20[0-9][0-9].[0-9][0-9].[0-9][0-9]-*' HEAD 2>/dev/null || true)"
-    eng="$(engine_pin < "$ws/ENGINE-PIN.txt")"
-    printf 'Every port of [Port Ex Machina](%s/port-ex-machina), built at the commits its pins name, from [`%s`](%s/port-ex-machina/commit/%s): each port'\''s app, launcher and engine together (`DX-<port>`), its engine alone (`DXEngine-<port>`) and its launcher alone (`DXLauncher-<port>`). The engine alone is in [DXEngine'\''s releases](%s/DXEngine/releases) too, each port'\''s launcher alone in [deusex-launcher'\''s](%s/deusex-launcher/releases).\n\n' \
-        "$OWNER_URL" "${sha:0:8}" "$OWNER_URL" "$sha" "$OWNER_URL" "$OWNER_URL"
+# This repository's notes: RELEASE-NOTES.md, the owner's words for players,
+# where it changed since the last release (one that did not is the last
+# release's, said again by no other); then where each port is installed
+# from, and the engine's and launchers' changes as links to theirs.
+notes_workspace() {   # <commit> <the last release's commit or nothing>
+    local ws="$DX_WORKSPACE" sha="$1" prev="$2" p old new eng line
+    if [ -f "$ws/RELEASE-NOTES.md" ] &&
+       { [ -z "$prev" ] || ! git -C "$ws" cat-file -e "$prev^{commit}" 2>/dev/null ||
+         ! git -C "$ws" diff --quiet "$prev" "$sha" -- RELEASE-NOTES.md; }; then
+        cat "$ws/RELEASE-NOTES.md"
+        printf '\n'
+    else
+        printf 'Builds of the latest engine and launchers.\n\n'
+    fi
     game_files
-    printf '### Built from\n\n| | Commit | Since the previous release |\n|---|---|---|\n'
-    old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:ENGINE-PIN.txt" | engine_pin)"
-    printf '| DXEngine | [`%s`](%s/DXEngine/commit/%s) | %s |\n' "${eng:0:7}" "$OWNER_URL" "$eng" \
-        "$(compare DXEngine "$old" "$eng")"
-    # A port's engine branch: its own row
+    printf '| Platform | Download | Installing |\n|---|---|---|\n'
+    for p in $(dx_ports); do
+        line="$(port_row "$p")" || continue
+        printf '%s\n' "$line"
+    done
+    printf '\n'
+    # What changed in the engine and the launchers since the last release:
+    # a link to each comparison, those that moved alone
+    local rows=()
+    eng="$(engine_pin < "$ws/ENGINE-PIN.txt")"
+    old="$(pin_at "$prev" ENGINE-PIN.txt | engine_pin)"
+    [ "$old" = "$eng" ] || rows+=("DXEngine: $(compare DXEngine "$old" "$eng")")
     for p in $(engine_branch_ports < "$ws/ENGINE-PIN.txt"); do
         new="$(engine_port_pin "$p" < "$ws/ENGINE-PIN.txt")"
-        old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:ENGINE-PIN.txt" | engine_port_pin "$p")"
-        printf '| DXEngine (%s) | [`%s`](%s/DXEngine/commit/%s) | %s |\n' "$p" "${new:0:7}" "$OWNER_URL" "$new" \
-            "$(compare DXEngine "$old" "$new")"
+        old="$(pin_at "$prev" ENGINE-PIN.txt | engine_port_pin "$p")"
+        [ "$old" = "$new" ] || rows+=("DXEngine for $p: $(compare DXEngine "$old" "$new")")
     done
     for p in $(dx_ports); do
         new="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
-        old="$( [ -z "$prev" ] || git -C "$ws" show "$prev:LAUNCHER-PIN.txt" | launcher_pin "$p")"
-        printf '| %s | [`%s`](%s/deusex-launcher/commit/%s) | %s |\n' "$p" "${new:0:7}" "$OWNER_URL" "$new" \
-            "$(compare deusex-launcher "$old" "$new")"
+        old="$(pin_at "$prev" LAUNCHER-PIN.txt | launcher_pin "$p")"
+        [ "$old" = "$new" ] || rows+=("DXLauncher for $p: $(compare deusex-launcher "$old" "$new")")
     done
-    printf '\n### What changed\n\n'
-    if [ -z "$prev" ]; then
-        printf 'The first release.\n'
-    else
-        git -C "$ws" log --no-merges --reverse --format="- %s ([\`%h\`]($OWNER_URL/port-ex-machina/commit/%H))" "$prev..HEAD"
+    if [ "${#rows[@]}" -gt 0 ]; then
+        printf '**Changes**, commit by commit:\n\n'
+        printf -- '- %s\n' "${rows[@]}"
     fi
+}
+
+# A pin file as the commit had it; nothing for no commit.
+pin_at() {   # <commit or nothing> <file>
+    [ -z "$1" ] || git -C "$DX_WORKSPACE" show "$1:$2" 2>/dev/null || true
+}
+
+# A port's row of the downloads: its platform, its file, its README's
+# install steps
+port_row() {   # <port>
+    local p="$1" what ext
+    case "$p" in
+        linux-x86_64)    what="Linux, x86_64 (glibc 2.28 or newer)" ;;
+        linux-aarch64)   what="Linux, aarch64 (glibc 2.28 or newer)" ;;
+        windows-x86_64)  what="Windows 10 (1903) or newer, x86_64" ;;
+        trimui-smartpro) what="TrimUI Smart Pro (spruceOS)" ;;
+        xbox360)         what="Xbox 360 (RGH or JTAG)" ;;
+        *)               what="$p" ;;
+    esac
+    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; *) ext=tar.gz ;; esac
+    printf '| %s | [`DX-%s.%s`](%s/port-ex-machina/releases/download/%s/DX-%s.%s) | [steps](%s/deusex-launcher/blob/%s/README.md#download) |' \
+        "$what" "$p" "$ext" "$OWNER_URL" "$RELEASE_TAG" "$p" "$ext" "$OWNER_URL" "$p"
 }
 
 notes_engine() {   # <last released commit or nothing> <commit> <workspace commit>
