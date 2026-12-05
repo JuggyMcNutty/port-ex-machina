@@ -9,7 +9,7 @@ The review's reports, one a piece of code, are on the development machine alone,
 `build/review/reports/`: `E1` and `E2a`, `E2b` (the engine's `xbox360` branch), `E3` to `E5`
 (the engine's `main` past its pin), `L1` to `L3` (the launcher's `xbox360` branch and its
 port's folder), `W` (this repository's scripts and CI), `CIFIX-worker` (what the CI's fixes
-changed and ran) and `RENDER-qwen` (the stashed render work). An item below names its report.
+changed and ran) and `RENDER-qwen` (a render change since tried and not kept). An item below names its report.
 
 ## Released
 
@@ -17,9 +17,7 @@ The port's first release is out: this repository's `2026.12.04-012d54d4`, with e
 builds and the port's announcement over its notes; DXEngine's `2026.12.04-20c76b61` and, for
 the console's engine branch, `xbox360-2026.12.04-2127f96a`; the launcher's
 `xbox360-2026.12.04-03505dfc`. The pins are DXEngine's `main` at `20c76b61`, its `xbox360` at
-`2127f96a` and the launcher's `xbox360` at `03505df`, and `scripts/dx.sh check` passes. In
-DXEngine's clone one piece of work is stashed, not part of the round
-([`../AGENTS.md`](../AGENTS.md#to-do)).
+`2127f96a` and the launcher's `xbox360` at `03505df`, and `scripts/dx.sh check` passes.
 
 ## What is left
 
@@ -59,8 +57,8 @@ On the development machine and the console, at the commits above:
 
 - **On the console**: the hand-back's fallbacks (lines past the launch data, an end for want
   of memory, an exception off the engine's thread), the launcher's stop said on its window,
-  the Mods page while a profile is made, `port.sh`'s profile and `consolecap.sh` since their
-  fixes, and the game played by hand.
+  the Mods page while a profile is made, `consolecap.sh` since its fixes, and the game played
+  by hand.
 - **`main`'s fixes against the original**, those the runs above do not reach: STAT CACHE's
   figures read, the lip sync's lead timed on the console, the SDL3 mix loop, which the console
   alone builds.
@@ -74,65 +72,39 @@ xsdk's toolchain restored from the cache the run before it saved (that run built
 runner, its `deps` 25 minutes); the releases made. Not run: a pull request's run in DXEngine
 or the launcher into an `xbox360` branch.
 
+## Fixed in the working trees, not yet committed
+
+Committed in each repository, not pushed: DXEngine `main` `2f23774d`, its `xbox360` `c110cd0e`
+(`main` merged), the launcher's `linux-x86_64` `3f49d67`, `linux-aarch64` `4452b3c`,
+`windows-x86_64` `6db802e`, `trimui-smartpro` `8dd1812` and `xbox360` `f4b8699`. Run: `dx.sh
+test`, `test xbox360` and `test windows-x86_64` under Wine, the five ports built warning-free,
+the merged branch for the desktop too, `check-docs.sh`; each new launcher test failing on the code
+before it; on the console, by UI scripts, a hand-back with `DXLauncher.args` naming another
+profile (the end the profile played's, logged; a power cut's temporary swept), and a mod's profile
+whose folder left `Mods` (its row on Mods, switched off, `default` again); five scripted runs of the engine against `20c76b61` (`MirrorConsole`,
+`MeshConsole`, `ProxyWallConsole`, `LipConsole`, `SaveConsole`), their shots and lines as far
+apart as two runs of the one build; GMDX's audit through `dxl-cli --mods`.
+
+| Where | What |
+|---|---|
+| DXEngine `main` | the proxy candidates made again after a script (`E3` 2.2), `ProxyScene` left by a guard (2.3), the walk ahead stopped before a warp zone's `Generate` (2.4), a dying mesh's kept boxes let go of (2.5, `E5` 2.2); a parametric texture saved without its pixels (`E5` 2.3); a tagged MP3 cut short its frames' length (`E4` 2.1); a tile snapped by the scene's samples (`E2b` 1.1); the shared code the branch changed (`E1` C8, `E2b` 1.3): the page's texel, the temporary's prefix, the depth and bloom formats, the scene's post-process pass, the shaders' macros |
+| DXEngine `xbox360` | the rest of `E1` C8 and `E2b` 1.3 behind `__XSDK__`; the device thread's leftovers dropped at its end (`E2a` S1); the trace started in the device's `try` (`E2b` 1.5); `XENOS` refused with the discard clip or bindless textures (1.6); the comments (`E2a` 2, `E2b` 1.4, MEMSTAT, the depth's); the development switches said kept, by choice |
+| deusex-launcher, every port branch | `test_lan`'s second beacon counted from its browse (X.20); the natives audit given the mod's profile's paths (LCORE.45) |
+| deusex-launcher `xbox360` | the atomic write's temporaries swept, its serial atomic (`L1` C10); a hand-back's end the profile played's (C11); the pad picture let go of at a new family (`L2` S1); a mod gone from `Mods` switched off there (S3); `Game` and `Mods` made at the first start; `shot.request` said kept, by choice |
+
 ## Found and not yet fixed
 
 Each is the review's finding, read in the code, with no fix in the working trees.
-
-### The engine's `xbox360` branch
-
-- **Shared code changed on the branch** (`E1` C8, `E2b` 1.3): the light maps' page code, the
-  temporary's name, the scene's render pass, pipeline and descriptor set, the shaders' macros.
-  The desktop's results are the same; by the branch's rule the neutral part goes on `main` and
-  the rest behind `__XSDK__`. Each will meet `main` at a merge until then.
-- **A tile snapped to whole pixels where nothing is multisampled** (`E2b` 1.1): the Vulkan
-  device's tile draw asks the setting, not the samples the scene has, so `MSAA4x`, the engine's
-  own default with no `Settings.json`, changes a tile's texture coordinates by up to half a
-  pixel at one sample. `main`'s too, for a GPU held to one sample. DXLauncher's console writes
-  Off; an engine run by hand does not.
-- **A light map's rows read as the engine writes its neighbours'** (`E2a` 2): the console sends
-  a changed rectangle as whole rows, read on the device's thread. Each write is followed by its
-  own upload, in order, so the picture ends right; a neighbour's texels can show a frame early.
-- **The device thread's leftover draws made at its end** (`E2a` S1): a frame abandoned between
-  its Lock and Unlock is replayed as the device goes, against textures that may be gone.
-- **The scene drawn below the screen's size** where the scene's images are refused for memory
-  (`E2b` 1.4), although the console's render scale is said to be 1 alone.
-- **Latent**: the shader's mirror clip in its discard form, and its texture binds, keyed apart
-  from the C++ (`E2b` 1.6); the trace's start before the device's own `try` (`E2b` 1.5).
-- **The development switches in the released title**: `--env=`, `DXE_DEBUG_PRIORITY`,
-  `DXE_DEVICE_THREAD`, `DXE_VK_TRACE` and the network heartbeat. The owner's, to keep or cut.
-- **Comments that say other than the code**: MEMSTAT's "no page file" (`Engine.cpp`), the
-  sample count's depth format (`SceneTextures.cpp`).
-
-### The engine's `main`
-
-- **A scene's occlusion-proxy candidates kept through a script** that runs between two of its
-  views (`E3` 2.2), and `ProxyScene` left set where a scene's draw throws (`E3` 2.3).
-- **A warp zone's script run while the walk ahead's workers read** the brushes' nodes (`E3`
-  2.4); the stock maps are believed to have none.
-- **An actor's kept mesh box and proxy box keyed by the mesh's address** (`E3` 2.5, `E5` 2.2).
-- **A scene viewport narrower than the root** placed from the screen's left on a wide screen,
-  where it was centred with the root (`E5` 2.1): a viewport window's run at 16:9 against the
-  original would settle it.
-- **A fractal or scripted texture saved with its one live mip** (`E5` 2.3).
-- **An MP3's length the decoder's count of frames** (`E4` 2.1), for a mod's cut file.
 
 ### The launcher's `xbox360` branch
 
 - **A mod's native code is not checked on the console** (`L1` C1): known and said in the
   branch's `docs/LAUNCHER.md`, the engine's features still naming `audit-natives`.
-- **A game's end recorded for the profile `DXLauncher.args` names**, not the one played (`L1`
-  C11), and the file's words taken again at every hand-back.
-- **An atomic write's temporaries left by a power cut**, never swept, and their serial number
-  no atomic (`L1` C10; `src/platform/xbox360/fs.c`).
-- **The pad's kept picture keyed by its mesh's address and count** (`L2` S1); a profile whose
-  mod has left the `Mods` folder cannot be switched off from Mods (`L2` S3).
+- **`DXLauncher.args`' words taken again at every hand-back** (`L1` C11): a development
+  file's.
 - **No host test of the console's pages** -- Welcome, Home and Mods as the console cuts them,
   the still pad -- nor of `src/platform/xbox360/`'s files but the game's start (`L2` 9).
-- **`xbdm.py`'s sync trusts its manifest** for a file present at its size (`L3` C6); the
-  port's SDL driver's screenshot aid, `shot.request`, is in the released title (`L3` C9).
-- **Whether a first start makes the `Game` and `Mods` folders** of an app unpacked from the
-  release, which `deploy` makes here, is not read: the branch's README has the player make
-  them.
+- **`xbdm.py`'s sync trusts its manifest** for a file present at its size (`L3` C6).
 
 ## Suspected, for a run on the console
 

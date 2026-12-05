@@ -190,7 +190,9 @@ Decided work for later sessions, each deleted when it is done.
   there (done: a mesh's faces on the workers, DXEngine `0b9aee7b`; tried and not kept, the
   meshes' lights and the light maps' builds on the workers, and the preset, no setting moving
   the island's frame past a run's noise, the engine's thread the limit, the port's README);
-  next, exact gains within the visibility walk and the tick, the engine thread's 9.9 and 9.5 ms
+  next, exact gains within the visibility walk and the tick (tried and not kept: the opaque
+  surfaces' textures taken once for a run of one material, the same picture, Liberty Island 39.4
+  ms where 39.2, four runs each way), the engine thread's 9.9 and 9.5 ms
   of the island's 37: the walk's shares by temporary hooks (which stretch it to 13 ms) its
   surfaces' grid tests and fills 4.6, the nodes' boxes 2.4, the planes' sides 1.9, the actors
   filed in its nodes 2.0, of which `VisibleActor::PassedOver`'s checks 0.76 for 1,030 actors a
@@ -210,18 +212,9 @@ Decided work for later sessions, each deleted when it is done.
 - **The Xbox 360's release round**: what it still waits on, and its order, is
   [`docs/HANDOFF.md`](docs/HANDOFF.md): the review's fixes uncommitted in the four working
   trees, the checks not yet run, the findings not yet fixed or proven.
-- **One piece of work stashed in DXEngine's clone** (`git -C DXEngine stash list`; a copy of it
-  `build/review/diff/render-uncommitted-stashed.patch`), the owner's to verify before it is
-  committed: the opaque surfaces' textures taken once for a run of one material
-  (`VisibleNode.cpp`, `VisibleFrame.*`, `RenderSubsystem.*`). By reading it gives the same
-  picture; its `nodetex-*` profiles (`build/xbox360/profile/`) hold no sample of it, and
-  39.6 ms where 40.4 is one run each. Due: a scripted run of both engines over animated and
-  panning textures, detail and macro textures, a portal and a mirror, and several timed runs
-  each way. The probes and the tried offloads' patches are in `build/xbox360/probe/`.
-- **Cheats with the pad** (the owner's, 2026-11-27): a player with no keyboard has no console
-  for `god`, `allammo` and the rest. To choose: a Cheats page in DXLauncher (switches kept with
-  the profile, given to the game at its start), an in-game menu on a pad combination through
-  DXController's windows, or both.
+- **Cheats with the pad** (the owner's, 2026-11-27; the design his, 2026-12-04): a player with
+  no keyboard has no console for `god`, `allammo` and the rest: an in-game menu on a pad
+  combination, through DXController's windows, its cheats toggled live.
 - **The next sweep**, once [`docs/bugs.md`](docs/bugs.md)'s items are through: what its
   "Not yet read" names, read area by area, each finding proven or refuted, into bugs.md.
 

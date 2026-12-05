@@ -168,9 +168,10 @@ loudly instead of leaving stale instructions:
 - `scripts/launcher.sh check`: each port's worktree is at the commit `LAUNCHER-PIN.txt` names,
   on its branch (and git can read it).
 - `test_xbox360`, on xbox360: the console's code built for the host with the port's macros and a
-  stand-in for xsdk's launch calls: the hand-over's note and the hand-back, the launch data and
-  its 1,020 bytes, a profile's id within FATX's 42 characters, the game and the mods in their
-  fixed folders, DXController always on, anti-aliasing Off.
+  stand-in for xsdk's launch calls: the hand-over's note and the hand-back, its end recorded for
+  the profile played, the launch data and its 1,020 bytes, a profile's id within FATX's 42
+  characters, the game and the mods in their fixed folders, made at the first start,
+  DXController always on, anti-aliasing Off.
 - `test_cpumode`, on trimui-smartpro: the Smart Pro's game hook, `port-hooks.sh`, run against
   stand-in spruceOS helpers: each CPU mode the launcher offers (`src/core/cpumode.c`) runs its
   own helper there, and one the hook does not know takes the launcher's default.
