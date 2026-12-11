@@ -2,8 +2,8 @@
 # port's branch out at its commit, check verifies them, pin (after pushing a
 # port branch) moves one. docs/PORTING.md.
 repo    https://github.com/JuggyMcNutty/deusex-launcher.git
-port    linux-x86_64     289512e0a605c790cc91ac3fd03f74c71141a757
-port    trimui-smartpro  c3fb4f2fb13676a416881b5273a70592bc917c37
-port    linux-aarch64    bbda6eef4a7484357d8e8c2c27050e631a40136c
-port    windows-x86_64   0ae285608970b016ef3392a2261e4ad678d22ce2
-port    xbox360          03505dfcce2a6a50fdc0643986180123560e81d6
+port    linux-x86_64     ff90b26417f5578feb5a8af2a005ae5c622305d5
+port    trimui-smartpro  a74eb8034b5dedccd2d827072238ff2fdfecce28
+port    linux-aarch64    95a9d7287549bedfc1df7350679f4e92c8bf2a9f
+port    windows-x86_64   dd548daf79db8a7a8b582d2d55a180d623ba1af0
+port    xbox360          60a9b8211aa010318cb753bb0c573383c91257b5

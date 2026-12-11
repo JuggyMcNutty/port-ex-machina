@@ -209,10 +209,8 @@ Decided work for later sessions, each deleted when it is done.
   the menus' pad and XAM's keyboard working; the original's lazy loading of the texture and
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start). Its first release is out (2026-12-04), built by the CI at the pins.
-- **The next push**: a code review's fixes, committed in DXEngine's two branches and every
-  launcher branch, wait on the owner's go-ahead to push and pin; what they are, what was run,
-  and what of the review is still open is [`docs/HANDOFF.md`](docs/HANDOFF.md). Its release's
-  notes are [`RELEASE-NOTES.md`](RELEASE-NOTES.md), the owner's to read before the push.
+- **The code review's open items**: what of the Xbox 360's review is still to run, found and
+  not fixed, suspected or not reviewed is [`docs/HANDOFF.md`](docs/HANDOFF.md).
 - **Cheats with the pad** (the owner's, 2026-11-27; the design his, 2026-12-04): a player with
   no keyboard has no console for `god`, `allammo` and the rest: an in-game menu on a pad
   combination, through DXController's windows, its cheats toggled live.
