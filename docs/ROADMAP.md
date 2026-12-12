@@ -13,8 +13,8 @@ the code ([the branches](PORTING.md#the-branches)).
 ## 1. On this machine, the host's
 
 - **REN.104**: Android's shot without the gamma, patterned.
-- **The "run due" items** a desktop run proves: WIN.35, WIN.39, WIN.40, WIN.41, WIN.45, WIN.46,
-  WIN.49, WIN.50, WIN.52, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame);
+- **The "run due" items** a desktop run proves: WIN.35, WIN.39, WIN.40, WIN.41, WIN.46,
+  WIN.49, WIN.50, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame);
   AUD.27, ENG.46, LPORT.13, LPORT.14, LPORT.22, LUI.16 (Windows', under Wine where Wine
   can show it, else the owner's machine).
 
