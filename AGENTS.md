@@ -170,9 +170,6 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   Transcended import into DXLauncher, Hotel Carone and Deus Ex Randomizer are untried there.
 - **HX**: HX and HXFix played through DXLauncher's Mods, as DXEngine plays both run by hand
   ([HX in NATIVES.md](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)).
-- **A net speed option in DXLauncher**: the rate a profile's game asks of servers
-  (`[Engine.Player]`'s `ConfiguredInternetSpeed`), chosen in the launcher, where DXEngine
-  takes the game's stock 2,600 for 20,000.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second
