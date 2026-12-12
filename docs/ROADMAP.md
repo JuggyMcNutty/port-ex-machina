@@ -21,8 +21,9 @@ the code ([the branches](PORTING.md#the-branches)).
 ## 2. Mods
 
 - **The ones with no natives**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended through DXLauncher's Mods, what each meets in DXEngine fixed against the original.
-- **HX and HXFix** through DXLauncher's Mods.
+  Transcended import into DXLauncher's Mods and play their openings from their profiles (and
+  HX's); next, each played past its opening against the original, what it meets fixed.
+- **HX and HXFix**: a co-op game of HX through DXLauncher, HXFix built against it.
 
 ## 3. The engine
 
