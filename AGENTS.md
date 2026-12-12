@@ -78,7 +78,10 @@ Android plays as one app (the launcher's and the engine's branches `android`, un
 push and pins wait for the owner's go-ahead, with his release key in the secrets): on a Mangmi Air X with its pad and a Pixel 6 Pro by touch, DXLauncher its first
 activity, the engine in a second process of the app, DXController always on, an on-screen pad
 where no pad is attached, Liberty Island on Vulkan at some 40 frames a second on the handheld;
-its CI builds and checks the APK (`PLAN.md`, phase 3).
+its CI builds and checks the APK (`PLAN.md`, phase 3). The road to 1.0 is
+[`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; the work done since
+the last push, every repository's, is committed and waits on the owner's go-ahead to push
+([`docs/HANDOFF.md`](docs/HANDOFF.md)).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)
@@ -165,11 +168,13 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   and features, then offered by its launcher, its GPU probe naming the D3D11 adapter
   ([where it stands](https://github.com/JuggyMcNutty/DXEngine/blob/main/README.md#for-advanced-users)).
 - **Mods with no natives of their own**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended, each played as a folder of its own through DXLauncher's Mods, and what each meets
-  in DXEngine fixed against the original. Each one's opening plays; The Zodiac, GMDX and
-  Transcended import into DXLauncher, Hotel Carone and Deus Ex Randomizer are untried there.
-- **HX**: HX and HXFix played through DXLauncher's Mods, as DXEngine plays both run by hand
-  ([HX in NATIVES.md](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)).
+  Transcended each import into DXLauncher's Mods and play their menu and a new game's first map
+  side by side with the original (DXEngine's `tools/dxcap/mods.sh`); next, each played a
+  mission's length against the original. HX's co-op plays through DXLauncher, the original's
+  `HX.exe` joining DXEngine's host too.
+- **DXController's multiplayer screens** (bugs.md ENG.73, the owner's, 2026-12-12): a fork of
+  DXController with navigators for the game's multiplayer screens, fetched by DXLauncher at a
+  pinned tag in the author's release's place; its repository and push await the owner.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second
@@ -219,7 +224,7 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   sound data (its `-lazy`) on the console, should its start (12.6 s) or its memory need it (the
   port's README, the start). Its first release is out (2026-12-04), built by the CI at the pins.
 - **The code review's open items**: what of the Xbox 360's review is still to run, found and
-  not fixed, suspected or not reviewed is [`docs/HANDOFF.md`](docs/HANDOFF.md).
+  not fixed, suspected or not reviewed is [`docs/HANDOFF.md`](docs/HANDOFF.md)'s last part.
 - **The Smart Pro brought to the Xbox 360's tailoring** (the owner's, 2026-12-12, later work):
   `trimui-smartpro`'s launcher given the cuts `xbox360` and `android` carry where it lacks them,
   its README and `docs/LAUNCHER.md` laid out as the Xbox 360's.

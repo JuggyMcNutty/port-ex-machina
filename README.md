@@ -223,7 +223,7 @@ scripts/recreation.sh uninstall [<GameDir>]  # the four files out again
 | [`docs/PORTING.md`](docs/PORTING.md) | how ports work -- a branch of the launcher each -- and how to add one |
 | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) | the next release's notes for players: what they will notice, in the owner's words |
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | what stands between the project and its 1.0 release, in the order it is taken up |
-| [`docs/HANDOFF.md`](docs/HANDOFF.md) | what of the Xbox 360's code review is still open: still to run, found and not fixed, suspected, not reviewed |
+| [`docs/HANDOFF.md`](docs/HANDOFF.md) | where the work stands for the next session: what is committed and waits to be pushed, what is in progress, the Xbox 360 code review's open items |
 | [`docs/bugs.md`](docs/bugs.md) | the bugs found and not yet fixed, in the engine, the launchers and the workspace, each with its proof; the differences made on purpose that the owner is to rule on; what no sweep has read |
 | [the launcher's README](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md) | `main`, the default branch: the original recreated |
 | `docs/LAUNCHER.md` on each port branch: [linux-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md), linux-aarch64's the same; [windows-x86_64's](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md), on Windows' own calls; [trimui-smartpro's](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md), with the device's changes; [xbox360's](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/docs/LAUNCHER.md), with the console's; [android's](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/docs/LAUNCHER.md), with the app's | that branch's launcher: the files it writes and the settings the engine really reads, the screens, the game and the launcher, what it changes from the original |
@@ -243,7 +243,7 @@ deusex/                  the parent folder (a name without a space: no build is 
     ENGINE-PIN.txt         the engine's version: DXEngine's repository, branch and commit, and a
                            port's engine branch and its commit
     LAUNCHER-PIN.txt       the launcher's: deusex-launcher's repository, and each port's commit
-    docs/                  DEVELOPMENT, PORTING, HANDOFF, bugs, the README's screenshots
+    docs/                  DEVELOPMENT, PORTING, HANDOFF, ROADMAP, bugs, the README's screenshots
     scripts/               dx.sh (the entry point), engine.sh, launcher.sh, recreation.sh,
                            wine.sh, check-docs.sh, ci.sh and ci-apt-install.sh (the CI's),
                            lib/common.sh (shared with the ports' and the engine's own

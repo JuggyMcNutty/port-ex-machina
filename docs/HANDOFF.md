@@ -1,16 +1,62 @@
-# A code review's open items
+# Handoff
 
-What of the review of the Xbox 360's port is still open: what is still to run, what was found
-and not yet fixed, what is suspected and what was not reviewed. Its fixes are pushed and pinned.
-A plan: each item is deleted as it is done, and the file with the last
-([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s.
+Where the work stands for the next session: what is committed and waits on the owner's
+go-ahead to push, what is in progress, and the Xbox 360 code review's open items. A plan: each
+item is deleted as it is done, and the file with the last ([docs](DEVELOPMENT.md#docs)). The
+rules it works under are [`../AGENTS.md`](../AGENTS.md)'s; the road ahead is
+[`ROADMAP.md`](ROADMAP.md).
 
-The review's reports, one a piece of code, are on the development machine alone, in
-`build/review/reports/`: `E1` and `E2a`, `E2b` (the engine's `xbox360` branch), `E3` to `E5`
-(the engine's `main`), `L1` to `L3` (the launcher's `xbox360` branch and its port's folder),
-`W` (this repository's scripts and CI). An item below names its report.
+## Committed, not pushed (2026-12-12)
 
-## Still to run
+Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
+([the rule](../AGENTS.md#rules)). Every launcher branch builds warning-free and passes its
+suite headless; the engine's cross ports build warning-free.
+
+- **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
+  (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings.
+- **DXEngine** (`main`): WIN.57 (three keys' codes), WIN.45 (the X11 window's pointer held from
+  the start), NET.52 (a `TcpLink` opened again on a failed connect), HDTP's coronas and sprites
+  sized by `USize`, the owner's rulings in NATIVES.md (ENG.40, WIN.54, REN.92 by choice; a mod's
+  HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
+  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py` and `scroll2d.py`.
+- **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
+- **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
+  trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
+  LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
+  HX's co-op in `docs/LAUNCHER.md`. `android` adds the Touch rows on the Controller page.
+- **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
+  (PLAN.md's phases 1 to 3). Before its push: its release key in the workspace's secrets (the
+  keytool command and the four `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)), and DXEngine's
+  `android` branch merging `main`, which it has not since `8cc8a997`, so the APK carries this
+  session's engine fixes; then its pins (`scripts/engine.sh pin android`,
+  `scripts/launcher.sh pin android`).
+
+## In progress
+
+- **DXController's multiplayer screens** (bugs.md ENG.73): the fork's work in
+  `build/dxcontroller-src/src` (a clone of dsgls/DXController, branch `multiplayer-nav` from
+  `v1.6.1`, on this machine alone): `JoinGameNavController.uc` written, not registered, built
+  or run; still to write, the registrations in `ControllerRootWindow.uc` (`MenuMPMain`,
+  `MenuScreenJoinInternet`, `MenuScreenJoinLan`, `MenuScreenHostNet`, `MenuScreenHostLan`,
+  `MenuScreenPlayerSetup`) and the Player Setup name's and the Host screen's navigation; its
+  build (the repository's `sync-and-build.sh` steps under Wine: the textures need Python's
+  PIL, `uv` is here), a run on the Mangmi Air X, then the owner's go-ahead for the
+  repository JuggyMcNutty/DXController and DXLauncher's `cmake/deps.lock` pointed at its
+  release.
+- **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
+  mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
+  device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.
+
+## The Xbox 360's code review
+
+The review of the Xbox 360's port, its fixes pushed and pinned. Its reports, one a piece of
+code, are on the development machine alone, in `build/review/reports/`: `E1` and `E2a`, `E2b`
+(the engine's `xbox360` branch), `E3` to `E5` (the engine's `main`), `L1` to `L3` (the
+launcher's `xbox360` branch and its port's folder), `W` (this repository's scripts and CI). An
+item below names its report. The console was not answering over the network on 2026-12-12
+(bugs.md X.19): restarted by hand, it takes these up.
+
+### Still to run
 
 - **On the console**: the hand-back's fallbacks (lines past the launch data, an end for want
   of memory, an exception off the engine's thread), the launcher's stop said on its window,
@@ -22,7 +68,7 @@ The review's reports, one a piece of code, are on the development machine alone,
   playback and an HX travel, the map's collection now within its load (`E5`).
 - **On GitHub**: a pull request's run in DXEngine or the launcher into an `xbox360` branch.
 
-## Upstream
+### Upstream
 
 The port's vulkan4xenon patch offered as
 [vulkan4xenon#2](https://github.com/xenosworks/vulkan4xenon/pull/2), dropped once
@@ -31,7 +77,7 @@ screenshot of a title started from the dashboard
 ([xsdk#6](https://github.com/xenosworks/xsdk/issues/6),
 [LUI.25](bugs.md#lui-the-launchers-screens-and-ui-kit)).
 
-## Found and not yet fixed
+### Found and not yet fixed
 
 The launcher's `xbox360` branch:
 
@@ -42,7 +88,7 @@ The launcher's `xbox360` branch:
   the still pad -- nor of `src/platform/xbox360/`'s files but the game's start (`L2` 9).
 - **`xbdm.py`'s sync trusts its manifest** for a file present at its size (`L3` C6).
 
-## Suspected, for a run on the console
+### Suspected, for a run on the console
 
 Not proven by reading; each wants the console.
 
@@ -56,7 +102,7 @@ Not proven by reading; each wants the console.
 - The software renderer taken after the Vulkan one fails (`L2` S2, `L3` S4).
 - A scripted run interrupted with the console's saves set aside (`L3` S5).
 
-## Not reviewed
+### Not reviewed
 
 - The generated shaders of the launcher's renderer, `ports/xbox360/sdl3/vulkan/`'s header,
   against their GLSL sources.
