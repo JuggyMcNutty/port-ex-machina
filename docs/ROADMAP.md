@@ -25,7 +25,10 @@ the code ([the branches](PORTING.md#the-branches)).
   (DXEngine's `tools/dxcap.sh`, `DXCAP_SOURCE_INI`): the menu's flyby and a new game's first
   map alike but for what NATIVES.md says (NET.52 and HDTP's coronas fixed); next, each played
   further, a mission's length, against the original.
-- **HX and HXFix**: a co-op game of HX through DXLauncher, HXFix built against it.
+- **HX and HXFix**: done but the original's `HX.exe` joining a DXEngine host started from
+  DXLauncher: HXFix built with HX's HCC and laid into HX's folder as its installer does, a
+  profile of it hosting HXFix's co-op and a second DXEngine joining it, HXFix sent as a server
+  package (DXEngine's `tools/dxcap/mods.sh coop`; deusex-launcher's LAUNCHER.md, HX's co-op).
 
 ## 3. The engine
 
