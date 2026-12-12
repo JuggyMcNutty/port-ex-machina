@@ -121,8 +121,10 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   pad, written from the mod's documented behaviour, none of its code
   ([the option](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#dxcontroller),
   [the mode](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#the-pads-dxcontroller-mode)).
-- **The harness runs on the desktop's display**, never a hidden one: this machine is a dedicated
-  development device
+- **The tests run headless** (the owner's, 2026-12-12): the launchers' UI scripts on SDL's
+  offscreen window, here and on CI's runners alike, a stand-in install where there is no game.
+  The engines' scripted runs, which compare the original's pictures with DXEngine's, keep the
+  desktop's display, one display for both
   ([the display](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-display)).
 - **Every Linux build at glibc 2.28**: RHEL 8's, the oldest of the actively maintained mainline
   distributions (to 2029), so that every one runs it, linux-x86_64's too, not the build
