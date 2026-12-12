@@ -42,5 +42,5 @@ the code ([the branches](PORTING.md#the-branches)).
 
 - **Cheats with the pad**, the owner's design.
 - **The next sweep**: bugs.md's Not yet read, area by area.
-- **The 1.0 release**: every port's README and the workspace's docs read through, the release
-  notes the owner's.
+- **The 1.0 release**, deferred by the owner (2026-12-12) to a date of his: every port's README
+  and the workspace's docs read through, the release notes the owner's.
