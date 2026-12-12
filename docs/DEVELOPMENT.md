@@ -39,7 +39,8 @@ does (`git -C deusex-launcher/main worktree repair --relative-paths` mends it). 
 launcher builds inside its worktree (`deusex-launcher/<port>/build/`); the engine and the staged
 app go to `build/<port>/`. A change to the launcher or the engine is committed in its
 repository, pushed, then pinned here (`launcher.sh pin <port>`, `engine.sh pin`), and the pin
-committed with whatever depends on it.
+committed with whatever depends on it -- each push and each pin only at the owner's go-ahead for
+it, never an agent's own decision ([the rule](../AGENTS.md#rules)).
 
 Beside the repositories, in no repository ([the layout](../README.md#layout)): `gamefiles/`
 holds the IDA databases beside the game's binaries (`System/*.i64`), never committed, a fresh

@@ -32,9 +32,13 @@ git is the record. Every session loads it, so keep it small.
   one (`DeusEx-v1.6.1.dxlpatch` in each port branch's `data/dxcontroller/`); never the mod's
   changed `DeusEx.u` itself, nor `DXController.u`, fetched at its pin. All four repositories are
   public. The RE is behaviour in our own words, never decompiled code.
-- **Push or move a pin only with the owner's go-ahead.** A change is committed in its own
-  repository with the docs it affects, pushed, then pinned here (`scripts/engine.sh pin`,
-  `scripts/launcher.sh pin <port>`) and the pin committed.
+- **Never push, pin or publish without the owner's go-ahead, given in this session for this
+  push.** The owner decides, never the agent: not because the work is done, the checks pass, a
+  plan or handoff lists the push as next, or an earlier session was told yes. A push of pins
+  here starts CI and publishes a release to players, so it is stopped *before* any `git push`,
+  `scripts/engine.sh pin`, `scripts/launcher.sh pin`, a pin's commit, or a `gh release`: report
+  what is ready and ask. With the go-ahead, a change is committed in its own repository with the
+  docs it affects, pushed, then pinned here and the pin committed.
 - **A hard fork**: DXEngine is not in Surreal Engine's fork network; nothing is merged from it
   or sent to it, and its rules do not apply here
   ([how it is kept](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#how-it-is-kept)).
@@ -70,8 +74,8 @@ settings cut, the game in `game:/Game` with no first run's pages, the mods dropp
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
 what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
-Android plays as one app (the launcher's and the engine's branches `android`, unpushed until its
-first release): on a Mangmi Air X with its pad and a Pixel 6 Pro by touch, DXLauncher its first
+Android plays as one app (the launcher's and the engine's branches `android`, unpushed: their
+push and pins wait for the owner's go-ahead, with his release key in the secrets): on a Mangmi Air X with its pad and a Pixel 6 Pro by touch, DXLauncher its first
 activity, the engine in a second process of the app, DXController always on, an on-screen pad
 where no pad is attached, Liberty Island on Vulkan at some 40 frames a second on the handheld;
 its CI builds and checks the APK (`PLAN.md`, phase 3).
