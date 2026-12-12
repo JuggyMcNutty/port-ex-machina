@@ -211,6 +211,9 @@ Decided work for later sessions, each deleted when it is done.
   port's README, the start). Its first release is out (2026-12-04), built by the CI at the pins.
 - **The code review's open items**: what of the Xbox 360's review is still to run, found and
   not fixed, suspected or not reviewed is [`docs/HANDOFF.md`](docs/HANDOFF.md).
+- **The Smart Pro brought to the Xbox 360's tailoring** (the owner's, 2026-12-12, later work):
+  `trimui-smartpro`'s launcher given the cuts `xbox360` and `android` carry where it lacks them,
+  its README and `docs/LAUNCHER.md` laid out as the Xbox 360's.
 - **Cheats with the pad** (the owner's, 2026-11-27; the design his, 2026-12-04): a player with
   no keyboard has no console for `god`, `allammo` and the rest: an in-game menu on a pad
   combination, through DXController's windows, its cheats toggled live.
