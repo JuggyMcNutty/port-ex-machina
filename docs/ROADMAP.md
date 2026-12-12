@@ -16,7 +16,6 @@ the code ([the branches](PORTING.md#the-branches)).
   (`c51b134`), to be cherry-picked to every branch; the shots' 4K size cut to one input mode;
   `test_make_waits`' preset and pad layout checked, `test_recovery`'s renderer on a machine of
   one; the repeated `settings_kept` run gone.
-- **WIN.57**: Katakana/Hiragana, the keypad's equals and comma named in every window.
 - **A net speed option** in DXLauncher (`ConfiguredInternetSpeed`), the To do's.
 - **Android's `Touch.*` settings** on a launcher page.
 - **REN.104**: Android's shot without the gamma, patterned.
