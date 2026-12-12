@@ -16,7 +16,6 @@ the code ([the branches](PORTING.md#the-branches)).
   (`c51b134`), to be cherry-picked to every branch; the shots' 4K size cut to one input mode;
   `test_make_waits`' preset and pad layout checked, `test_recovery`'s renderer on a machine of
   one; the repeated `settings_kept` run gone.
-- **Android's `Touch.*` settings** on a launcher page.
 - **REN.104**: Android's shot without the gamma, patterned.
 - **The "run due" items** a desktop run proves: WIN.35, WIN.39, WIN.40, WIN.41, WIN.45, WIN.46,
   WIN.49, WIN.50, WIN.52, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame);

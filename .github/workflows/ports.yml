@@ -210,7 +210,9 @@ jobs:
           path: |
             deps/toolchains/android-sdk
             deps/toolchains/jdk-*
-          key: android-sdk-${{ hashFiles('deusex-launcher/android/ports/android/port.sh') }}
+          key: >-
+            android-sdk-${{
+            hashFiles('deusex-launcher/android/ports/android/port.sh') }}
 
       # xsdk's toolchain, its prefix alone (newlib's notice kept in it,
       # scripts/lib/common.sh's dx_fetch_xsdk), keyed on what makes it: the
@@ -240,7 +242,10 @@ jobs:
           key: ${{ steps.restore-xsdk.outputs.cache-primary-key }}
 
       - name: save Android's SDK
-        if: always() && matrix.port == 'android' && steps.deps.outcome == 'success' && steps.restore-android.outputs.cache-hit != 'true'
+        if: >-
+          always() && matrix.port == 'android' &&
+          steps.deps.outcome == 'success' &&
+          steps.restore-android.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
         with:
           path: |
@@ -270,10 +275,12 @@ jobs:
           KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
         run: |
           if [ -n "$KEYSTORE_B64" ]; then
-              printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
-              echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+              jks="$RUNNER_TEMP/release.jks"
+              printf '%s' "$KEYSTORE_B64" | base64 -d > "$jks"
+              echo "ANDROID_KEYSTORE=$jks" >> "$GITHUB_ENV"
           else
-              echo "::warning::no ANDROID_KEYSTORE secret: the APK is debug-signed"
+              echo "::warning::no ANDROID_KEYSTORE secret:" \
+                  "the APK is debug-signed"
           fi
 
       - name: stage
