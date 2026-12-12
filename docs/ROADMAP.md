@@ -21,8 +21,10 @@ the code ([the branches](PORTING.md#the-branches)).
 ## 2. Mods
 
 - **The ones with no natives**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended import into DXLauncher's Mods and play their openings from their profiles (and
-  HX's); next, each played past its opening against the original, what it meets fixed.
+  Transcended, and HX, each run side by side with the original from its DXLauncher profile
+  (DXEngine's `tools/dxcap.sh`, `DXCAP_SOURCE_INI`): the menu's flyby and a new game's first
+  map alike but for what NATIVES.md says (NET.52 and HDTP's coronas fixed); next, each played
+  further, a mission's length, against the original.
 - **HX and HXFix**: a co-op game of HX through DXLauncher, HXFix built against it.
 
 ## 3. The engine
