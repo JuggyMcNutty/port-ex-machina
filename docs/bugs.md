@@ -33,7 +33,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [AI](#ai-the-npcs) | the NPCs | 0 |
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
-| [NET](#net-the-network) | the network | 2 |
+| [NET](#net-the-network) | the network | 1 |
 | [REN](#ren-the-renderer) | the renderer | 5 |
 | [AUD](#aud-the-audio) | the audio | 3 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 9 |
@@ -90,7 +90,6 @@ owner rules.
 
 | ID | What | Said in NATIVES.md | Proof |
 |---|---|---|---|
-| NET.52 | Deus Ex Randomizer's Crowd Control link, which opens a TCP link to its own client at `localhost:43384` every 6 s (`DXRandoCrowdControlLink`), logs "Open: An error occured while attempting to connect: 103" (`ECONNABORTED`) each time on Linux with nothing listening, where a connect refused is `ECONNREFUSED` (111): the link's socket, kept across a close, connected again after its connect failed (`UTcpLink::Open`, `DXEngine/DXEngine/Packages/IpDrv/UTcpLink.cpp`). The mod's script carries on (opened, closed, again); the original's code for the same is not read | Housekeeping, not seen directly | Run: the Randomizer's DXLauncher profile, 45 s on lavapipe, 2026-12-12: the line every 6 s, the mod's "connection opened" and "closed" after it |
 | NET.49 | Housekeeping, not seen directly: on the Xbox 360 two links of the one title talk short over TCP and lose a long datagram: `TcpLinkConsole`'s link D sends 600 characters to C, which reads 255 and 231 and never the last 114; `LinkEdgesConsole`'s A never sees the close of the connection L closed, ending in `ConnectClosing`; `UdpEdgesConsole`'s datagram of 5,000 characters never arrives, where elsewhere a read too small for it fails with 10040. Each the same in two runs; a connection to another machine (`NetConsole`'s master server) ends whole. No stock script links two of its own sockets; the cause is not found | Housekeeping, not seen directly | Run: the three on the console (the port's `tools/consolecap.sh`), twice each, 2026-11-21, against linux-x86_64's |
 
 ## REN: the renderer
