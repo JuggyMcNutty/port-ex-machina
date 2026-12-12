@@ -222,6 +222,7 @@ scripts/recreation.sh uninstall [<GameDir>]  # the four files out again
 | [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) | how to work here: the repositories, dependencies, commits, docs, drift guards, CI, platform gotchas |
 | [`docs/PORTING.md`](docs/PORTING.md) | how ports work -- a branch of the launcher each -- and how to add one |
 | [`RELEASE-NOTES.md`](RELEASE-NOTES.md) | the next release's notes for players: what they will notice, in the owner's words |
+| [`docs/ROADMAP.md`](docs/ROADMAP.md) | what stands between the project and its 1.0 release, in the order it is taken up |
 | [`docs/HANDOFF.md`](docs/HANDOFF.md) | what of the Xbox 360's code review is still open: still to run, found and not fixed, suspected, not reviewed |
 | [`docs/bugs.md`](docs/bugs.md) | the bugs found and not yet fixed, in the engine, the launchers and the workspace, each with its proof; the differences made on purpose that the owner is to rule on; what no sweep has read |
 | [the launcher's README](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md) | `main`, the default branch: the original recreated |

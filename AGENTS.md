@@ -150,7 +150,8 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
 
 ## To do
 
-Decided work for later sessions, each deleted when it is done.
+Decided work for later sessions, each deleted when it is done. The road to 1.0, every item
+here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 - **One linux-aarch64 engine build for every aarch64 target**, the Smart Pro included (its
   launcher stays its own), with what differs between devices found at run time: every GPU fully
