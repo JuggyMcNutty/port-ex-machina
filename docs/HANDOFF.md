@@ -10,7 +10,9 @@ rules it works under are [`../AGENTS.md`](../AGENTS.md)'s; the road ahead is
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
 ([the rule](../AGENTS.md#rules)). Every launcher branch builds warning-free and passes its
-suite headless; the engine's cross ports build warning-free.
+suite headless; the engine's cross ports build warning-free. `scripts/dx.sh test` passes (73 of
+73, none skipped, 2026-12-12); `scripts/dx.sh check` fails only as it must before the push: each
+repository past its pin, and the docs' links to the `android` branches GitHub has not yet.
 
 - **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
   (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings.
