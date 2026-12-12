@@ -34,7 +34,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 5 |
+| [REN](#ren-the-renderer) | the renderer | 6 |
 | [AUD](#aud-the-audio) | the audio | 3 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 10 |
 | [WIN](#win-the-game-window) | the game window | 12 |
@@ -101,6 +101,7 @@ owner rules.
 | REN.83 | Fixed by reading (DXEngine 2f6bd44a), its run due: the X11 window refused a depth-30 visual at the software device's first present, the game ending with "The X11 display's visual is not 8-bit BGRA"; it packs the frame to 10:10:10, each channel widened to 10 bits. By hand, or after SDL3 fails. Linux ports | The software device | Run due: a depth-30 X desktop (a 10-bit output) with `DXE_DISPLAY_BACKEND=X11` and the software device: the picture, its colours a depth-24 session's (the harness runs on the desktop's own display, which is 8-bit) |
 | REN.92 | Housekeeping, not seen directly: the X11 window's EGL path needs EGL 1.5 (`eglGetPlatformDisplay`, looked up by its address and refused cleanly where it is missing: `DXWidgets/src/window/x11/x11_display_window.cpp`), so a vendor's EGL 1.4 (Mali's, PowerVR's) gets the software device, by hand alone (DXLauncher asks for the SDL windows): an `EGL_KHR_create_context` path for 1.4 is a small feature, for the owner to weigh | Housekeeping, not seen directly | Read |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
+| REN.104 | A shot without the gamma (`GammaCorrectScreenshots` off, the harness's own settings files) taken on Android's Vulkan device is the scene with a pattern of 16 by 4 pixels over all of it, bright marks shaped like the console's small font in each tile, the darks under it at 0 and 1 where they are 3 to 5; the panel shows the picture clean, and a shot with the gamma (the engine's default) is clean too. The read-back of the scene's post-process image with its ten bits a channel (`VulkanRenderDevice::ReadPixels`, `TenBitRowToBytes`): not the multisampling (2x the same), not the resolve's blit (a copy the same), not a desktop's or the Xbox 360's, whose shots of the same are clean. Android alone (DXEngine-android, the Adreno 610) | Shots alone: what the scripted runs compare | Run: `ports/android/tools/devicecap.sh - 01_NYC_UNATCOIsland 36` with dxcap's `vulkan-settings.json`, a timeline's `shot` at 30 s: the pattern; with `GammaCorrectScreenshots` true, clean |
 
 ## AUD: the audio
 
