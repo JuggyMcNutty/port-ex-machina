@@ -17,7 +17,6 @@ the code ([the branches](PORTING.md#the-branches)).
   `test_make_waits`' preset and pad layout checked, `test_recovery`'s renderer on a machine of
   one; the repeated `settings_kept` run gone; `test_ui_scripts` on SDL's offscreen video
   driver, so CI runs it.
-- **LPORT.19**: the Windows port's 32-bit times, and `--install-desktop`'s failure said in a box.
 - **WIN.57**: Katakana/Hiragana, the keypad's equals and comma named in every window.
 - **A net speed option** in DXLauncher (`ConfiguredInternetSpeed`), the To do's.
 - **Android's `Touch.*` settings** on a launcher page.
