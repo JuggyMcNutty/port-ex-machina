@@ -151,6 +151,32 @@ cmd_fetch() {
     fi
 }
 
+# android_pages <app>: each library of the staged APK, SDL3's and the C++
+# runtime's with ours, its load segments mappable on a device of 16 KiB
+# pages (the NDK's llvm-readelf, the host's readelf where there is none).
+android_pages() {
+    local app="$1" f type off va al rc=0 readelf bad tmp
+    readelf="$(ls "$DX_ROOT"/deps/toolchains/android-sdk/ndk/*/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf 2>/dev/null | tail -n 1)"
+    readelf="${readelf:-readelf}"
+    [ -f "$app/DeusEx.apk" ] || { say "skipped android: no APK staged (scripts/dx.sh stage android)"; return 0; }
+    tmp="$(mktemp -d)"
+    unzip -q -o "$app/DeusEx.apk" 'lib/arm64-v8a/*.so' -d "$tmp" || { echo "FAIL $app/DeusEx.apk: no libraries" >&2; rm -rf "$tmp"; return 1; }
+    for f in "$tmp"/lib/arm64-v8a/*.so; do
+        bad="$("$readelf" -lW "$f" | while read -r type off va _ _ _ _ al; do
+            [ "$type" = LOAD ] || continue
+            al="${al##* }"
+            if [ $((al)) -lt 16384 ] || [ $(((va - off) % 16384)) -ne 0 ]; then echo "$va"; fi
+        done)"
+        if [ -n "$bad" ]; then
+            echo "FAIL DeusEx.apk's ${f##*/}: a load segment not aligned for pages of 16 KiB" >&2; rc=1
+        else
+            echo "OK   DeusEx.apk's ${f##*/}: pages of 16 KiB"
+        fi
+    done
+    rm -rf "$tmp"
+    return "$rc"
+}
+
 cmd_check() {
     local rc=0 p
     say "== docs"
@@ -212,6 +238,13 @@ cmd_check() {
                 case "${f##*/}" in DXController.u|COPYING|README|*.dxlpatch|'*') continue ;; esac
                 [ ! -e "$f" ] || { echo "FAIL build/$p/app holds ${f#"$app"/}: no file of the mod's but DXController.u ships" >&2; rc=1; }
             done
+        fi
+        # Android's: no glibc, its libraries' load segments aligned for
+        # pages of 16 KiB, which newer devices use and older ones accept,
+        # each one's address and file offset congruent at it.
+        if grep -q '^set(DXL_OS android)' "$src/ports/$p/port.cmake"; then
+            android_pages "$app" || rc=1
+            continue
         fi
         abi="$(dx_abi_args "$src/ports/$p/port.cmake")"
         [ -n "$abi" ] || continue

@@ -15,7 +15,9 @@ does not (the engine's SDL2 backend and the software device's NEON lanes, each p
 files); windows-x86_64 with Clang, code linux-x86_64 does not either (`src/platform/win32/`, the
 engine's Win32 window and D3D11), its tests passing under Wine; xbox360 with xsdk's GCC 15.3
 for a big-endian PowerPC, code no other port builds (`src/platform/xbox360/`, the engine's
-`xbox360` branch), its console code tested on the host by `test_xbox360`; the engine with `-Wall` on
+`xbox360` branch), its console code tested on the host by `test_xbox360`; android with the
+NDK's Clang for arm64 at API 30, code no other port builds (`src/platform/android/`, the
+engine's `android` branch); the engine with `-Wall` on
 DXCommon, DXEngine, DXWidgets and DXGPU, the third-party code in them too where it builds clean
 (glslang and VMA at the compilers' defaults, picoPNG without its one `maybe-uninitialized`;
 OpenMPT and OpenAL Soft projects of their own).
@@ -98,6 +100,9 @@ Besides:
   and `deploy`.
 - **The Xbox 360 on the network, its xbdm answering**, for its `deploy`, `run` and `profile`;
   its `deps`, build, stage and tests need no console.
+- **An Android device paired over Wi-Fi** (Developer options, Wireless debugging, `adb pair`
+  once), for android's `deploy`, `run` and `profile`; its `deps`, build, stage and tests need
+  no device ([the port](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/ports/android/README.md#build-and-run)).
 
 ## Commits
 
@@ -177,7 +182,8 @@ loudly instead of leaving stale instructions:
   own helper there, and one the hook does not know takes the launcher's default.
 - `scripts/dx.sh check` runs the first three, confirms every port has its required files, checks
   the glibc ceiling of whatever is staged (a Windows port's floor and the DLLs its programs
-  import; a port with nothing staged said skipped), that a staged engine is whole (its
+  import; Android's APK's libraries aligned for pages of 16 KiB; a port with nothing staged
+  said skipped), that a staged engine is whole (its
   `PORT_ENGINE_FILES`) and a staged launcher's DXController folder too (`data/dxcontroller`:
   `DXController.u`, its `COPYING` and `README`, the patch, and no other file of the mod's
   release, no `DeusEx.u` above all), and checks that a port's list of the game's builds, by
@@ -214,7 +220,13 @@ here, so a run can be repeated on this machine:
   The Xbox 360's job installs what xsdk's toolchain build needs and builds the toolchain from
   source on its first run, its limits longer for it (90 minutes for `deps`, 150 for the job);
   later runs restore the toolchain from the runner's cache, keyed on the port's `port.sh` and
-  `scripts/lib/common.sh`.
+  `scripts/lib/common.sh`. Android's job restores the SDK, the NDK and the JDK from the
+  runner's cache, keyed on the port's `port.sh`, which pins them; it signs the APK with the
+  owner's release key where this repository's secrets hold it (`ANDROID_KEYSTORE`, base64,
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, which the workflow
+  hands to `apksigner` by the environment alone), else with a debug key and a warning; and
+  `scripts/ci.sh package` checks the APK as Android installs it (signed, aligned for pages of
+  16 KiB, its libraries and activities there).
 - A port's job fails on a compiler or linker warning in our own code, third-party code exempt,
   a console's toolchain and libraries' headers with it (`scripts/ci.sh warnings`), and on a skipped test but `test_gamefiles`, `test_gamefiles_saves`
   and `test_ui_scripts`, which need the game, and `test_gpu_probe`, which needs a GPU's Mesa
@@ -253,8 +265,10 @@ before them, commit by commit.
 Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port,
 the Smart Pro and the Xbox 360 (the Smart Pro's and the console's app folder `DeusEx`, as
 spruceOS takes it and as the console's `Apps\DeusEx` is; the console's engine-alone zip with
-the `DXEngine.args` its title takes its words from); `scripts/ci.sh
-package` makes all three from the staged app, and they are each run's artifact too, kept two
+the `DXEngine.args` its title takes its words from); Android's is one APK, `DX-android.apk`,
+the launcher and the engine in it, no file of either alone, and no DXEngine or deusex-launcher
+release of its own; `scripts/ci.sh
+package` makes all three from the staged app (Android's one), and they are each run's artifact too, kept two
 days (the releases keep the files), a pull request's among them.
 
 **`RELEASES_TOKEN`** makes DXEngine's and deusex-launcher's releases from this repository's runs,

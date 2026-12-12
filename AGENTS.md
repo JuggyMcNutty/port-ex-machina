@@ -70,6 +70,11 @@ settings cut, the game in `game:/Game` with no first run's pages, the mods dropp
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
 what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
+Android plays as one app (the launcher's and the engine's branches `android`, unpushed until its
+first release): on a Mangmi Air X with its pad and a Pixel 6 Pro by touch, DXLauncher its first
+activity, the engine in a second process of the app, DXController always on, an on-screen pad
+where no pad is attached, Liberty Island on Vulkan at some 40 frames a second on the handheld;
+its CI builds and checks the APK (`PLAN.md`, phase 3).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)

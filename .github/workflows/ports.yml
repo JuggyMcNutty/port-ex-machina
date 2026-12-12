@@ -20,6 +20,17 @@ on:
     secrets:
       RELEASES_TOKEN:
         required: false
+      # Android's release key (the owner's, a secret of the workspace's
+      # alone): the keystore as base64, its password, the key's alias and
+      # password. Without them the APK is debug-signed.
+      ANDROID_KEYSTORE:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
     outputs:
       release:
         description: "true when the run publishes a release"
@@ -159,6 +170,11 @@ jobs:
           port-ex-machina/scripts/ci-apt-install.sh
           build-essential bison flex texinfo libgmp-dev libmpfr-dev libmpc-dev curl xz-utils patch ninja-build
 
+      # Android's: the SDK's zips unpacked, the NDK's CMake builds by Ninja
+      - name: Android's packages
+        if: matrix.port == 'android'
+        run: port-ex-machina/scripts/ci-apt-install.sh unzip zip ninja-build
+
       # The pinned downloads, saved as soon as deps has them, so a run that
       # fails later still keeps them. No restore-keys: Debian's package
       # indexes are not pinned, and a stale one names packages long gone.
@@ -183,6 +199,18 @@ jobs:
           echo "DISPLAY=:99" >> "$GITHUB_ENV"
           proton="$(port-ex-machina/scripts/ci.sh proton)"
           echo "DX_PROTON=$proton" >> "$GITHUB_ENV"
+
+      # Android's SDK, NDK and JDK, as unpacked from their pinned zips
+      # (port.sh's and_sdk), keyed on the port's port.sh, which pins them.
+      - name: restore Android's SDK
+        if: matrix.port == 'android'
+        id: restore-android
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            deps/toolchains/android-sdk
+            deps/toolchains/jdk-*
+          key: android-sdk-${{ hashFiles('deusex-launcher/android/ports/android/port.sh') }}
 
       # xsdk's toolchain, its prefix alone (newlib's notice kept in it,
       # scripts/lib/common.sh's dx_fetch_xsdk), keyed on what makes it: the
@@ -211,6 +239,15 @@ jobs:
           path: deps/toolchains/xsdk-gcc-*
           key: ${{ steps.restore-xsdk.outputs.cache-primary-key }}
 
+      - name: save Android's SDK
+        if: always() && matrix.port == 'android' && steps.deps.outcome == 'success' && steps.restore-android.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            deps/toolchains/android-sdk
+            deps/toolchains/jdk-*
+          key: ${{ steps.restore-android.outputs.cache-primary-key }}
+
       - name: save the downloads
         if: always() && steps.deps.outcome == 'success' && steps.restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@v6
@@ -223,7 +260,27 @@ jobs:
           mkdir -p "build/$PORT"
           port-ex-machina/scripts/dx.sh build "$PORT" 2>&1 | tee "build/$PORT/ci-build.log"
 
+      # Android's release key, where the caller has it (the workspace's
+      # build.yml, secrets: inherit): the keystore into the runner's
+      # temporary folder, its passwords in the environment alone, for
+      # tools/apk.sh's apksigner; else the APK is debug-signed.
+      - name: Android's release key
+        if: matrix.port == 'android'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+              printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+              echo "ANDROID_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+              echo "::warning::no ANDROID_KEYSTORE secret: the APK is debug-signed"
+          fi
+
       - name: stage
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: port-ex-machina/scripts/dx.sh stage "$PORT"
 
       - name: smoke

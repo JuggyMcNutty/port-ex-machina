@@ -21,6 +21,7 @@ the ports that exist are [the root README's](../README.md#engine-ports).
 | `linux-aarch64` | the default of aarch64 Linux with an ordinary distro: DXLauncher, as linux-x86_64 has it but for the engine's SDL window it asks for (`src/app/run.c`), each launcher commit cherry-picked from one to the other, with the port around it (`ports/linux-aarch64`, its presets), cross-built or native |
 | `windows-x86_64` | the default of Windows on x86_64: DXLauncher, as linux-x86_64 has it, on Windows' own calls (`src/platform/win32/`, the finder's Windows places in `src/core/finder_places_win32.c`), each launcher commit cherry-picked from linux-x86_64, with the port around it (`ports/windows-x86_64`, its presets), cross-built by llvm-mingw and tested under Wine |
 | `trimui-smartpro` | the TrimUI Smart Pro's: linux-aarch64's DXLauncher, each change for the device a commit of its own on it -- an SDL3 video driver, the spruceOS app, CPU modes, the big screen alone, no desktop -- with the port around it (`ports/trimui-smartpro`). Tag `trimui-smartpro-tabbed` holds the device's tabbed launcher |
+| `android` | Android's, on arm64 at API 30 or newer, a handheld with a pad or a phone by touch: linux-aarch64's DXLauncher, the Xbox 360's tailoring cherry-picked -- the big screen alone, no desktop, deleting for good, the game full screen alone -- and Android's own: the app's first activity, the game started in a second process of the app, the finder's places, All-files access, touch, DXController always on (`src/platform/android/`); with the port around it (`ports/android`: the APK made by the SDK's tools, no Gradle), the engine cross-built by the NDK from DXEngine's `android` branch |
 | `xbox360` | the Xbox 360's, on the retail kernel of an RGH or JTAG console: linux-x86_64's DXLauncher, a title of its own on the console's calls (`src/platform/xbox360/`), the Smart Pro's tailoring cherry-picked -- the big screen alone, no desktop, deleting for good, the game full screen -- and the console's own: the game handed to the engine's title and handed back, the game and the mods in fixed folders, DXController always on, the settings cut; with the port around it (`ports/xbox360`), the engine a title of its own, cross-built by xsdk's toolchain from DXEngine's `xbox360` branch |
 
 A port branch lives while its platform or device is targeted. It holds only
@@ -56,7 +57,7 @@ DXLauncher's, every port branch's.
 | Layer | Where | Changes per port? |
 |---|---|---|
 | The launcher's core (the entry decision, command-line parsing, crash sentinel, config seeding) | `src/core/`: `main`'s entry decision, command line, crash sentinel and config, with DXLauncher's folders, profiles, installs, settings, `Settings.json`, renderer list, pad layouts and the engine's command line | A branch's own facts (windows-x86_64's finder places, no-sound advice and renderer list; trimui-smartpro's CPU modes, pad, finder and renderer list). C11, no SDL |
-| The OS: the game as a child, the GPU probe, the single instance and its waits, the file system and folders, the network ([its seams](#other-operating-systems)) | `src/platform/`, a header per seam: POSIX's in `src/platform/posix/`, Windows' in `src/platform/win32/` | For a non-POSIX platform (windows-x86_64's), a device without a desktop (trimui-smartpro's, which deletes for good), and Android's hand-over (below) |
+| The OS: the game as a child, the GPU probe, the single instance and its waits, the file system and folders, the network ([its seams](#other-operating-systems)) | `src/platform/`, a header per seam: POSIX's in `src/platform/posix/`, Windows' in `src/platform/win32/`, a port's own where `port.cmake`'s `DXL_OS` names its folder (POSIX's for a seam it has none of) | For a non-POSIX platform (windows-x86_64's), a device without a desktop (trimui-smartpro's, which deletes for good), and Android's hand-over and folders (`src/platform/android/`, below) |
 | One start and the game | `src/app/`, no SDL | A device branch's hook around the game (trimui-smartpro's `gamehook.c`) |
 | The screens | `src/screens/`, on its UI kit, `src/ui/` (SDL3 and SDL3_ttf); SDL3 with a video driver of the port's own where only the vendor's draws | A device branch's own choices (trimui-smartpro's) |
 | The engine | DXEngine, its clone beside the workspace in `DXEngine/`, pinned by `ENGINE-PIN.txt` | Built per port from its `ports/<id>/engine.cmake`; a port whose engine has code of its own (`xbox360`) builds a branch of DXEngine's, below |
@@ -241,8 +242,14 @@ as DXLauncher's; its own start again for safe mode
 (`platform/posix/machine.c`: cpufreq's maximum, else `/proc/cpuinfo`;
 `sysinfo`).
 
-**Android** needs a different hand-over: the engine has to run inside the
-app's process. **The Xbox 360** is not POSIX and runs one title at a time:
+**Android** has a hand-over of its own (`src/platform/android/`, the
+`android` branch's): Android starts no program, only an app's activities,
+so the engine is the app's own `libmain.so`, its activity started in a
+second process of the app by an intent, its line both ways a local socket of
+an abstract name, its end an end file it writes; the GPU probe runs there too,
+with no fork, a driver loaded in a forked child aborting on Android; the
+launcher's folders are the app's own storage; the finder's places the
+device's storage volumes (the branch's `docs/LAUNCHER.md`). **The Xbox 360** is not POSIX and runs one title at a time:
 no child process, pipe or exit code passes from one to the next, so each
 seam has a version of its own (`src/platform/xbox360/`), as Windows' has:
 the launcher's title hands the game to the engine's with launch data, and

@@ -10,6 +10,7 @@
 #   scripts/ci.sh skips <log> [<test>]...    fails on a skipped test not named
 #   scripts/ci.sh failed <log>               the tests that failed, as GitHub annotations
 #   scripts/ci.sh package <port>             a staged port as the releases' files: DX-, DXEngine-, DXLauncher-<port>
+#                                            (Android's DX-android.apk alone, the app one APK)
 #                                            (this repository's release takes DX-<port> alone)
 #   scripts/ci.sh publish <dir>              the releases, of the files in <dir> (DX_CI_DRY=1: say what, publish nothing)
 #
@@ -266,6 +267,15 @@ cmd_failed() {
 cmd_package() {
     local p="${1:?which port?}" b="$DX_ROOT/build/${1:-}" tmp f files ext dir
     [ -d "$b/app" ] || die "nothing staged -- scripts/dx.sh stage $p"
+    # Android's app is one APK, the engine and the launcher in it: its file
+    # alone, checked as Android installs it (apk_check)
+    if [ "$p" = android ]; then
+        [ -f "$b/app/DeusEx.apk" ] || die "the staged app lacks DeusEx.apk -- scripts/dx.sh stage android"
+        apk_check "$b/app/DeusEx.apk"
+        cp "$b/app/DeusEx.apk" "$b/DX-android.apk"
+        printf '%s\n' "$b/DX-android.apk"
+        return 0
+    fi
     # shellcheck source=/dev/null
     files="$(PORT_ENGINE_FILES="DXEngine DXEngine.pk3"; . "$DX_LAUNCHER/$p/ports/$p/port.sh"; echo "$PORT_ENGINE_FILES")"
     for f in $files DXEngine-LICENSE.md; do
@@ -297,6 +307,29 @@ cmd_package() {
     archive "$tmp/launcher" "$dir" "$b/DXLauncher-$p.$ext"
     rm -rf "$tmp"
     printf '%s\n' "$b/DX-$p.$ext" "$b/DXEngine-$p.$ext" "$b/DXLauncher-$p.$ext"
+}
+
+# An APK as Android takes it: signed, aligned for pages of 16 KiB, its four
+# libraries (the engine's, the launcher's, dxl-cli's, SDL3's) and the C++
+# runtime for arm64-v8a, its manifest naming the launcher's activity and the
+# engine's in :game; said by the SDK's tools the build fetched.
+apk_check() {   # <apk>
+    local apk="$1" sdk="$DX_ROOT/deps/toolchains/android-sdk" bt lib aapt2
+    bt="$(ls -d "$sdk"/build-tools/* 2>/dev/null | sort -V | tail -1)"
+    [ -d "$bt" ] || die "no Android build-tools in $sdk -- scripts/dx.sh deps android"
+    export JAVA_HOME="${JAVA_HOME:-$(ls -d "$DX_ROOT"/deps/toolchains/jdk-* | sort -V | tail -1)}"
+    PATH="$JAVA_HOME/bin:$PATH" "$bt/apksigner" verify --print-certs "$apk" | head -n 3 >&2 ||
+        die "$apk: not signed as Android installs it"
+    "$bt/zipalign" -c -P 16 4 "$apk" || die "$apk: not aligned for pages of 16 KiB"
+    for lib in libmain.so libdxlauncher.so libdxlcli.so libSDL3.so libc++_shared.so; do
+        unzip -l "$apk" "lib/arm64-v8a/$lib" >/dev/null 2>&1 || die "$apk: no lib/arm64-v8a/$lib"
+    done
+    aapt2="$bt/aapt2"
+    "$aapt2" dump xmltree --file AndroidManifest.xml "$apk" > "$apk.manifest.txt" || die "$apk: no manifest"
+    grep -q 'io.github.juggymcnutty.dx.DXLauncherActivity' "$apk.manifest.txt" || die "$apk: no DXLauncherActivity"
+    grep -q '":game"' "$apk.manifest.txt" || die "$apk: the engine's activity not in :game"
+    rm -f "$apk.manifest.txt"
+    say "$apk: signed, aligned, its libraries and activities there"
 }
 
 # A tarball's files belong to root, never to the runner's own user: root's tar
@@ -361,8 +394,11 @@ cmd_publish() {
         tag="$(free_tag DXEngine "$date-${eng:0:8}")"
         release JuggyMcNutty/DXEngine "$tag" "$eng" "$CI_TMP/notes-engine.md" ${files[@]+"${files[@]}"} || rc=1
     fi
-    # Each engine branch's: its port's engine alone, on the branch's commit
+    # Each engine branch's: its port's engine alone, on the branch's commit;
+    # none for Android, whose engine and launcher are one APK, the
+    # workspace's release's (cmd_package)
     for p in ${branched[@]+"${branched[@]}"}; do
+        [ "$p" != android ] || continue
         b="$(engine_port_branch "$p" < "$ws/ENGINE-PIN.txt")"
         c="$(engine_port_pin "$p" < "$ws/ENGINE-PIN.txt")"
         last="$(last_release DXEngine "$p-20")"
@@ -376,6 +412,7 @@ cmd_publish() {
         fi
     done
     for p in $(dx_ports); do
+        [ "$p" != android ] || continue
         pin="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
         last="$(last_release deusex-launcher "$p-20")"
         if [ -z "$last" ] || code_between deusex-launcher "$last" "$pin"; then
@@ -544,9 +581,10 @@ port_row() {   # <port>
         windows-x86_64)  what="Windows 10 (1903) or newer, x86_64" ;;
         trimui-smartpro) what="TrimUI Smart Pro (spruceOS)" ;;
         xbox360)         what="Xbox 360 (RGH or JTAG)" ;;
+        android)         what="Android 11 or newer, arm64 (a pad, or touch)" ;;
         *)               what="$p" ;;
     esac
-    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; *) ext=tar.gz ;; esac
+    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; android) ext=apk ;; *) ext=tar.gz ;; esac
     printf '| %s | [`DX-%s.%s`](%s/port-ex-machina/releases/download/%s/DX-%s.%s) | [steps](%s/deusex-launcher/blob/%s/README.md#download) |' \
         "$what" "$p" "$ext" "$OWNER_URL" "$RELEASE_TAG" "$p" "$ext" "$OWNER_URL" "$p"
 }
