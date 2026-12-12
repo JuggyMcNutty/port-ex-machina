@@ -17,8 +17,6 @@ the code ([the branches](PORTING.md#the-branches)).
   WIN.49, WIN.50, WIN.52, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame);
   AUD.27, ENG.46, LPORT.13, LPORT.14, LPORT.22, LUI.16 (Windows', under Wine where Wine
   can show it, else the owner's machine).
-- **For the owner to rule**: ENG.40 (keys held at a focus gain), WIN.54 (Wayland's own
-  decorations), REN.92 (EGL 1.4): a feature each, or by choice.
 
 ## 2. Mods
 
