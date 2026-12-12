@@ -136,7 +136,15 @@ cmd_test() {
     cd "$src"
     cmake --preset linux-x86_64 >/dev/null
     cmake --build --preset linux-x86_64 -j"$(nproc)"
-    ctest --preset linux-x86_64
+    # A test that skips passes ctest: here, the development machine, with its
+    # display and gamefiles/, every one must run, but those DX_TEST_SKIPS
+    # names (CI names its own: ports.yml, ci.sh skips)
+    local log="$DX_ROOT/build/$p/test.log"
+    mkdir -p "${log%/*}"
+    ctest --preset linux-x86_64 2>&1 | tee "$log"
+    [ "${PIPESTATUS[0]}" = 0 ] || die "tests failed -- $log"
+    # shellcheck disable=SC2086
+    "$DX_WORKSPACE/scripts/ci.sh" skips "$log" ${DX_TEST_SKIPS:-}
     [ ! -f "$src/ports/$p/port.sh" ] || ( load_port "$p"; port_test )
 }
 

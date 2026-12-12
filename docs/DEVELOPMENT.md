@@ -22,6 +22,11 @@ DXCommon, DXEngine, DXWidgets and DXGPU, the third-party code in them too where 
 (glslang and VMA at the compilers' defaults, picoPNG without its one `maybe-uninitialized`;
 OpenMPT and OpenAL Soft projects of their own).
 
+`scripts/dx.sh test` runs a branch's host tests and fails on any that skipped: a test exits 77
+where the machine lacks what it needs (a display, `gamefiles/`, Mesa's GPU OpenGL ES), which
+ctest passes, and this machine has them all; `DX_TEST_SKIPS` names those a run may skip
+(`scripts/ci.sh skips`, as CI names its own). Its log is `build/<port>/test.log`.
+
 ## The repositories
 
 Each is a folder of its own in one parent folder ([the layout](../README.md#layout)). This one
