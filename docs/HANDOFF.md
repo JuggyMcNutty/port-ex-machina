@@ -41,7 +41,10 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
   pushed and released (`v1.6.1-pem.1`, the owner's go-ahead, 2026-12-12; branch
   `multiplayer-nav`): built here by `build/dxcontroller-src/build-dxcontroller.sh` under Proton
   against v1.6.1's `DeusEx.u`, UCC's batchexport of the stock source asserting. Its addition is
-  yet to be offered to dsgls as a pull request.
+  offered upstream as [dsgls/DXController#9](https://github.com/dsgls/DXController/pull/9)
+  (branch `multiplayer-screens-nav`, on dsgls's `master`, the same scripts); not run on the
+  original `DeusEx.exe`, there being no Windows here. Should dsgls take it, DXLauncher can go
+  back to his release.
 - **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
   mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
   device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.
