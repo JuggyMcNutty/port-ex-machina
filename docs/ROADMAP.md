@@ -14,7 +14,8 @@ the code ([the branches](PORTING.md#the-branches)).
 
 - **REN.104**: Android's shot without the gamma, patterned.
 - **The "run due" items** a desktop run proves: WIN.35, WIN.39, WIN.40, WIN.41, WIN.46,
-  WIN.49, WIN.50, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame);
+  WIN.49, WIN.50, WIN.56 (the windows' input), LUI.22, LPORT.18 (GNOME's frame), REN.79 (a
+  machine with two GPUs), REN.83 (a depth-30 X desktop);
   AUD.27, ENG.46, LPORT.13, LPORT.14, LPORT.22, LUI.16 (Windows', under Wine where Wine
   can show it, else the owner's machine).
 
@@ -35,8 +36,8 @@ the code ([the branches](PORTING.md#the-branches)).
 ## 4. The devices
 
 - **The Xbox 360**: 30 frames a second at 720p; NET.49, AUD.30, AUD.31, ENG.68, ENG.70, ENG.76,
-  X.19, LUI.25; the "owner's play due" items (ENG.62, ENG.67, ENG.69, ENG.71, ENG.72, LUI.23, LUI.24,
-  LPORT.25, LPORT.27); [`HANDOFF.md`](HANDOFF.md)'s items.
+  X.19, LUI.25; ENG.63's runs on the console; the "owner's play due" items (ENG.62, ENG.67,
+  ENG.69, ENG.71, ENG.72, LUI.23, LUI.24, LPORT.25, LPORT.27); [`HANDOFF.md`](HANDOFF.md)'s items.
 - **The Smart Pro** brought to the Xbox 360's tailoring; LPORT.17, LPORT.11.
 - **Android**: its release key, then its push and pins at the owner's go-ahead.
 
