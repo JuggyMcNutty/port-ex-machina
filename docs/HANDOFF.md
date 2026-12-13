@@ -10,12 +10,15 @@ rules it works under are [`../AGENTS.md`](../AGENTS.md)'s; the road ahead is
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
 ([the rule](../AGENTS.md#rules)). Every launcher branch builds warning-free and passes its
-suite headless; the engine's cross ports build warning-free. `scripts/dx.sh test` passes (73 of
-73, none skipped, 2026-12-12); `scripts/dx.sh check` fails only as it must before the push: each
-repository past its pin, and the docs' links to the `android` branches GitHub has not yet.
+suite headless, none skipped (2026-12-12, after the DXController repoint): `scripts/dx.sh test`
+for linux-x86_64 73 of 73, linux-aarch64 73, windows-x86_64 72 under Wine, xbox360 63,
+trimui-smartpro 62, android 62; the engine's cross ports build warning-free. `scripts/dx.sh
+check` fails only as it must before the push: each repository past its pin, and the docs' 7
+links to the `android` branches GitHub has not yet.
 
 - **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
-  (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings.
+  (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings,
+  DXController's fork in the docs, `check-docs.sh` taking links into the fork as they are.
 - **DXEngine** (`main`): WIN.57 (three keys' codes), WIN.45 (the X11 window's pointer held from
   the start), NET.52 (a `TcpLink` opened again on a failed connect), HDTP's coronas and sprites
   sized by `USize`, the owner's rulings in NATIVES.md (ENG.40, WIN.54, REN.92 by choice; a mod's
@@ -27,7 +30,8 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
   LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
   HX's co-op in `docs/LAUNCHER.md`; DXController from our fork's release `v1.6.1-pem.1`
   (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation). `android` adds the Touch
-  rows on the Controller page.
+  rows on the Controller page, and its port's README the multiplayer screens by the pad in
+  Verified.
 - **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
   (PLAN.md's phases 1 to 3). Before its push: its release key in the workspace's secrets (the
   keytool command and the four `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)), and DXEngine's
@@ -37,14 +41,23 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
 
 ## In progress
 
-- **DXController's fork**, [JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController),
-  pushed and released (`v1.6.1-pem.1`, the owner's go-ahead, 2026-12-12; branch
-  `multiplayer-nav`): built here by `build/dxcontroller-src/build-dxcontroller.sh` under Proton
-  against v1.6.1's `DeusEx.u`, UCC's batchexport of the stock source asserting. Its addition is
-  offered upstream as [dsgls/DXController#9](https://github.com/dsgls/DXController/pull/9)
-  (branch `multiplayer-screens-nav`, on dsgls's `master`, the same scripts); not run on the
-  original `DeusEx.exe`, there being no Windows here. Should dsgls take it, DXLauncher can go
-  back to his release.
+- **DXController's fork**,
+  [JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController), pushed and released
+  (`v1.6.1-pem.1`, the owner's go-ahead, 2026-12-12; branch `multiplayer-nav`), its clone
+  `build/dxcontroller-src/src` on this machine alone. Beside the clone: `setup-gamedir.sh` (the
+  game's System, the SDK's UCC and a Wine prefix) and `build-dxcontroller.sh`, which builds
+  `DXController.u` under Proton against v1.6.1's `DeusEx.u` (`build/dxcap/dxc/`): UCC's
+  batchexport of the stock source asserts in its class exporter, cause not found, so a change to
+  the fork's `build/dxcontroller-src/src/DeusEx/Classes` overlay needs that solved first.
+  `padpress.sh` presses the Air X's own pad over adb (`sendevent`). Its addition is offered
+  upstream as [dsgls/DXController#9](https://github.com/dsgls/DXController/pull/9) (branch
+  `multiplayer-screens-nav`, on dsgls's `master`, the same scripts), not run on the original
+  `DeusEx.exe`, there being no Windows here: should dsgls take it and release, the launchers'
+  `cmake/deps.lock` can go back to his release. On the Air X from this session: the app's
+  DXController.u (its files folder's app-data/dxcontroller) the fork's (v1.6.1's kept as
+  `.v161`; the next APK install copies the same file), and the default profile's `DeusEx.ini`
+  with `[DXController.DXControllerDebug] bNavDebugLog=True` added (the ini before kept as
+  `DeusEx.ini.before-navlog`): put back, or left, as the owner likes.
 - **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
   mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
   device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.
