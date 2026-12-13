@@ -34,7 +34,8 @@
 # deusex-launcher/<branch>/. A link to a commit of one of the four must name
 # one its checkout has (deusex-launcher's share one repository); one to a
 # repository itself, to its issues, to its releases or to a file of its
-# latest release, is taken as is.
+# latest release, is taken as is, as is any link into another repository of
+# the owner's (the DXController fork), which has no checkout here.
 #
 # A link with an #anchor to a markdown file (or to a heading of the doc itself)
 # must name one of that file's headings, as GitHub makes their ids: lower case,
@@ -194,6 +195,12 @@ check_url() {
     [[ "$path" == "$OWNER_URL"/* ]] || return 3
     local rest="${path#"$OWNER_URL"/}" repo kind ref sub dir
     repo="${rest%%/*}"
+    # Another repository of the owner's than the four (the DXController
+    # fork): no checkout of it here, its links taken as is
+    case "$repo" in
+        port-ex-machina|DXEngine|dx-reverse-info|deusex-launcher) ;;
+        *) return 3 ;;
+    esac
     if [[ "$rest" =~ ^[^/]+/commit/([0-9a-f]+)$ ]]; then
         local sha="${BASH_REMATCH[1]}" clone=""
         case "$repo" in
