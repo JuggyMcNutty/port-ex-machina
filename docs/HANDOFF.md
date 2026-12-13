@@ -37,14 +37,11 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
 
 - **DXController's multiplayer screens** (bugs.md ENG.73): the fork's work in
   `build/dxcontroller-src/src` (a clone of dsgls/DXController, branch `multiplayer-nav` from
-  `v1.6.1`, on this machine alone): `JoinGameNavController.uc` written, not registered, built
-  or run; still to write, the registrations in `ControllerRootWindow.uc` (`MenuMPMain`,
-  `MenuScreenJoinInternet`, `MenuScreenJoinLan`, `MenuScreenHostNet`, `MenuScreenHostLan`,
-  `MenuScreenPlayerSetup`) and the Player Setup name's and the Host screen's navigation; its
-  build (the repository's `sync-and-build.sh` steps under Wine: the textures need Python's
-  PIL, `uv` is here), a run on the Mangmi Air X, then the owner's go-ahead for the
-  repository JuggyMcNutty/DXController and DXLauncher's `cmake/deps.lock` pointed at its
-  release.
+  `v1.6.1`, on this machine alone) is written, built and run on linux-x86_64 (`NavMPConsole`,
+  DXEngine `53d92bbe`); `setup-gamedir.sh` and `build-dxcontroller.sh` beside it make its
+  `DXController.u` under Proton, against the v1.6.1 release's `DeusEx.u`. Still to do: a run on
+  the Mangmi Air X, the owner's go-ahead for the repository JuggyMcNutty/DXController and its
+  release, then DXLauncher's `cmake/deps.lock` pointed at it.
 - **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
   mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
   device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.
