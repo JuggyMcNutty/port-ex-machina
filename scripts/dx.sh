@@ -141,8 +141,7 @@ cmd_test() {
     # names (CI names its own: ports.yml, ci.sh skips)
     local log="$DX_ROOT/build/$p/test.log"
     mkdir -p "${log%/*}"
-    ctest --preset linux-x86_64 2>&1 | tee "$log"
-    [ "${PIPESTATUS[0]}" = 0 ] || die "tests failed -- $log"
+    ctest --preset linux-x86_64 2>&1 | tee "$log" || die "tests failed -- $log"
     # shellcheck disable=SC2086
     "$DX_WORKSPACE/scripts/ci.sh" skips "$log" ${DX_TEST_SKIPS:-}
     [ ! -f "$src/ports/$p/port.sh" ] || ( load_port "$p"; port_test )

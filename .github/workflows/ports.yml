@@ -296,20 +296,20 @@ jobs:
           ldd build/linux-x86_64/app/DXEngine
           build/linux-x86_64/app/DXEngine --version
 
+      # dx.sh test fails on a skipped test but those DX_TEST_SKIPS names
+      # (ci.sh skips): the ones that need what a runner lacks, the game
+      # (test_gamefiles, test_gamefiles_saves, and test_ui_audio, its title
+      # music) and a GPU's Mesa driver (test_gpu_probe, which takes no CPU
+      # driver for one, and a runner has only llvmpipe). The UI scripts run
+      # headless on a stand-in install (test_ui_scripts' groups).
       - name: test
         timeout-minutes: 40
+        env:
+          DX_TEST_SKIPS: >-
+            test_gamefiles test_gamefiles_saves test_gpu_probe test_ui_audio
         run: |
           port-ex-machina/scripts/dx.sh test "$PORT" 2>&1 | tee "build/$PORT/ci-test.log" ||
               { port-ex-machina/scripts/ci.sh failed "build/$PORT/ci-test.log"; exit 1; }
-
-      # The tests that need what a runner lacks: the game (test_gamefiles,
-      # test_gamefiles_saves) and a GPU's Mesa driver (test_gpu_probe, which
-      # takes no CPU driver for one, and a runner has only llvmpipe). The UI
-      # scripts run headless on a stand-in install (test_ui_scripts' groups).
-      - name: skipped tests
-        run: >
-          port-ex-machina/scripts/ci.sh skips "build/$PORT/ci-test.log"
-          test_gamefiles test_gamefiles_saves test_gpu_probe
 
       - name: package
         run: port-ex-machina/scripts/ci.sh package "$PORT"

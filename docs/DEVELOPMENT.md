@@ -234,12 +234,13 @@ here, so a run can be repeated on this machine:
   `scripts/ci.sh package` checks the APK as Android installs it (signed, aligned for pages of
   16 KiB, its libraries and activities there).
 - A port's job fails on a compiler or linker warning in our own code, third-party code exempt,
-  a console's toolchain and libraries' headers with it (`scripts/ci.sh warnings`), and on a skipped test but `test_gamefiles`, `test_gamefiles_saves`
-  and `test_ui_scripts`, which need the game, and `test_gpu_probe`, which needs a GPU's Mesa
-  driver (skipped where an OpenGL ES context the test makes itself is no GPU's of Mesa's; a
-  probe that fails a failure) (`scripts/ci.sh skips`); `test_desktop_mime_cache` runs on the
-  runner's `update-desktop-database` (`desktop-file-utils`). A failed test is
-  named on the run's page, an annotation, without its log opened (`scripts/ci.sh failed`).
+  a console's toolchain and libraries' headers with it (`scripts/ci.sh warnings`), and on a
+  skipped test but `test_gamefiles`, `test_gamefiles_saves` and `test_ui_audio` (its title
+  music), which need the game, and `test_gpu_probe`, which needs a GPU's Mesa driver (skipped
+  where an OpenGL ES context the test makes itself is no GPU's of Mesa's; a probe that fails a
+  failure), the test step's `DX_TEST_SKIPS` (`scripts/ci.sh skips`); `test_desktop_mime_cache`
+  runs on the runner's `update-desktop-database` (`desktop-file-utils`). A failed test is named
+  on the run's page, an annotation, without its log opened (`scripts/ci.sh failed`).
 - The recreation's job is `scripts/recreation.sh test`: its build, with the runner's compiler
   and SDL2, and its tests.
 
