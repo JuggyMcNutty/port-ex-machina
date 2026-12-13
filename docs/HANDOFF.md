@@ -6,15 +6,16 @@ item is deleted as it is done, and the file with the last ([docs](DEVELOPMENT.md
 rules it works under are [`../AGENTS.md`](../AGENTS.md)'s; the road ahead is
 [`ROADMAP.md`](ROADMAP.md).
 
-## Committed, not pushed (2026-12-12)
+## Committed, not pushed (2026-12-13)
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
 ([the rule](../AGENTS.md#rules)). Every launcher branch builds warning-free and passes its
-suite headless, none skipped (2026-12-12, after the DXController repoint): `scripts/dx.sh test`
-for linux-x86_64 73 of 73, linux-aarch64 73, windows-x86_64 72 under Wine, xbox360 63,
-trimui-smartpro 62, android 62; the engine's cross ports build warning-free. `scripts/dx.sh
-check` fails only as it must before the push: each repository past its pin, and the docs' 7
-links to the `android` branches GitHub has not yet.
+suite headless, none skipped (2026-12-13, after ENG.75): `scripts/dx.sh test` for linux-x86_64
+74 of 74, linux-aarch64 74, windows-x86_64 63 under Wine, xbox360 64, trimui-smartpro 63,
+android 63; the engine builds warning-free for linux-x86_64, linux-aarch64, trimui-smartpro,
+windows-x86_64 and xbox360. `scripts/dx.sh check` fails only as it must before the push: each
+repository past its pin, and the docs' 7 links to the `android` branches GitHub has not yet.
+The console and the Air X each run this state's build.
 
 - **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
   (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings,
@@ -25,15 +26,19 @@ links to the `android` branches GitHub has not yet.
   HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
   `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`;
   ENG.74's engine half (a join DXController's `DeusEx.u` cannot make handed to the launcher,
-  `join-handback`), merged into `android` (081a1afa) and `xbox360` (52cd273d), the Air X
+  `join-handback`), merged into `android` (081a1afa) and `xbox360` (52cd273d), each device
   joining a stock server from the game's own menu with it.
+- **DXEngine** (`xbox360`): LPORT.29's start screen
+  (`DXEngine-xbox360/DXEngine/Xbox360/StartScreen.cpp`, 09f5127b), past its merge of `main`.
 - **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
 - **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
   trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
   LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
   HX's co-op in `docs/LAUNCHER.md`; DXController from our fork's release `v1.6.1-pem.1`
   (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation); ENG.74's launcher half (the
-  join handed back started again on its server without the mod). `android` adds the Touch
+  join handed back started again on its server without the mod), ENG.75 (the mod's layout on
+  the engine's pad for a multiplayer game where it is always on) and LPORT.29's joining page.
+  `xbox360`'s and `android`'s port READMEs have the join in Verified. `android` adds the Touch
   rows on the Controller page, and its port's README the multiplayer screens by the pad in
   Verified.
 - **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
@@ -43,6 +48,12 @@ links to the `android` branches GitHub has not yet.
   `scripts/launcher.sh pin android`).
 
 ## In progress
+
+- **ENG.76, a stall once a minute on a public server**, on the console, on one map: no cause
+  in the logs. Its hook and how to run it are in [bugs.md](bugs.md#eng-the-engine-its-input-and-its-config):
+  apply `build/scratch-keep/xbox360-hitch-hook.patch` to `DXEngine-xbox360`, build and deploy,
+  `tools/netlog.py` running on the PC, play on DXMP_Smuggles2_revisited until it stalls; take
+  the patch off before any commit (its lines are `TEMPORARY DEBUG TOOL`).
 
 - **DXController's fork**,
   [JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController), pushed and released
@@ -71,8 +82,7 @@ The review of the Xbox 360's port, its fixes pushed and pinned. Its reports, one
 code, are on the development machine alone, in `build/review/reports/`: `E1` and `E2a`, `E2b`
 (the engine's `xbox360` branch), `E3` to `E5` (the engine's `main`), `L1` to `L3` (the
 launcher's `xbox360` branch and its port's folder), `W` (this repository's scripts and CI). An
-item below names its report. The console was not answering over the network on 2026-12-12
-(bugs.md X.19): restarted by hand, it takes these up.
+item below names its report.
 
 ### Still to run
 
