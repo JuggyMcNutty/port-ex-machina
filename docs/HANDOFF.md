@@ -20,12 +20,14 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
   the start), NET.52 (a `TcpLink` opened again on a failed connect), HDTP's coronas and sprites
   sized by `USize`, the owner's rulings in NATIVES.md (ENG.40, WIN.54, REN.92 by choice; a mod's
   HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
-  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py` and `scroll2d.py`.
+  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`.
 - **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
 - **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
   trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
   LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
-  HX's co-op in `docs/LAUNCHER.md`. `android` adds the Touch rows on the Controller page.
+  HX's co-op in `docs/LAUNCHER.md`; DXController from our fork's release `v1.6.1-pem.1`
+  (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation). `android` adds the Touch
+  rows on the Controller page.
 - **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
   (PLAN.md's phases 1 to 3). Before its push: its release key in the workspace's secrets (the
   keytool command and the four `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)), and DXEngine's
@@ -35,13 +37,11 @@ repository past its pin, and the docs' links to the `android` branches GitHub ha
 
 ## In progress
 
-- **DXController's multiplayer screens** (bugs.md ENG.73): the fork's work in
-  `build/dxcontroller-src/src` (a clone of dsgls/DXController, branch `multiplayer-nav` from
-  `v1.6.1`, on this machine alone) is written, built and run on linux-x86_64 (`NavMPConsole`,
-  DXEngine `53d92bbe`); `setup-gamedir.sh` and `build-dxcontroller.sh` beside it make its
-  `DXController.u` under Proton, against the v1.6.1 release's `DeusEx.u`. Still to do: a run on
-  the Mangmi Air X, the owner's go-ahead for the repository JuggyMcNutty/DXController and its
-  release, then DXLauncher's `cmake/deps.lock` pointed at it.
+- **DXController's fork**, [JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController),
+  pushed and released (`v1.6.1-pem.1`, the owner's go-ahead, 2026-12-12; branch
+  `multiplayer-nav`): built here by `build/dxcontroller-src/build-dxcontroller.sh` under Proton
+  against v1.6.1's `DeusEx.u`, UCC's batchexport of the stock source asserting. Its addition is
+  yet to be offered to dsgls as a pull request.
 - **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
   mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
   device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.

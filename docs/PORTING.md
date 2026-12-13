@@ -105,7 +105,7 @@ checkout links it in. None of it is versioned and all of it can be deleted;
 
 Staging makes `build/<port>/app` from empty: it installs the binaries and
 what the launcher's install rules add -- `data/` with DXController's folder,
-its `DXController.u` from the mod's release zip that `port_deps` fetches by
+its `DXController.u` from our fork's release zip that `port_deps` fetches by
 the branch's `cmake/deps.lock` -- lays the port's `packaging/` over
 them, copies in the engine's files (`PORT_ENGINE_FILES`: without an engine
 build, the launcher alone, with a warning; an engine build that lacks one

@@ -25,8 +25,6 @@ the code ([the branches](PORTING.md#the-branches)).
   (DXEngine's `tools/dxcap.sh`, `DXCAP_SOURCE_INI`): the menu's flyby and a new game's first
   map alike but for what NATIVES.md says (NET.52 and HDTP's coronas fixed); next, each played
   further, a mission's length, against the original.
-- **DXController's multiplayer screens** (bugs.md ENG.73): the fork, its navigators, its
-  release fetched by DXLauncher ([HANDOFF.md](HANDOFF.md), in progress).
 
 ## 3. The engine
 

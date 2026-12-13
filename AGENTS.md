@@ -118,8 +118,10 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   reaches only the loader's copy
   ([mods](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)).
 - **DXController with every app**: dsgls's controller mod (GPLv3 or later) plays the game
-  unless a profile's option says no. Its `DXController.u` is the author's own build at a pinned
-  release, fetched with a port's dependencies, never in a repository; its changed `DeusEx.u` is
+  unless a profile's option says no. Its `DXController.u` is our fork's build
+  ([JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController): v1.6.1 with the
+  multiplayer screens' navigation, offered upstream) at a pinned release, fetched
+  with a port's dependencies, never in a repository; its changed `DeusEx.u`, v1.6.1's, is
   made on the player's machine by the patch DXLauncher ships; DXEngine's part is a mode of its
   pad, written from the mod's documented behaviour, none of its code
   ([the option](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#dxcontroller),
@@ -172,9 +174,6 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   side by side with the original (DXEngine's `tools/dxcap/mods.sh`); next, each played a
   mission's length against the original. HX's co-op plays through DXLauncher, the original's
   `HX.exe` joining DXEngine's host too.
-- **DXController's multiplayer screens** (bugs.md ENG.73, the owner's, 2026-12-12): a fork of
-  DXController with navigators for the game's multiplayer screens, fetched by DXLauncher at a
-  pinned tag in the author's release's place; its repository and push await the owner.
 - **The Xbox 360 port**: a new game from DXLauncher's menu played on the console, the runs that
   reproduced its end at Liberty Island's start now within the title's memory (bugs.md ENG.62);
   the game played on the console at the owner's target of 720p at 30 frames a second

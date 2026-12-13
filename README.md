@@ -96,7 +96,9 @@ platform's own code ([how ports work](docs/PORTING.md)).
 ## Download
 
 Each port's app, DXLauncher and DXEngine together, with dsgls's
-[DXController](https://github.com/dsgls/DXController) for the pad, from the latest release:
+[DXController](https://github.com/dsgls/DXController) for the pad (our
+[fork's](https://github.com/JuggyMcNutty/DXController) build, which adds the multiplayer
+screens' navigation), from the latest release:
 
 - Linux on x86_64, glibc 2.28 or newer:
   [`DX-linux-x86_64.tar.gz`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-linux-x86_64.tar.gz)
