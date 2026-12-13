@@ -23,13 +23,16 @@ links to the `android` branches GitHub has not yet.
   the start), NET.52 (a `TcpLink` opened again on a failed connect), HDTP's coronas and sprites
   sized by `USize`, the owner's rulings in NATIVES.md (ENG.40, WIN.54, REN.92 by choice; a mod's
   HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
-  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`.
+  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`;
+  ENG.74's engine half (a join DXController's `DeusEx.u` cannot make handed to the launcher,
+  `join-handback`), which `xbox360` and `android` take at their next merge of `main`.
 - **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
 - **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
   trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
   LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
   HX's co-op in `docs/LAUNCHER.md`; DXController from our fork's release `v1.6.1-pem.1`
-  (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation). `android` adds the Touch
+  (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation); ENG.74's launcher half (the
+  join handed back started again on its server without the mod). `android` adds the Touch
   rows on the Controller page, and its port's README the multiplayer screens by the pad in
   Verified.
 - **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
