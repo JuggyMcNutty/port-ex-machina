@@ -25,7 +25,8 @@ links to the `android` branches GitHub has not yet.
   HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
   `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`;
   ENG.74's engine half (a join DXController's `DeusEx.u` cannot make handed to the launcher,
-  `join-handback`), which `xbox360` and `android` take at their next merge of `main`.
+  `join-handback`), merged into `android` (081a1afa) and `xbox360` (52cd273d), the Air X
+  joining a stock server from the game's own menu with it.
 - **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
 - **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
   trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
@@ -36,10 +37,9 @@ links to the `android` branches GitHub has not yet.
   rows on the Controller page, and its port's README the multiplayer screens by the pad in
   Verified.
 - **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
-  (PLAN.md's phases 1 to 3). Before its push: its release key in the workspace's secrets (the
-  keytool command and the four `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)), and DXEngine's
-  `android` branch merging `main`, which it has not since `8cc8a997`, so the APK carries this
-  session's engine fixes; then its pins (`scripts/engine.sh pin android`,
+  (PLAN.md's phases 1 to 3), DXEngine's `android` branch at `main` by its merge 081a1afa.
+  Before its push: its release key in the workspace's secrets (the keytool command and the four
+  `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)); then its pins (`scripts/engine.sh pin android`,
   `scripts/launcher.sh pin android`).
 
 ## In progress
