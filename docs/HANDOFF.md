@@ -15,7 +15,8 @@ suite headless, none skipped (2026-12-13, after ENG.75): `scripts/dx.sh test` fo
 android 63; the engine builds warning-free for linux-x86_64, linux-aarch64, trimui-smartpro,
 windows-x86_64 and xbox360. `scripts/dx.sh check` fails only as it must before the push: each
 repository past its pin, and the docs' 7 links to the `android` branches GitHub has not yet.
-The console and the Air X each run this state's build.
+The console runs this state's build; the Air X the one before ENG.75 (deusex-launcher `android`
+`e05ec11`), its pad layout in a multiplayer game not yet played there.
 
 - **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
   (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings,
