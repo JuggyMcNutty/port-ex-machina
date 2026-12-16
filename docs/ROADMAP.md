@@ -35,7 +35,7 @@ the code ([the branches](PORTING.md#the-branches)).
 - **The Xbox 360**: 30 frames a second at 720p; NET.49, AUD.30, ENG.68, ENG.70, ENG.76,
   X.19, LUI.25; ENG.63's runs on the console; the "owner's play due" items (ENG.62, ENG.67,
   ENG.69, ENG.71, ENG.72, LUI.23, LUI.24, LPORT.25, LPORT.27); [`HANDOFF.md`](HANDOFF.md)'s items.
-- **The Smart Pro** brought to the Xbox 360's tailoring; LPORT.17's sleep, the owner's run.
+- **The Smart Pro** brought to the Xbox 360's tailoring.
 - **Android**: its push and pins at the owner's go-ahead, its release key in the secrets.
 
 ## 5. Last
