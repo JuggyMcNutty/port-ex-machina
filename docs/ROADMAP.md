@@ -12,8 +12,7 @@ the code ([the branches](PORTING.md#the-branches)).
 
 ## 1. On this machine, the host's
 
-- **The "run due" items** a desktop run proves: REN.79 (a machine with two GPUs); LUI.16
-  (Windows with two displays at two scales).
+- **The "run due" item** a desktop run proves: REN.79 (a machine with two GPUs).
 
 ## 2. Mods
 

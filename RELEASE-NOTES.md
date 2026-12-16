@@ -16,6 +16,9 @@
 - **A profile's delete asks first** where the Recycle Bin will not take it -- the bin turned
   off, or smaller than the profile -- instead of deleting it for good while saying it went to
   the bin.
+- **The launcher's window across displays of two scales**, a laptop's screen beside a monitor:
+  moved from one to the other, it keeps its size and stays on the screen, where it grew to fill
+  the screen or lay partly off it.
 
 ## Every platform
 
