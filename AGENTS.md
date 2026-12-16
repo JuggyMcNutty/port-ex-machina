@@ -76,10 +76,11 @@ console (the port's `tools/consolecap.sh`), its sound among them, show it as the
 what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
 Android plays as one app (the launcher's and the engine's branches `android`, unpushed: their
-push and pins wait for the owner's go-ahead, with his release key in the secrets): on a Mangmi Air X with its pad and a Pixel 6 Pro by touch, DXLauncher its first
-activity, the engine in a second process of the app, DXController always on, an on-screen pad
-where no pad is attached, Liberty Island on Vulkan at some 40 frames a second on the handheld;
-its CI builds and checks the APK (`PLAN.md`, phase 3). The road to 1.0 is
+push and pins wait for the owner's go-ahead, his release key in the secrets): on a Mangmi Air X
+with its pad and a Pixel 6 Pro by touch, DXLauncher its first activity, the engine in a second
+process of the app, DXController always on, an on-screen pad where no pad is attached, Liberty
+Island on Vulkan at some 40 frames a second on the handheld; its CI builds, signs and checks the
+APK ([CI](docs/DEVELOPMENT.md#ci)). The road to 1.0 is
 [`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; the work done since
 the last push, every repository's, is committed and waits on the owner's go-ahead to push
 ([`docs/HANDOFF.md`](docs/HANDOFF.md)).

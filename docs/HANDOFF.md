@@ -42,11 +42,10 @@ The console runs this state's build; the Air X the one before ENG.75 (deusex-lau
   `xbox360`'s and `android`'s port READMEs have the join in Verified. `android` adds the Touch
   rows on the Controller page, and its port's README the multiplayer screens by the pad in
   Verified.
-- **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole
-  (PLAN.md's phases 1 to 3), DXEngine's `android` branch at `main` by its merge 081a1afa.
-  Before its push: its release key in the workspace's secrets (the keytool command and the four
-  `ANDROID_*` secrets, [CI](DEVELOPMENT.md#ci)); then its pins (`scripts/engine.sh pin android`,
-  `scripts/launcher.sh pin android`).
+- **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole,
+  DXEngine's `android` branch at `main` by its merge ea62b413, the owner's release key in the
+  workspace's secrets ([CI](DEVELOPMENT.md#ci)); at its push, its pins
+  (`scripts/engine.sh pin android`, `scripts/launcher.sh pin android`).
 
 ## In progress
 
