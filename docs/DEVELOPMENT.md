@@ -287,10 +287,11 @@ days (the releases keep the files), a pull request's among them.
 **`RELEASES_TOKEN`** makes DXEngine's and deusex-launcher's releases from this repository's runs,
 which GitHub's own token cannot: a fine-grained token of the owner's with Contents read and
 write on both, a secret of this repository alone, which its runs also read the others with.
-Without it a run publishes this repository's release alone, with a warning; when it expires, a
-new one replaces the secret. The repositories being public, everything else reads them without
-a token: DXEngine's and the launcher's own runs, and here `scripts/ci.sh`'s `plan` and
-`publish`, over HTTPS, or over SSH as `DX_OWNER_GIT=git@github.com:JuggyMcNutty` names them.
+Without it a run publishes this repository's release alone, with a warning; when it expires (in
+October 2027), a new one replaces the secret. The repositories being public, everything else
+reads them without a token: DXEngine's and the launcher's own runs, and here `scripts/ci.sh`'s
+`plan` and `publish`, over HTTPS, or over SSH as `DX_OWNER_GIT=git@github.com:JuggyMcNutty`
+names them.
 
 ## Gotchas that cost time
 
