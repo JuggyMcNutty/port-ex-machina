@@ -12,7 +12,6 @@ the code ([the branches](PORTING.md#the-branches)).
 
 ## 1. On this machine, the host's
 
-- **REN.104**: Android's shot without the gamma, patterned.
 - **The "run due" items** a desktop run proves: REN.79 (a machine with two GPUs); LUI.16
   (Windows with two displays at two scales).
 
@@ -26,7 +25,7 @@ the code ([the branches](PORTING.md#the-branches)).
 
 ## 3. The engine
 
-- **D3D11 to parity** with the Vulkan device (REN.81's and REN.96's run among it), then offered
+- **D3D11 to parity** with the Vulkan device (REN.96's run among it), then offered
   by windows-x86_64's launcher.
 - **One linux-aarch64 engine build** for every aarch64 device, the Smart Pro's among them.
 

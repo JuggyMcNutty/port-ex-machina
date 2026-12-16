@@ -34,7 +34,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 3 |
+| [REN](#ren-the-renderer) | the renderer | 2 |
 | [AUD](#aud-the-audio) | the audio | 1 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 9 |
 | [WIN](#win-the-game-window) | the game window | 0 |
@@ -98,7 +98,6 @@ owner rules.
 |---|---|---|---|
 | REN.79 | Fixed (DXEngine a09a2738; the launchers' c16bd12 and its picks), the choice between two GPUs' run due: no setting named the GPU the Vulkan device takes, the first after its sort, discrete first, whatever the system prefers (`DXGPU/src/vulkanbuilders.cpp`). `Settings.json`'s `RenderDevice` has `Device`, a GPU's name or a part of it: the GPU of that very name, else the first whose name holds it, the CPU driver never matched, one that matches none logged with the GPUs that are fit; Settings' Graphics page offers Automatic and each GPU the probe names (`vulkan-device` in the engine's `--version`). Run here, one GPU and llvmpipe: a part of its name takes it, a name none has and the CPU driver's are logged and the first taken. Two GPUs fit to draw, this machine has not. Every Vulkan port | On screen | Run due: a machine with two GPUs fit to draw: the GPU row lists both, and the log's `GPU taken` names the one chosen |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
-| REN.104 | A shot without the gamma (`GammaCorrectScreenshots` off, the harness's own settings files) taken on Android's Vulkan device is the scene with a pattern of 16 by 4 pixels over all of it, bright marks shaped like the console's small font in each tile, the darks under it at 0 and 1 where they are 3 to 5; the panel shows the picture clean, and a shot with the gamma (the engine's default) is clean too. The read-back of the scene's post-process image with its ten bits a channel (`VulkanRenderDevice::ReadPixels`, `TenBitRowToBytes`): not the multisampling (2x the same), not the resolve's blit (a copy the same), not a desktop's or the Xbox 360's, whose shots of the same are clean. Android alone (DXEngine-android, the Adreno 610) | Shots alone: what the scripted runs compare | Run: `ports/android/tools/devicecap.sh - 01_NYC_UNATCOIsland 36` with dxcap's `vulkan-settings.json`, a timeline's `shot` at 30 s: the pattern; with `GammaCorrectScreenshots` true, clean |
 
 ## AUD: the audio
 
