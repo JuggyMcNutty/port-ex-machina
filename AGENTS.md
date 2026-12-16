@@ -152,9 +152,10 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   cut to what the console can use: none it cannot take or that would hurt it there.
 - **Windows at 10 1903 or newer, x86_64**: the UCRT and a UTF-8 code page; built here by
   llvm-mingw (Clang), pinned as the SDKs are, the C++ runtime and SDL3 linked in, OpenAL Soft
-  beside the engine as `OpenAL32.dll` (LGPL); proven under Proton's wine alone, there being no
-  Windows machine. Its engine builds D3D11, which no launcher offers until it matches the
-  Vulkan device.
+  beside the engine as `OpenAL32.dll` (LGPL); proven under Proton's wine and on Windows 11 in
+  a virtual machine ([dependencies](docs/DEVELOPMENT.md#dependencies)), which has no GPU, so
+  the Vulkan device is not run on Windows itself. Its engine builds D3D11, which no launcher
+  offers until it matches the Vulkan device.
 
 ## To do
 
