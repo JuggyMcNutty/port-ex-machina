@@ -1,8 +1,9 @@
 ## Android
 
-- **Deus Ex on Android**, one app, `DX-android.apk`: Android 11 or newer on an arm64 device, a
-  handheld with a pad or a phone by touch. Copy your game's folder to the device (Games/DeusEx),
-  install the app, allow it to read your files, and play
+- **Deus Ex on Android**, one app, `DX-android.apk`: Android 11 or newer on an arm64 device with
+  Vulkan or OpenGL ES 3.1, a handheld with a pad or a phone by touch (played on a Mangmi Air X
+  and a Pixel 6 Pro). Copy your game's folder to the device (Games/DeusEx), install the app,
+  allow it to read your files, and play
   ([installing it](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/README.md#download)).
 - **A pad or touch**: with a pad, DXController drives the game as on the other handhelds; with
   none, an on-screen pad -- a move stick, a drag to look, the buttons as a phone shooter lays
