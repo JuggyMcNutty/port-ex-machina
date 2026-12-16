@@ -50,7 +50,8 @@ The console runs this state's build; the Air X the one before ENG.75 (deusex-lau
 ## In progress
 
 - **ENG.76, a stall once a minute on a public server**, on the console, on one map: no cause
-  in the logs. Its hook and how to run it are in [bugs.md](bugs.md#eng-the-engine-its-input-and-its-config):
+  in the logs. Its hook and how to run it are in
+  [bugs.md](bugs.md#eng-the-engine-its-input-and-its-config):
   apply `build/scratch-keep/xbox360-hitch-hook.patch` to `DXEngine-xbox360`, build and deploy,
   `tools/netlog.py` running on the PC, play on DXMP_Smuggles2_revisited until it stalls; take
   the patch off before any commit (its lines are `TEMPORARY DEBUG TOOL`).
@@ -90,8 +91,9 @@ item below names its report.
   of memory, an exception off the engine's thread), the launcher's stop said on its window,
   the Mods page while a profile is made, `consolecap.sh` since its fixes, and the game played
   by hand.
-- **`main` against the original**, where the review's scripted runs did not reach: STAT CACHE's figures, the
-  lip sync's lead timed on the console, the SDL3 mix loop, which the console alone builds.
+- **`main` against the original**, where the review's scripted runs did not reach: STAT CACHE's
+  figures, the lip sync's lead timed on the console, the SDL3 mix loop, which the console alone
+  builds.
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
   playback and an HX travel, the map's collection now within its load (`E5`).
 - **On GitHub**: a pull request's run in DXEngine or the launcher into an `xbox360` branch.

@@ -64,9 +64,9 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at some 25
-frames a second, saves crossing to and from the PC, a new game from the menu within its memory
-by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
+for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at
+some 25 frames a second, saves crossing to and from the PC, a new game from the menu within its
+memory by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
 dedicated server; DXLauncher's title plays it there, handing the game to
 the engine's title and taking it back, its pages the console's: the Smart Pro's tailoring, the
 settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
@@ -213,7 +213,8 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   surfaces' grid tests and fills 4.6, the nodes' boxes 2.4, the planes' sides 1.9, the actors
   filed in its nodes 2.0, of which `VisibleActor::PassedOver`'s checks 0.76 for 1,030 actors a
   frame, 102 of them reaching their box's test -- a check kept a frame for each actor first, as
-  the occlusion proxies' candidates keep it; not the drawing overlapped with the next tick, shelved (the owner's, 2026-11-28): its
+  the occlusion proxies' candidates keep it; not the drawing overlapped with the next tick,
+  shelved (the owner's, 2026-11-28): its
   prototype on `experimental-performance` (DXEngine-xbox360 `678270d4`, `09100e77`,
   `--env=DXE_OVERLAP=1`, Liberty Island 31.9-32.7 ms where 38.3) races the tick, which a net
   game's replication makes a crash, takes the frame's `LastRenderTime` a tick late into the AI
