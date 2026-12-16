@@ -109,6 +109,12 @@ Besides:
 - **An Android device paired over Wi-Fi** (Developer options, Wireless debugging, `adb pair`
   once), for android's `deploy`, `run` and `profile`; its `deps`, build, stage and tests need
   no device ([the port](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/ports/android/README.md#build-and-run)).
+- **A Windows 11 virtual machine**, for what Wine does not show as Windows does (a program
+  Windows refuses to start, the Recycle Bin's settings, an elevated launcher beside another):
+  on the development machine alone, `~/vm/win11`, Microsoft's evaluation image under KVM (OVMF,
+  no TPM; no GPU, so the engine draws with the software device). Its `start.sh` starts it,
+  `win.sh` runs PowerShell in it over SSH and copies files in and out, and `Start-InSession`
+  (`dx.ps1`, in its `xfer` folder) starts a program on its desktop, which SSH's session has not.
 
 ## Commits
 
@@ -310,7 +316,12 @@ These apply everywhere:
   ([running it](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#running-it)).
 - **Never `pkill -f` or `pgrep -f <pattern>`** in a command whose own text contains the pattern:
   it matches the shell running it. Use `pidof`, `pgrep -x`, or bracket a letter
-  (`pgrep -f "[D]XEngine --no-launcher"`).
+  (`pgrep -f "[D]XEngine --no-launcher"`), and bracket it everywhere the command names it.
+- **The launcher's tests want a short `TMPDIR`.** They make the runtime folder each launcher
+  runs in (`XDG_RUNTIME_DIR`, `tests/test.h`) under it, and a socket's path holds 107 bytes
+  (`sun_path`): a `TMPDIR` of more than some 45 characters fails every hand-over
+  (`test_runtime`, `test_play`, `test_gamefiles`). Give such a shell
+  `TMPDIR=/run/user/$(id -u)/dxt`, the folder made first.
 - **Deus Ex's UnrealScript source is embedded in `System/DeusEx.u`**: search it before guessing
   what the game's script does
   ([working on the binaries](https://github.com/JuggyMcNutty/dx-reverse-info/blob/main/README.md#working-on-the-binaries)).
