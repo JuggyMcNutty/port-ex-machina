@@ -1,76 +1,17 @@
 # Handoff
 
-Where the work stands for the next session: what is committed and waits on the owner's
-go-ahead to push, what is in progress, and the Xbox 360 code review's open items. A plan: each
-item is deleted as it is done, and the file with the last ([docs](DEVELOPMENT.md#docs)). The
-rules it works under are [`../AGENTS.md`](../AGENTS.md)'s; the road ahead is
-[`ROADMAP.md`](ROADMAP.md).
-
-## Committed, not pushed (2026-12-16)
-
-Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
-([the rule](../AGENTS.md#rules)). Every port builds warning-free, engine and launcher, and
-passes its suite headless, none skipped (2026-12-16): `scripts/dx.sh test` for linux-x86_64
-74 of 74, linux-aarch64 74, windows-x86_64 73 and 63 under Wine, xbox360 64, trimui-smartpro
-63, android 64. `scripts/dx.sh check` fails only as it must before the push: each repository
-past its pin, and the docs' 7 links to the `android` branches GitHub has not yet. The Air X
-runs the debug build of deusex-launcher `android` `e2cd4ec` with DXEngine `android`
-`f2ea51b0`; the Xbox 360 was left mid-run (In progress).
-
-- **The workspace** (`main`): Android's CI and docs, the tests made headless and strict
-  (`dx.sh test` fails on a skip), the push rule, the roadmap, bugs.md's fixes and rulings,
-  DXController's fork in the docs, `check-docs.sh` taking links into the fork as they are;
-  bugs.md after the runs on the devices, a Windows 11 virtual machine and the desktops (WIN.39
-  and AUD.31 refuted, ENG.77 and LPORT.34 found), DEVELOPMENT.md's short `TMPDIR` for the
-  launcher's tests and the virtual machine, and RELEASE-NOTES.md's next release, the owner's
-  to approve.
-- **DXEngine** (`main`): WIN.57 (three keys' codes), WIN.45 (the X11 window's pointer held from
-  the start), NET.52 (a `TcpLink` opened again on a failed connect), HDTP's coronas and sprites
-  sized by `USize`, the owner's rulings in NATIVES.md (ENG.40, WIN.54, REN.92 by choice; a mod's
-  HD mips), the harness's mods (`DXCAP_SOURCE_INI`, `DXCAP_MOD_DLLS`, `DXCAP_PACKAGE_DIR`,
-  `ModStartConsole`, `tools/dxcap/mods.sh`), `intlkeys.py`, `scroll2d.py` and `NavMPConsole`;
-  ENG.74's engine half (a join DXController's `DeusEx.u` cannot make handed to the launcher,
-  `join-handback`); WIN.63 (the SDL3 window's relative mode asked again as the focus comes
-  back), WIN.64 (the engine's own Wayland window: a seat's capabilities by their bits, its
-  frames damaged as the surface takes them), REN.104 (a shot without the gamma thresholded by a
-  Bayer entry worked out, not read from a table the NDK's clang miscompiled) and input methods'
-  text in NATIVES.md and ENGINE.md (WIN.35). Merged into `android` (ea62b413) and `xbox360`
-  (977c5650).
-- **DXEngine** (`xbox360`): LPORT.29's start screen
-  (`DXEngine-xbox360/DXEngine/Xbox360/StartScreen.cpp`, 09f5127b), past its merge of `main`.
-- **dx-reverse-info** (`main`): `windrv-dll.md`'s keys with no `EInputKey` of their own.
-- **deusex-launcher**, every port branch (`linux-x86_64`'s, then cherry-picked): the tests
-  trusted, fast (510 s to some 30 for the UI scripts) and headless with a stand-in install;
-  LPORT.19 (64-bit times, `--install-desktop`'s failure in a box); Multiplayer's Connection row;
-  HX's co-op in `docs/LAUNCHER.md`; DXController from our fork's release `v1.6.1-pem.1`
-  (`cmake/deps.lock`, ENG.73: the multiplayer screens' navigation); ENG.74's launcher half (the
-  join handed back started again on its server without the mod), ENG.75 (the mod's layout on
-  the engine's pad for a multiplayer game where it is always on) and LPORT.29's joining page;
-  LUI.16 (the window across displays of two scales: `linux-x86_64`'s 9dcec3b, picked to
-  `linux-aarch64` and `windows-x86_64`). `xbox360`'s and `android`'s port READMEs have the join
-  in Verified. `android` adds the Touch rows on the Controller page, and its port's README the
-  multiplayer screens by the pad in Verified.
-- **deusex-launcher**, each branch's own: `windows-x86_64`'s LPORT.31 (the programs start on
-  Windows itself, linked at subsystem 6.0), LPORT.13 (an elevated launcher's refused hand-over
-  logged), LPORT.32 (what the Recycle Bin will not take asked first) and LUI.16's fit at the DPI
-  Windows gives the window (f6d29f2); `trimui-smartpro`'s LPORT.17 (spruceOS's shutdown ends
-  the game as quitting does); `xbox360`'s vulkan4xenon at upstream's 077b5e2a, the port's patch
-  to it gone.
-- **Android** (DXEngine `android`, deusex-launcher `android`, never pushed): the port whole,
-  LPORT.30 and LPORT.33 (its runs in `:game` one at a time, an end taken as it comes), its
-  version the APK's, DXEngine's `android` branch at `main` by its merge ea62b413, the owner's
-  release key in the workspace's secrets ([CI](DEVELOPMENT.md#ci)); at its push, its pins
-  (`scripts/engine.sh pin android`, `scripts/launcher.sh pin android`).
+Where the work stands for the next session: what is in progress, and the Xbox 360 code
+review's open items. A plan: each item is deleted as it is done, and the file with the last
+([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s;
+the road ahead is [`ROADMAP.md`](ROADMAP.md).
 
 ## In progress
 
-- **The Xbox 360 left mid-run** (X.19 inside DXLauncher's title): its `DXEngine.xex` a build
-  with LPORT.25's log hook, `DXLauncher.args` the LPORT.27 run's (a UI script that switches test
-  mods on and off), three test mods in `game:/Mods` and two test profiles. Before DXLauncher
-  starts there again, once xbdm answers after a restart by hand:
-  `build/scratch-keep/release-2026-12/xbox/runs/kit/restore-console.sh`, which puts the owner's
-  files back from the snapshot taken before the runs and deploys the clean build. Then
-  LPORT.27's second mod (its `-2`), and NET.49's and AUD.30's runs, by the kit's `README.txt`.
+- **The Xbox 360's runs due**: LPORT.27's second mod (its `-2`), then NET.49's and AUD.30's,
+  by `build/scratch-keep/release-2026-12/xbox/runs/kit/README.txt` (their hooks, relay and
+  timelines). X.19 can freeze the console mid-run, its clean-up never run: what a run changes is
+  saved first and put back after (the kit's `restore-console.sh`). The console runs the clean
+  build of the pins, the owner's files as they were before the runs.
 
 - **ENG.76, a stall once a minute on a public server**, on the console, on one map: no cause
   in the logs. Its hook and how to run it are in

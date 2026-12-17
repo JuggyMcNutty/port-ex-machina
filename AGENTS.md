@@ -75,15 +75,13 @@ game's own menu without it (ENG.74, ENG.75). DXCapture's scripted runs on the
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
 what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
-Android plays as one app (the launcher's and the engine's branches `android`, unpushed: their
-push and pins wait for the owner's go-ahead, his release key in the secrets): on a Mangmi Air X
+Android plays as one app (the launcher's and the engine's branches `android`): on a Mangmi Air X
 with its pad and a Pixel 6 Pro by touch, DXLauncher its first activity, the engine in a second
 process of the app, DXController always on, an on-screen pad where no pad is attached, Liberty
-Island on Vulkan at some 40 frames a second on the handheld; its CI builds, signs and checks the
-APK ([CI](docs/DEVELOPMENT.md#ci)). The road to 1.0 is
-[`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; the work done since
-the last push, every repository's, is committed and waits on the owner's go-ahead to push
-([`docs/HANDOFF.md`](docs/HANDOFF.md)).
+Island on Vulkan at some 40 frames a second on the handheld; its CI builds the APK, signs it
+with the owner's release key and checks it ([CI](docs/DEVELOPMENT.md#ci)). The road to 1.0 is
+[`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; what is in
+progress, [`docs/HANDOFF.md`](docs/HANDOFF.md).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
 pinned by `ENGINE-PIN.txt`, plays the game as the original does but for what
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md)

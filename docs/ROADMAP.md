@@ -34,8 +34,7 @@ the code ([the branches](PORTING.md#the-branches)).
   X.19, LUI.25; LPORT.27's run on the console; the "owner's play due" items (ENG.62, ENG.67,
   ENG.69, ENG.71, ENG.72, LUI.23, LUI.24); [`HANDOFF.md`](HANDOFF.md)'s items.
 - **The Smart Pro** brought to the Xbox 360's tailoring.
-- **Android**: its push and pins at the owner's go-ahead, its release key in the secrets;
-  LPORT.34; ENG.77 (DXController's fork, or a dead zone past the stick's rest).
+- **Android**: LPORT.34; ENG.77 (DXController's fork, or a dead zone past the stick's rest).
 
 ## 5. Last
 
