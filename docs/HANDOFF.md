@@ -8,15 +8,30 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
 ## Committed, not pushed (2026-12-17)
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
-([the rule](../AGENTS.md#rules)). READMEs alone: no code, nothing to build or test.
+([the rule](../AGENTS.md#rules)). READMEs and a README's screenshots alone: no code, nothing to
+build or test. DXEngine, `linux-x86_64` and `windows-x86_64` stand past their pins, which
+`scripts/dx.sh check` fails on until they are pinned.
 
-- **The workspace** (`main`), **DXEngine** (`main`) and **deusex-launcher** (`linux-x86_64`):
-  each README's status says the game is played through end to end by hand, one playthrough, on
-  linux-x86_64 (the owner's word, 2026-12-17), where it said not yet played through. DXEngine
-  and `linux-x86_64` stand past their pins, which `scripts/dx.sh check` fails on until they
-  are pinned. DXEngine's `android` branch carries `main`'s status line and takes the new one
-  with its next merge of `main`; every other port's README keeps its own, the game not played
-  through there.
+- **The playthrough** (the owner's word, 2026-12-17): the workspace's, DXEngine's and
+  `linux-x86_64`'s READMEs say the game is played through end to end by hand, one playthrough,
+  on linux-x86_64. Every other port's README keeps its own status, the game not played through
+  there.
+- **The docs brought to the project's state** (the owner's review, 2026-12-17):
+  - The workspace's README: linux-x86_64's status with no "under heavy development", Windows'
+    as it runs, on Windows and under Wine or Proton, the ports at feature parity for the most
+    part; the original launcher recreated out of its features and screenshots, Bob Page at
+    Area 51 in (`docs/screenshots/area-51.jpg`, its timeline
+    `build/scratch-keep/site-2026-12/area-51.txt`); bug reporting as where a bug goes and what
+    a report says.
+  - `windows-x86_64`'s README and its port's: what is run on Windows 11 in the virtual
+    machine, as the runs' commits record it, and what is untried there. Whether a PC with a
+    GPU has run it on Windows is the owner's to say: the port's README has the virtual
+    machine's runs alone.
+  - DXEngine's README: Android, word for word as its `android` branch's README has it, so
+    that branch's next merge of `main` changes nothing in its README but the status line.
+  - The launcher's `main`: the `xbox360` and `android` branches in its README's table.
+- **The site** (`port-ex-machina-site/`, beside the repositories and in none) follows the same
+  review; its README says what it shows and what the owner ruled out.
 
 ## In progress
 

@@ -159,7 +159,7 @@ written this way:
     ([timelines](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#timelines)),
     a launcher's `shot` in a `DXL_UI_SCRIPT` -- and taken again when what they show changes,
     with every copy: this repository's README shows copies of DXEngine's and the launcher's,
-    and a shot of its own.
+    and shots of its own.
 12. **No stage label** in a README ("alpha", "beta"): its status says what plays.
 
 Editing docs with string replacement fails silently when the pattern does not match: prefer full

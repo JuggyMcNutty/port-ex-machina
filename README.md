@@ -33,9 +33,6 @@ None of the game's files are included. Made with AI assistance.
   aarch64, Windows 10 (1903) or newer, Android 11 or newer (a handheld with a pad, or a phone by
   touch), the TrimUI Smart Pro and the Xbox 360 (an RGH or JTAG console), each port's launcher
   tailored to it ([the ports](#engine-ports)).
-- **The original launcher, recreated.** `DeusEx.exe`, its first-run wizard, safe mode and
-  recovery, recreated almost 1:1 for desktop Linux
-  ([the launcher's `main`](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md)).
 - **Behaviour, not code.** The original binaries are read for what they do, written down in our
   own words in [dx-reverse-info](https://github.com/JuggyMcNutty/dx-reverse-info), never copied
   as decompiled code.
@@ -49,22 +46,22 @@ None of the game's files are included. Made with AI assistance.
   <tr>
     <td width="50%"><img src="docs/screenshots/dxlauncher.png" width="100%"
         alt="DXLauncher's Home: the game's logo and buttons, the profile, its latest save"></td>
-    <td width="50%"><img src="docs/screenshots/recreation.png" width="100%"
-        alt="The recreated original launcher's wizard: its renderer page, Direct3D chosen"></td>
+    <td width="50%"><img src="docs/screenshots/tonnochi-road.jpg" width="100%"
+        alt="Hong Kong's Tonnochi Road at night under neon signs, the HUD on screen"></td>
   </tr>
   <tr>
     <td align="center">DXLauncher's Home, on Linux</td>
-    <td align="center">The original launcher, recreated</td>
+    <td align="center">Hong Kong's Tonnochi Road, the HUD on</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/tonnochi-road.jpg" width="100%"
-        alt="Hong Kong's Tonnochi Road at night under neon signs, the HUD on screen"></td>
     <td width="50%"><img src="docs/screenshots/conversation.jpg" width="100%"
         alt="A conversation in Paris: two men face each other, the choices below"></td>
+    <td width="50%"><img src="docs/screenshots/area-51.jpg" width="100%"
+        alt="Area 51: Bob Page in his chamber, seen from the side, his words beneath"></td>
   </tr>
   <tr>
-    <td align="center">Hong Kong's Tonnochi Road, the HUD on</td>
     <td align="center">A conversation and its choices</td>
+    <td align="center">Bob Page in his chamber at Area 51</td>
   </tr>
 </table>
 
@@ -78,14 +75,16 @@ and of the launcher in
 
 | Port | Platform | Status |
 |---|---|---|
-| [`linux-x86_64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/README.md) | desktop Linux | runs; under heavy development |
+| [`linux-x86_64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/README.md) | desktop Linux | runs; played through end to end |
 | [`linux-aarch64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-aarch64/README.md) | Linux on aarch64 | builds; untried on a device |
-| [`windows-x86_64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/README.md) | Windows 10 (1903) or newer | runs under Proton's wine; untried on Windows itself |
+| [`windows-x86_64`](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/README.md) | Windows 10 (1903) or newer | runs on Windows and under Wine or Proton |
 | [`trimui-smartpro`](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/README.md) | the TrimUI Smart Pro | runs on the device |
 | [`xbox360`](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/README.md) | the Xbox 360, an RGH or JTAG console | runs on the console, on Vulkan at 720p |
 | [`android`](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/README.md) | Android 11 or newer, arm64 | runs on a handheld with a pad and on a phone by touch, on Vulkan |
 
-linux-x86_64 is **the development platform**, where the project is developed and tested.
+linux-x86_64 is **the development platform**, where the project is developed and tested. The
+ports are at feature parity for the most part: the same engine and DXLauncher on each, but for
+what a port's README says its platform leaves out or adds.
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md) lists where
 the engine differs from the original, on every port. Each port is a branch of the launcher,
 its README saying what the port offers and how to install and build it; the Xbox 360's and
@@ -127,23 +126,28 @@ GitHub's CI builds them all from the exact engine and launcher commits this repo
 
 ## Reporting bugs
 
-Each repository takes the bugs in its own code, in its GitHub issues:
+A bug is reported in the GitHub issues of the repository whose code it is in. The game is what
+runs from Play until it ends; the rest is the launcher.
 
 | What goes wrong | Where to report it |
 |---|---|
-| the game: what it draws, plays or does, or a crash in it | [DXEngine's issues](https://github.com/JuggyMcNutty/DXEngine/issues) |
-| DXLauncher: finding the game, profiles, settings, saves, its screens; or the recreated original launcher | [deusex-launcher's issues](https://github.com/JuggyMcNutty/deusex-launcher/issues), naming the port |
-| building, the workspace's scripts, the CI | [this repository's issues](https://github.com/JuggyMcNutty/port-ex-machina/issues) |
-| what the original binaries are said to do | [dx-reverse-info's issues](https://github.com/JuggyMcNutty/dx-reverse-info/issues) |
+| In the game: a crash, or what it draws, plays or does | [DXEngine's issues](https://github.com/JuggyMcNutty/DXEngine/issues) |
+| In DXLauncher: finding the game, profiles, settings, saves, its screens | [deusex-launcher's issues](https://github.com/JuggyMcNutty/deusex-launcher/issues) |
+| In building the project: the workspace's scripts, the CI | [this repository's issues](https://github.com/JuggyMcNutty/port-ex-machina/issues) |
+| In the reverse engineering: what the original binaries are said to do | [dx-reverse-info's issues](https://github.com/JuggyMcNutty/dx-reverse-info/issues) |
 
-Say which port and release (the line under the game's main menu names the engine's commit), the
-GPU and the renderer, what you did and what happened, and attach the last run's log,
-`last-run.log`, which the launcher's log page opens: where it lives on
-[Linux](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#where-everything-lives),
-[Windows](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md#where-everything-lives),
-[the Smart Pro](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md#where-everything-lives),
-[the Xbox 360](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/docs/LAUNCHER.md#where-everything-lives) and
-[Android](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/docs/LAUNCHER.md#where-everything-lives).
+A report says:
+
+1. **The port and the release.** The line under the game's main menu names the engine's commit.
+2. **The GPU and the renderer.**
+3. **What you did and what happened.**
+4. **The last run's log**, `last-run.log`, attached: the launcher's log page opens it. Where it
+   lives on
+   [Linux](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#where-everything-lives),
+   [Windows](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md#where-everything-lives),
+   [the Smart Pro](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md#where-everything-lives),
+   [the Xbox 360](https://github.com/JuggyMcNutty/deusex-launcher/blob/xbox360/docs/LAUNCHER.md#where-everything-lives) and
+   [Android](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/docs/LAUNCHER.md#where-everything-lives).
 
 ## The repositories
 
@@ -155,9 +159,10 @@ Port Ex Machina is four repositories, each a folder of its own beside the others
   Unreal Engine 1, made to play Deus Ex as the original does and to run on our ports. Its branch
   `main` is pinned in `ENGINE-PIN.txt`, and so is the branch of a port whose engine has code of
   its own, the Xbox 360's `xbox360` and Android's `android`.
-- **[deusex-launcher](https://github.com/JuggyMcNutty/deusex-launcher)**, the launcher: `main`
-  recreates the original `DeusEx.exe` almost 1:1, and each port is a branch of its own, for its
-  platform or device, its commit pinned in `LAUNCHER-PIN.txt`.
+- **[deusex-launcher](https://github.com/JuggyMcNutty/deusex-launcher)**, the launcher:
+  DXLauncher, each port a branch of its own, for its platform or device, its commit pinned in
+  `LAUNCHER-PIN.txt`; `main` keeps the original `DeusEx.exe` recreated, which DXLauncher began
+  from.
 - **[dx-reverse-info](https://github.com/JuggyMcNutty/dx-reverse-info)**, the reverse
   engineering: what the original binaries do -- `DeusEx.exe` and the game's DLLs -- in our own
   words, and the IDA scripts that read them. It is not pinned.
