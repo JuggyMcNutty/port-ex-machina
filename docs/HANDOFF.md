@@ -5,6 +5,19 @@ review's open items. A plan: each item is deleted as it is done, and the file wi
 ([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s;
 the road ahead is [`ROADMAP.md`](ROADMAP.md).
 
+## Committed, not pushed (2026-12-17)
+
+Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
+([the rule](../AGENTS.md#rules)). READMEs alone: no code, nothing to build or test.
+
+- **The workspace** (`main`), **DXEngine** (`main`) and **deusex-launcher** (`linux-x86_64`):
+  each README's status says the game is played through end to end by hand, one playthrough, on
+  linux-x86_64 (the owner's word, 2026-12-17), where it said not yet played through. DXEngine
+  and `linux-x86_64` stand past their pins, which `scripts/dx.sh check` fails on until they
+  are pinned. DXEngine's `android` branch carries `main`'s status line and takes the new one
+  with its next merge of `main`; every other port's README keeps its own, the game not played
+  through there.
+
 ## In progress
 
 - **The Xbox 360's runs due**: LPORT.27's second mod (its `-2`), then NET.49's and AUD.30's,

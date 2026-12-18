@@ -11,9 +11,8 @@ launcher made for it, on Linux, Windows, Android, the TrimUI Smart Pro and the X
        alt="Hong Kong's Lucky Money club: neon calligraphy, a glass pillar, the patrons">
 </p>
 
-**The game is playable on DXEngine.** The opening missions are played by hand, every map loads
-and an ending plays to the credits; the game is not yet played through end to end.
-[Report a bug](#reporting-bugs).
+**The game is playable on DXEngine.** It is played through end to end by hand, one playthrough,
+and every map loads. [Report a bug](#reporting-bugs).
 
 **You need your own copy of Deus Ex, version 1112fm**, GOG's or Steam's
 ([which copies play](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#an-install)).
