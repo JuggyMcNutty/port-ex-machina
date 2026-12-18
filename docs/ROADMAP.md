@@ -14,6 +14,8 @@ the code ([the branches](PORTING.md#the-branches)).
 
 - **The "run due" item** a desktop run proves: REN.79 (a machine with two GPUs).
 - **CI's runner**: X.25, Windows' tests under Wine that hang there now and then.
+- **CI's scripts**, with the next push of code: X.26, the launcher's repository by the name
+  GitHub gives it, `dxlauncher`; X.27, DXEngine's pull requests into `android`.
 
 ## 2. Mods
 
@@ -35,7 +37,8 @@ the code ([the branches](PORTING.md#the-branches)).
   X.19, LUI.25; LPORT.27's run on the console; the "owner's play due" items (ENG.62, ENG.67,
   ENG.69, ENG.71, ENG.72, LUI.23, LUI.24); [`HANDOFF.md`](HANDOFF.md)'s items.
 - **The Smart Pro** brought to the Xbox 360's tailoring.
-- **Android**: LPORT.34; ENG.77 (DXController's fork, or a dead zone past the stick's rest).
+- **Android**: LPORT.34; LPORT.35 (linux-aarch64's port left on the branch); ENG.77
+  (DXController's fork, or a dead zone past the stick's rest).
 
 ## 5. Last
 

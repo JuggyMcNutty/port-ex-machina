@@ -8,14 +8,18 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
 ## Committed, not pushed (2026-12-17)
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
-([the rule](../AGENTS.md#rules)). READMEs and a README's screenshots alone: no code, nothing to
-build or test. DXEngine, `linux-x86_64` and `windows-x86_64` stand past their pins, which
-`scripts/dx.sh check` fails on until they are pinned.
+([the rule](../AGENTS.md#rules)). Docs, a README's screenshots, `LAUNCHER-PIN.txt`'s address and
+`scripts/check-docs.sh` alone: no code, nothing to build or test, and the pins' push builds and
+publishes nothing ([what builds nothing](DEVELOPMENT.md#ci)). Every pinned checkout but
+`linux-aarch64` stands past its pin, which `scripts/dx.sh check` fails on until they are pinned.
 
 - **The playthrough** (the owner's word, 2026-12-17): the workspace's, DXEngine's and
   `linux-x86_64`'s READMEs say the game is played through end to end by hand, one playthrough,
-  on linux-x86_64. Every other port's README keeps its own status, the game not played through
-  there.
+  on linux-x86_64. No port's README says the game is not played through there, one engine
+  playing on every port (the owner's, 2026-12-17): the words are out of `windows-x86_64`'s,
+  `trimui-smartpro`'s, `xbox360`'s and `android`'s READMEs and of the engine's `xbox360`
+  branch's. What a port's own runs show stays, in its README's Verified, and bugs.md's items
+  keep their states, "the owner's play due" among them.
 - **The docs brought to the project's state** (the owner's review, 2026-12-17):
   - The workspace's README: linux-x86_64's status with no "under heavy development", Windows'
     as it runs, on Windows and under Wine or Proton, the ports at feature parity for the most
@@ -27,11 +31,40 @@ build or test. DXEngine, `linux-x86_64` and `windows-x86_64` stand past their pi
     machine, as the runs' commits record it, and what is untried there. Whether a PC with a
     GPU has run it on Windows is the owner's to say: the port's README has the virtual
     machine's runs alone.
-  - DXEngine's README: Android, word for word as its `android` branch's README has it, so
-    that branch's next merge of `main` changes nothing in its README but the status line.
+  - DXEngine's README: Android, word for word as its `android` branch's README has it.
   - The launcher's `main`: the `xbox360` and `android` branches in its README's table.
+  - `PORTING.md`: the `xbox360` and `android` branches' `LAUNCHER.md`, Android's engine
+    branch, and the port files the two brought.
+- **The launcher's repository by its name on GitHub, dxlauncher** (the owner's, 2026-12-17):
+  every doc's links to it, in the four repositories and their branches, and
+  `LAUNCHER-PIN.txt`'s address; `scripts/check-docs.sh` takes either name. The folder here and
+  the program stay `deusex-launcher`. CI's scripts keep the old name, which GitHub redirects,
+  until the next push of code (bugs.md X.26); `RELEASE-NOTES.md` keeps its one link by it, a
+  change to that file publishing its text again.
+- **`linux-x86_64` the launcher's default branch** (the owner's, 2026-12-17): the workspace's
+  README, `DEVELOPMENT.md`, `PORTING.md` and the launcher's `linux-x86_64` and `main` READMEs
+  say so, `main`'s opening as the recreation's own page. GitHub's setting is switched with
+  the push, not before it: `gh api -X PATCH repos/JuggyMcNutty/dxlauncher -f
+  default_branch=linux-x86_64`. The repositories' descriptions and topics on GitHub lack
+  Android, and the launcher's leads with the recreation: new ones are the owner's to approve.
+  The clone here, `deusex-launcher/main`, keeps `main` checked out, and its remote the old
+  address, which redirects.
+- **The engine's port branches**: `main` merged into `xbox360` and `android`, docs alone.
+  `android`'s README is `main`'s; `xbox360`'s is its own, the branch's side kept wherever
+  `main`'s README changes meet it (`git merge -X ours main`, after
+  `git merge-tree --write-tree -X ours xbox360 main` shows the merge changes nothing else).
+- **The audit's findings** (2026-12-17), found and not fixed: bugs.md X.26, X.27 and LPORT.35,
+  each in `ROADMAP.md`.
+- **`AGENTS.md`** is not yet brought to this state: its write waits on the owner's approval.
+  The text is `build/scratch-keep/site-2026-12/AGENTS.md.new`, what it changes
+  `AGENTS.md.diff` beside it: the `android` branches among its rules, `linux-x86_64` the
+  launcher's default, the repository's name, the playthrough in its status, and the owner's
+  rulings on what the READMEs and the site say.
 - **The site** (`port-ex-machina-site/`, beside the repositories and in none) follows the same
-  review; its README says what it shows and what the owner ruled out.
+  review; its README says what it shows and what the owner ruled out. The owner hosts it
+  himself, its address due: of its tools, `package.sh` packs the upload
+  (`build/site/port-ex-machina-site.zip`), and `set-address.sh` gives the page its address
+  when it has one.
 
 ## In progress
 
@@ -59,7 +92,7 @@ build or test. DXEngine, `linux-x86_64` and `windows-x86_64` stand past their pi
   `padpress.sh` presses the Air X's own pad over adb (`sendevent`). Its addition is offered
   upstream as [dsgls/DXController#9](https://github.com/dsgls/DXController/pull/9) (branch
   `multiplayer-screens-nav`, on dsgls's `master`, the same scripts), not run on the original
-  `DeusEx.exe`, there being no Windows here: should dsgls take it and release, the launchers'
+  `DeusEx.exe`: should dsgls take it and release, the launchers'
   `cmake/deps.lock` can go back to his release. On the Air X from this session: the app's
   DXController.u (its files folder's app-data/dxcontroller) the fork's (v1.6.1's kept as
   `.v161`; the next APK install copies the same file), and the default profile's `DeusEx.ini`

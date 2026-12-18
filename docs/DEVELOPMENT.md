@@ -8,7 +8,7 @@ temporary debug hooks, its gotchas -- is DXEngine's
 ## The development platform: linux-x86_64
 
 Development happens on
-[linux-x86_64](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/ports/linux-x86_64/README.md).
+[linux-x86_64](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/ports/linux-x86_64/README.md).
 A change is clean when it builds and tests there *and* builds warning-free for each cross port
 that ships: the Smart Pro and linux-aarch64 build with the same GCC 13.2, but code linux-x86_64
 does not (the engine's SDL2 backend and the software device's NEON lanes, each port's own
@@ -37,15 +37,16 @@ pins it), and a port's engine branch at its own, its worktree `DXEngine-<branch>
 clone ([an engine branch](PORTING.md#an-engine-branch)); each port of the launcher at its own
 (`LAUNCHER-PIN.txt`; `scripts/launcher.sh`), the RE not at all.
 
-`deusex-launcher/main` is the clone; each port is a worktree of it, on the branch of its name,
-with `deps/` and `gamefiles/` linked in. The worktrees link to the clone by relative paths (git
-2.48 or later), so the parent folder can move; a worktree with absolute links breaks when it
-does (`git -C deusex-launcher/main worktree repair --relative-paths` mends it). A port's
-launcher builds inside its worktree (`deusex-launcher/<port>/build/`); the engine and the staged
-app go to `build/<port>/`. A change to the launcher or the engine is committed in its
-repository, pushed, then pinned here (`launcher.sh pin <port>`, `engine.sh pin`), and the pin
-committed with whatever depends on it -- each push and each pin only at the owner's go-ahead for
-it, never an agent's own decision ([the rule](../AGENTS.md#rules)).
+`deusex-launcher/main` is the clone of the launcher's repository, dxlauncher on GitHub; each
+port is a worktree of it, on the branch of its name, with `deps/` and `gamefiles/` linked in.
+The worktrees link to the clone by relative paths (git 2.48 or later), so the parent folder can
+move; a worktree with absolute links breaks when it does
+(`git -C deusex-launcher/main worktree repair --relative-paths` mends it). A port's launcher
+builds inside its worktree (`deusex-launcher/<port>/build/`); the engine and the staged app go
+to `build/<port>/`. A change to the launcher or the engine is committed in its repository,
+pushed, then pinned here (`launcher.sh pin <port>`, `engine.sh pin`), and the pin committed with
+whatever depends on it -- each push and each pin only at the owner's go-ahead for it, never an
+agent's own decision ([the rule](../AGENTS.md#rules)).
 
 Beside the repositories, in no repository ([the layout](../README.md#layout)): `gamefiles/`
 holds the IDA databases beside the game's binaries (`System/*.i64`), never committed, a fresh
@@ -64,9 +65,10 @@ The launcher's `main` -- the original `DeusEx.exe` recreated, not a port -- is b
 checked and run by `scripts/recreation.sh` (its header has the commands) into the game's
 `System/`, with the engine linux-x86_64 builds; while it is there the original does not start
 under Wine or Proton
-([installing](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md#installing)).
+([installing](https://github.com/JuggyMcNutty/dxlauncher/blob/main/README.md#installing)).
 `main` is not pinned: it is the clone, and no port branch takes it by merging
-([the branches](PORTING.md#the-branches)).
+([the branches](PORTING.md#the-branches)). The repository's default branch is `linux-x86_64`;
+`launcher.sh fetch` clones `main` by its name.
 
 ## Dependencies
 
@@ -108,7 +110,7 @@ Besides:
   its `deps`, build, stage and tests need no console.
 - **An Android device paired over Wi-Fi** (Developer options, Wireless debugging, `adb pair`
   once), for android's `deploy`, `run` and `profile`; its `deps`, build, stage and tests need
-  no device ([the port](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/ports/android/README.md#build-and-run)).
+  no device ([the port](https://github.com/JuggyMcNutty/dxlauncher/blob/android/ports/android/README.md#build-and-run)).
 - **A Windows 11 virtual machine**, for what Wine does not show as Windows does (a program
   Windows refuses to start, the Recycle Bin's settings, an elevated launcher beside another):
   on the development machine alone, `~/vm/win11`, Microsoft's evaluation image under KVM (OVMF,
@@ -176,7 +178,9 @@ loudly instead of leaving stale instructions:
   heading (`#anchor`) must find one; and every link into another of the repositories must name
   a branch the workspace has (the launcher's `main` and the ports `LAUNCHER-PIN.txt` pins,
   `main` elsewhere, and in DXEngine the engine branches `ENGINE-PIN.txt` pins) and resolve in
-  that repository's checkout here, a commit link to one the checkout has. An engine branch's
+  that repository's checkout here, a commit link to one the checkout has; the launcher's
+  repository is named as GitHub names it, dxlauncher, or by its folder's name here, which
+  GitHub redirects. An engine branch's
   docs resolve against its own worktree first; a folder `DXEngine-<name>` that is no worktree
   of the engine clone is passed over. A checkout git cannot read fails rather than going
   unchecked, and so does a missing `AGENTS.md`.
@@ -228,7 +232,7 @@ here, so a run can be repeated on this machine:
   (`scripts/ci.sh package`). Windows' tests run under the Proton build this machine's Steam
   has, pinned in `scripts/ci.sh`, on an Xvfb display; the Smart Pro's libraries come from
   TrimUI's SDK
-  ([the toolchains](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)).
+  ([the toolchains](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)).
   The Xbox 360's job installs what xsdk's toolchain build needs and builds the toolchain from
   source on its first run, its limits longer for it (90 minutes for `deps`, 150 for the job);
   later runs restore the toolchain from the runner's cache, keyed on the port's `port.sh` and
@@ -265,7 +269,7 @@ run builds what they would have.
 written for each release and pushed with its pins (where it has not changed since the last
 release, a line that the builds are the latest's stands in), then a table of the downloads and
 their install steps, then a link to the comparison of each engine and launcher pin that moved.
-DXEngine's and deusex-launcher's name the commits built and list what changed since the release
+DXEngine's and dxlauncher's name the commits built and list what changed since the release
 before them, commit by commit.
 
 | Repository | Tagged | Holds, for each port | When |
@@ -273,18 +277,18 @@ before them, commit by commit.
 | this one | `<date>-<sha8>`, its commit | `DX-<port>` of each port: the app, launcher and engine together | every run of the pins that builds |
 | DXEngine | `<date>-<sha8>`, the engine's commit; a rebuild of one commit the same day `<date>-<sha8>.2` and on | `DXEngine-<port>`: the engine alone, its notices with it, of each port that builds `main` | when its code changed since its last, or its build did since this repository's last: a port branch's `engine.cmake`, toolchain, `port.sh` or `cmake/deps.lock` (SDL3's version), the workspace's build scripts or `ports.yml` |
 | DXEngine, one per port whose engine is a branch of its own | `<port>-<date>-<sha8>`, the branch's commit | `DXEngine-<port>`: that port's engine alone | when the branch's code changed since its last, or its build did |
-| deusex-launcher, one per port | `<port>-<date>-<sha8>`, the branch's commit | `DXLauncher-<port>`: the launcher alone | when that branch's code changed since its last |
+| dxlauncher, one per port | `<port>-<date>-<sha8>`, the branch's commit | `DXLauncher-<port>`: the launcher alone | when that branch's code changed since its last |
 
 Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port,
 the Smart Pro and the Xbox 360 (the Smart Pro's and the console's app folder `DeusEx`, as
 spruceOS takes it and as the console's `Apps\DeusEx` is; the console's engine-alone zip with
 the `DXEngine.args` its title takes its words from); Android's is one APK, `DX-android.apk`,
-the launcher and the engine in it, no file of either alone, and no DXEngine or deusex-launcher
-release of its own; `scripts/ci.sh
-package` makes all three from the staged app (Android's one), and they are each run's artifact too, kept two
-days (the releases keep the files), a pull request's among them.
+the launcher and the engine in it, no file of either alone, and no DXEngine or dxlauncher
+release of its own; `scripts/ci.sh package` makes all three from the staged app (Android's
+one), and they are each run's artifact too, kept two days (the releases keep the files), a
+pull request's among them.
 
-**`RELEASES_TOKEN`** makes DXEngine's and deusex-launcher's releases from this repository's runs,
+**`RELEASES_TOKEN`** makes DXEngine's and dxlauncher's releases from this repository's runs,
 which GitHub's own token cannot: a fine-grained token of the owner's with Contents read and
 write on both, a secret of this repository alone, which its runs also read the others with.
 Without it a run publishes this repository's release alone, with a warning; when it expires (in
@@ -306,7 +310,7 @@ These apply everywhere:
   Godot's Buildroot SDKs (`dx_fetch_buildroot`); Bootlin's (`dx_fetch_bootlin`) for a device
   older than that. A device's own libraries may need more than the ceiling, which GNU ld
   rejects: the link then ignores what shared libraries leave undefined, as
-  [the Smart Pro's](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)
+  [the Smart Pro's](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)
   does.
 - **Started without `--ini`, as an engine run by hand is, DXEngine
   reads `DXE-DeusEx.ini`/`DXE-User.ini` in the game's `System` once it has first written them**

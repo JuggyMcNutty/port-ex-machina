@@ -7,7 +7,7 @@
 #
 # The checkouts are the ones beside this repository
 # (docs/DEVELOPMENT.md#the-repositories). The docs checked: this
-# repository's; dx-reverse-info's; each branch of deusex-launcher checked out
+# repository's; dx-reverse-info's; each branch of the launcher checked out
 # in deusex-launcher/<branch>/; and DXEngine's own (its README and docs/,
 # not its libraries' or the third-party code's), on main in DXEngine/ and on
 # each port's branch checked out in DXEngine-<branch>/.
@@ -27,15 +27,18 @@
 # A link to https://github.com/JuggyMcNutty/<repository>/(blob|tree)/<branch>/<path>
 # must name a branch the workspace has -- main of port-ex-machina,
 # dx-reverse-info and DXEngine, the engine branches ENGINE-PIN.txt pins,
-# deusex-launcher's main and the ports LAUNCHER-PIN.txt pins -- and a path
+# the launcher's main and the ports LAUNCHER-PIN.txt pins -- and a path
 # that exists in that repository's checkout here: port-ex-machina at main is
 # this one, dx-reverse-info and DXEngine at main are their clones, DXEngine at
-# a port's branch is DXEngine-<branch>/, and deusex-launcher at <branch> is
-# deusex-launcher/<branch>/. A link to a commit of one of the four must name
-# one its checkout has (deusex-launcher's share one repository); one to a
-# repository itself, to its issues, to its releases or to a file of its
-# latest release, is taken as is, as is any link into another repository of
-# the owner's (the DXController fork), which has no checkout here.
+# a port's branch is DXEngine-<branch>/, and the launcher at <branch> is
+# deusex-launcher/<branch>/. The launcher's repository is dxlauncher on
+# GitHub, its folder here deusex-launcher/: a link names it dxlauncher, or
+# deusex-launcher, which GitHub redirects to it. A link to a commit of one of
+# the four must name one its checkout has (the launcher's share one
+# repository); one to a repository itself, to its issues, to its releases or
+# to a file of its latest release, is taken as is, as is any link into another
+# repository of the owner's (the DXController fork), which has no checkout
+# here.
 #
 # A link with an #anchor to a markdown file (or to a heading of the doc itself)
 # must name one of that file's headings, as GitHub makes their ids: lower case,
@@ -195,6 +198,9 @@ check_url() {
     [[ "$path" == "$OWNER_URL"/* ]] || return 3
     local rest="${path#"$OWNER_URL"/}" repo kind ref sub dir
     repo="${rest%%/*}"
+    # The launcher's repository by its name on GitHub: its checkouts here are
+    # deusex-launcher's
+    [ "$repo" != dxlauncher ] || repo=deusex-launcher
     # Another repository of the owner's than the four (the DXController
     # fork): no checkout of it here, its links taken as is
     case "$repo" in

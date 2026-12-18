@@ -1,7 +1,7 @@
 # The launcher this workspace builds: scripts/launcher.sh fetch checks each
 # port's branch out at its commit, check verifies them, pin (after pushing a
 # port branch) moves one. docs/PORTING.md.
-repo    https://github.com/JuggyMcNutty/deusex-launcher.git
+repo    https://github.com/JuggyMcNutty/dxlauncher.git
 port    linux-x86_64     61ced6dfd786af90c4909cc8e171c8793e044fc2
 port    trimui-smartpro  08a70f88db0c8bae9cb1d971a2f70f2e2e26a42e
 port    linux-aarch64    b76152c81da524cae7231151a1d281ac270304b5
