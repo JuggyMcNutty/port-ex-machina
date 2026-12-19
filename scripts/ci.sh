@@ -11,6 +11,7 @@
 #   scripts/ci.sh failed <log>               the tests that failed, as GitHub annotations
 #   scripts/ci.sh package <port>             a staged port as the releases' files: DX-, DXEngine-, DXLauncher-<port>
 #                                            (Android's DX-android.apk alone, the app one APK)
+#                                            (PortMaster's DX-portmaster.zip alone, as PortMaster installs it)
 #                                            (this repository's release takes DX-<port> alone)
 #   scripts/ci.sh publish <dir>              the releases, of the files in <dir> (DX_CI_DRY=1: say what, publish nothing)
 #
@@ -274,6 +275,20 @@ cmd_package() {
         apk_check "$b/app/DeusEx.apk"
         cp "$b/app/DeusEx.apk" "$b/DX-android.apk"
         printf '%s\n' "$b/DX-android.apk"
+        return 0
+    fi
+    # PortMaster's package: one zip as PortMaster's own are, Deus Ex.sh and
+    # deusex/ at its top, laid out and checked by the port (port.sh's
+    # port_package); no engine or launcher alone. Its shell keeps port.sh's
+    # names out of this one; its status is not tested, so that set -e holds
+    # in it as here (under || it would not) and a failed step ends the run.
+    if [ "$p" = portmaster ]; then
+        (
+            SRC="$DX_LAUNCHER/$p" PORT_DIR="$DX_LAUNCHER/$p/ports/$p" BUILD="$b" APP="$b/app"
+            # shellcheck source=/dev/null
+            . "$PORT_DIR/port.sh"
+            port_package
+        )
         return 0
     fi
     # shellcheck source=/dev/null
