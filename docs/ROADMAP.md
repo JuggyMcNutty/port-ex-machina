@@ -39,6 +39,10 @@ the code ([the branches](PORTING.md#the-branches)).
 - **The Smart Pro** brought to the Xbox 360's tailoring.
 - **Android**: LPORT.34; LPORT.35 (linux-aarch64's port left on the branch); ENG.77
   (DXController's fork, or a dead zone past the stick's rest).
+- **PortMaster** (the launcher's `portmaster`, [`HANDOFF.md`](HANDOFF.md)): the package on the
+  owner's other handhelds, then CI and its release; LPORT.36 (Select+Start), LPORT.37
+  (spruceOS's shutdown), LPORT.38 (the spruceOS app's game folder is the port's), LPORT.39
+  (the launcher's log names the window's first size).
 
 ## 5. Last
 
