@@ -69,6 +69,10 @@ ALLOW=(
     '^(Window|Launch|Core|Engine|DeusEx|DeusExText|Extension|ConSys|WinDrv)/Inc/' # SDK headers inside reference/ReleaseSDK1112f/Headers/DxHeaders.zip
     '^spruce/'                        # spruceOS on the device (/mnt/SDCARD/spruce/...)
     '^Roms/'                          # spruceOS's games folders on the device's card (/mnt/SDCARD/Roms/...)
+    '^(App|Saves)/'                   # spruceOS's apps and saves on the device's card (/mnt/SDCARD/App/..., /mnt/SDCARD/Saves/...)
+    '^ports/deusex(/|$)'              # the PortMaster package's folder in a device's ports folder
+    '^deusex/'                        # the PortMaster package's folder, in DX-portmaster.zip or on a device
+    '^(\./)?deusex\.aarch64$'         # the PortMaster package's launcher: deusex-launcher, renamed by its port.sh
     '^~/'                             # a player's home: the launchers' files in it
     '^\$(XDG_[A-Z_]+|DXL_HOME|HOME)/'  # the XDG folders and the homes the desktop launcher's files go in
 )
