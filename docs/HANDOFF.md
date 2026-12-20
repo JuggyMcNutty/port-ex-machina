@@ -8,11 +8,25 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
 ## Committed, not pushed (2026-12-17)
 
 Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
-([the rule](../AGENTS.md#rules)). Docs, a README's screenshots, `LAUNCHER-PIN.txt`'s address and
-`scripts/check-docs.sh` alone: no code, nothing to build or test, and the pins' push builds and
-publishes nothing ([what builds nothing](DEVELOPMENT.md#ci)). Every pinned checkout but
-`linux-aarch64` stands past its pin, which `scripts/dx.sh check` fails on until they are pinned.
+([the rule](../AGENTS.md#rules)). Besides docs, a README's screenshots, `LAUNCHER-PIN.txt`'s
+address and `scripts/check-docs.sh`, there is code: the launcher's build under CMake 4.5 on
+every branch, its new `portmaster` branch and `scripts/ci.sh package`, so a push of pins that
+moves a launcher branch builds and publishes ([what builds](DEVELOPMENT.md#ci)). Every pinned
+checkout stands past its pin, which `scripts/dx.sh check` fails on until they are pinned.
 
+- **The vendored SDL3 under CMake 4.5** (2026-12-18): the launcher's `linux-x86_64` `59a02f0`
+  builds SDL3 in a folder apart from its source, CMake 4.5 having stopped SDL's configure
+  beside it; its tests pass, 74 of 74. Picked onto `portmaster` (`8bca682`), `linux-aarch64`
+  (`1a57a60`), `trimui-smartpro` (`047fb46`) and `windows-x86_64` (`52381e7`), and made by
+  hand on `xbox360` (`474b2e9`) and `android` (`2156ecd`), where it changes only their host
+  builds; each builds with no warnings and passes its tests (74, 63, 63 under Wine, 64 and 64).
+  Due: `xbox360` and `android` run on the console and the Air X (the owner's, 2026-12-19).
+- **The PortMaster package** (the owner's plan, 2026-12-18): the launcher's new branch
+  `portmaster` (worktree `deusex-launcher/portmaster`), begun from `trimui-smartpro`'s unpushed
+  `17b5cef`, `8bca682` to `63c2a97`; the workspace's `scripts/ci.sh package portmaster`
+  (`19dad98`), bugs.md's LPORT.36 to LPORT.39, LUI.26 and WIN.65, `ROADMAP.md`, and
+  `check-docs.sh`'s paths on a device. Not in `LAUNCHER-PIN.txt` or CI's matrix: that is the
+  release's step, at the owner's go-ahead.
 - **The playthrough** (the owner's word, 2026-12-17): the workspace's, DXEngine's and
   `linux-x86_64`'s READMEs say the game is played through end to end by hand, one playthrough,
   on linux-x86_64. No port's README says the game is not played through there, one engine
@@ -67,6 +81,15 @@ publishes nothing ([what builds nothing](DEVELOPMENT.md#ci)). Every pinned check
   when it has one.
 
 ## In progress
+
+- **The PortMaster package**: the Smart Pro plays it under spruceOS's PortMaster, the R36H
+  under dArkOS4Clone's, the Brick starts and draws it (the devices' table in the `portmaster`
+  branch's port README). The R36H (192.168.1.187, its stock login; 640x480, a Mali-G31 by
+  KMSDRM): the launcher draws by SDL3's KMSDRM, and a new profile begins on OpenGL ES at
+  640x480 (`63c2a97`), the engine's Vulkan making no surface there; its first profile is kept
+  aside on the device, `/roms/ports/deusex/conf.before-m26`. Next: ROCKNIX's Wayland, which
+  has no handheld here for now; the package's 640x480 screenshot; then CI and the release, and
+  `trimui-smartpro` retired, each when the owner says.
 
 - **The Xbox 360's runs due**: LPORT.27's second mod (its `-2`), then NET.49's and AUD.30's,
   by `build/scratch-keep/release-2026-12/xbox/runs/kit/README.txt` (their hooks, relay and
