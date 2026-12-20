@@ -21,18 +21,14 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   `197a2e77` (main's doc lines), then `main` merged into each, `cfc8ef95` and `ad57093d`;
   dx-reverse-info `054269c`;
   dxlauncher `portmaster` `82d9c12` (the layout for one stick or none), `5763c6d` (every map
-  under each preset, the package's licences and README, device-sh.sh, zip-check.sh) and
-  `0a3f6fd` (LPORT.40 among its known defects), and each
+  under each preset, the package's licences and README, device-sh.sh, zip-check.sh),
+  `0a3f6fd` (LPORT.40 among its known defects) and `c0abb53` (the Brick's every map under each
+  preset, the defaults kept), and each
   branch's README for its players (`main` `8b666d8`, `linux-x86_64` `1762dea`, `linux-aarch64`
   `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d`, `android` `a98d3b6`); this
   repository's
   retirement of the Smart Pro's build, the release-notes guard (`scripts/ci.sh notes`) and
   `RELEASE-NOTES.md`.
-
-- **The Brick's every map under each preset** (`scripts/dx.sh profile portmaster maps`, started
-  2026-12-20 12:04, some 3.7 hours): when its report is in, the best preset chosen for a
-  device like it, and the Brick given the normal build again (it has the profiling hooks'):
-  `DEVICE=192.168.1.114 scripts/dx.sh deploy portmaster`.
 
 - **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
   `xbox360` and `android` apps run there, the fix having changed their host builds alone.

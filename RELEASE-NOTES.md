@@ -25,7 +25,8 @@
   hold faster; with L2 held, the buttons crouch, toggle the scope and the laser sight, lean and
   quick save
   ([the controls](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/ports/portmaster/package/README.md#controls)).
-  On the Brick the game is started and drawn so far, not yet played by hand.
+  On the Brick every map of the game draws at 30 frames a second or more at its start with the
+  package's settings; it is not yet played by hand.
 - **The weapon and augmentation wheels by the d-pad** there: hold L1 or R1, pick a slot with the
   d-pad, let go.
 - **The launcher's Controller page** shows each button's role there, and its role with L2 held.
