@@ -25,7 +25,7 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   `0a3f6fd` (LPORT.40 among its known defects) and `c0abb53` (the Brick's every map under each
   preset, the defaults kept), and each
   branch's README for its players (`main` `8b666d8`, `linux-x86_64` `1762dea`, `linux-aarch64`
-  `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d`, `android` `a98d3b6`); this
+  `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d` and `13d440a`, `android` `a98d3b6`); this
   repository's
   retirement of the Smart Pro's build, the release-notes guard (`scripts/ci.sh notes`) and
   `RELEASE-NOTES.md`.

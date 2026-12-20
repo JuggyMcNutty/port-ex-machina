@@ -42,7 +42,7 @@ branch's LAUNCHER.md (main's README) lists its open defects by their IDs under K
 | [LAPP](#lapp-the-desktop-launchers-app-processes-and-posix-platform) | the desktop launcher's app, processes and POSIX platform | 0 |
 | [LCORE](#lcore-the-launchers-core-ini-config-keys-profiles) | the launchers' core (ini, config, keys, profiles) | 0 |
 | [LUI](#lui-the-launchers-screens-and-ui-kit) | the launchers' screens and UI kit | 4 |
-| [LPORT](#lport-the-launchers-ports-win32-the-smart-pro-the-sysroots) | the launchers' ports (Win32, the Smart Pro, the sysroots) | 7 |
+| [LPORT](#lport-the-launchers-ports-win32-portmasters-package-android-the-xbox-360-the-sysroots) | the launchers' ports (Win32, PortMaster's package, Android, the Xbox 360, the sysroots) | 8 |
 | [X](#x-the-harness-the-scripts-and-ci) | the harness, the scripts and CI | 4 |
 | [HX](#hx-hxs-game-on-dxengine) | HX's game on DXEngine: what `HX.dll` does that DXEngine does not yet | 0 |
 
