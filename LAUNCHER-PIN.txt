@@ -2,9 +2,10 @@
 # port's branch out at its commit, check verifies them, pin (after pushing a
 # port branch) moves one. docs/PORTING.md.
 repo    https://github.com/JuggyMcNutty/dxlauncher.git
-port    linux-x86_64     61ced6dfd786af90c4909cc8e171c8793e044fc2
-port    trimui-smartpro  08a70f88db0c8bae9cb1d971a2f70f2e2e26a42e
-port    linux-aarch64    b76152c81da524cae7231151a1d281ac270304b5
-port    windows-x86_64   3882bccd6b0b2e06efcef4bdf6d5e24d510ab2b2
-port    xbox360          dfdb6f5f295db6e98f803c7332ec82043af23035
-port    android          dbe4019f8d5f0189c7deee3f187abc3f1877f8cf
+port    linux-x86_64     59a02f0476a18c72315038db38924c70ef181785
+port    trimui-smartpro  047fb46391a531abf68c25d283fba680bd43cacd
+port    linux-aarch64    1a57a604a48c4e1ece1e089bc63649a409baf0a7
+port    windows-x86_64   52381e7022c511d2b75bf0887fe32441cfd9519e
+port    xbox360          474b2e946e480d6f7138bfcb7e523323c6a72613
+port    android          2156ecd7a478ef007eaaa9a81e0d4ea92ab25062
+port    portmaster       09dfda4659b8febfecd00c3e432ef1a6d5fb6360

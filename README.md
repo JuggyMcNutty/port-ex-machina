@@ -4,7 +4,8 @@ Deus Ex on modern systems, from the desktop to a handheld and a console:
 [DXEngine](https://github.com/JuggyMcNutty/DXEngine), an engine made to play the game as the
 original does, and
 [DXLauncher](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/README.md), a
-launcher made for it, on Linux, Windows, Android, the TrimUI Smart Pro and the Xbox 360.
+launcher made for it, on Linux, Windows, Android, PortMaster's handhelds, the TrimUI Smart Pro
+and the Xbox 360.
 
 <p align="center">
   <img src="docs/screenshots/lucky-money.jpg" width="100%"
@@ -29,10 +30,10 @@ None of the game's files are included. Made with AI assistance.
   their own ([which play](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)),
   dsgls's DXController for full controller support, recovery after a crash and a big screen
   for the television, all in the game's own look and sound.
-- **Linux, Windows, Android, a handheld and a console.** Desktop Linux on x86_64, Linux on
+- **Linux, Windows, Android, handhelds and a console.** Desktop Linux on x86_64, Linux on
   aarch64, Windows 10 (1903) or newer, Android 11 or newer (a handheld with a pad, or a phone by
-  touch), the TrimUI Smart Pro and the Xbox 360 (an RGH or JTAG console), each port's launcher
-  tailored to it ([the ports](#engine-ports)).
+  touch), PortMaster's aarch64 handhelds (one package), the TrimUI Smart Pro and the Xbox 360
+  (an RGH or JTAG console), each port's launcher tailored to it ([the ports](#engine-ports)).
 - **Behaviour, not code.** The original binaries are read for what they do, written down in our
   own words in [dx-reverse-info](https://github.com/JuggyMcNutty/dx-reverse-info), never copied
   as decompiled code.
@@ -79,6 +80,7 @@ and of the launcher in
 | [`linux-aarch64`](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-aarch64/README.md) | Linux on aarch64 | builds; untried on a device |
 | [`windows-x86_64`](https://github.com/JuggyMcNutty/dxlauncher/blob/windows-x86_64/README.md) | Windows 10 (1903) or newer | runs on Windows and under Wine or Proton |
 | [`trimui-smartpro`](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/README.md) | the TrimUI Smart Pro | runs on the device |
+| [`portmaster`](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/README.md) | PortMaster's aarch64 handhelds, one package | plays on the TrimUI Smart Pro (spruceOS) and the R36H (dArkOS); starts and draws on the TrimUI Brick |
 | [`xbox360`](https://github.com/JuggyMcNutty/dxlauncher/blob/xbox360/README.md) | the Xbox 360, an RGH or JTAG console | runs on the console, on Vulkan at 720p |
 | [`android`](https://github.com/JuggyMcNutty/dxlauncher/blob/android/README.md) | Android 11 or newer, arm64 | runs on a handheld with a pad and on a phone by touch, on Vulkan |
 
@@ -110,6 +112,9 @@ screens' navigation), from the latest release:
 - The TrimUI Smart Pro, running spruceOS:
   [`DX-trimui-smartpro.zip`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-trimui-smartpro.zip)
   ([installing it](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/README.md#download))
+- PortMaster's aarch64 handhelds with two sticks, unzipped into the firmware's ports folder:
+  [`DX-portmaster.zip`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-portmaster.zip)
+  ([installing it](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/README.md#download))
 - The Xbox 360, an RGH or JTAG console:
   [`DX-xbox360.zip`](https://github.com/JuggyMcNutty/port-ex-machina/releases/latest/download/DX-xbox360.zip)
   ([installing it](https://github.com/JuggyMcNutty/dxlauncher/blob/xbox360/README.md#download))
@@ -146,6 +151,7 @@ A report says:
    [Linux](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/docs/LAUNCHER.md#where-everything-lives),
    [Windows](https://github.com/JuggyMcNutty/dxlauncher/blob/windows-x86_64/docs/LAUNCHER.md#where-everything-lives),
    [the Smart Pro](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/docs/LAUNCHER.md#where-everything-lives),
+   [PortMaster's handhelds](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/docs/LAUNCHER.md#where-everything-lives),
    [the Xbox 360](https://github.com/JuggyMcNutty/dxlauncher/blob/xbox360/docs/LAUNCHER.md#where-everything-lives) and
    [Android](https://github.com/JuggyMcNutty/dxlauncher/blob/android/docs/LAUNCHER.md#where-everything-lives).
 

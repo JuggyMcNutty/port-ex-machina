@@ -5,91 +5,35 @@ review's open items. A plan: each item is deleted as it is done, and the file wi
 ([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s;
 the road ahead is [`ROADMAP.md`](ROADMAP.md).
 
-## Committed, not pushed (2026-12-17)
-
-Nothing below is pushed or pinned: each push and pin waits on the owner's go-ahead
-([the rule](../AGENTS.md#rules)). Besides docs, a README's screenshots, `LAUNCHER-PIN.txt`'s
-address and `scripts/check-docs.sh`, there is code: the launcher's build under CMake 4.5 on
-every branch, its new `portmaster` branch and `scripts/ci.sh package`, so a push of pins that
-moves a launcher branch builds and publishes ([what builds](DEVELOPMENT.md#ci)). Every pinned
-checkout stands past its pin, which `scripts/dx.sh check` fails on until they are pinned.
-
-- **The vendored SDL3 under CMake 4.5** (2026-12-18): the launcher's `linux-x86_64` `59a02f0`
-  builds SDL3 in a folder apart from its source, CMake 4.5 having stopped SDL's configure
-  beside it; its tests pass, 74 of 74. Picked onto `portmaster` (`8bca682`), `linux-aarch64`
-  (`1a57a60`), `trimui-smartpro` (`047fb46`) and `windows-x86_64` (`52381e7`), and made by
-  hand on `xbox360` (`474b2e9`) and `android` (`2156ecd`), where it changes only their host
-  builds; each builds with no warnings and passes its tests (74, 63, 63 under Wine, 64 and 64).
-  Due: `xbox360` and `android` run on the console and the Air X (the owner's, 2026-12-19).
-- **The PortMaster package** (the owner's plan, 2026-12-18): the launcher's new branch
-  `portmaster` (worktree `deusex-launcher/portmaster`), begun from `trimui-smartpro`'s unpushed
-  `17b5cef`, `8bca682` to `63c2a97`; the workspace's `scripts/ci.sh package portmaster`
-  (`19dad98`), bugs.md's LPORT.36 to LPORT.39, LUI.26 and WIN.65, `ROADMAP.md`, and
-  `check-docs.sh`'s paths on a device. Not in `LAUNCHER-PIN.txt` or CI's matrix: that is the
-  release's step, at the owner's go-ahead.
-- **The playthrough** (the owner's word, 2026-12-17): the workspace's, DXEngine's and
-  `linux-x86_64`'s READMEs say the game is played through end to end by hand, one playthrough,
-  on linux-x86_64. No port's README says the game is not played through there, one engine
-  playing on every port (the owner's, 2026-12-17): the words are out of `windows-x86_64`'s,
-  `trimui-smartpro`'s, `xbox360`'s and `android`'s READMEs and of the engine's `xbox360`
-  branch's. What a port's own runs show stays, in its README's Verified, and bugs.md's items
-  keep their states, "the owner's play due" among them.
-- **The docs brought to the project's state** (the owner's review, 2026-12-17):
-  - The workspace's README: linux-x86_64's status with no "under heavy development", Windows'
-    as it runs, on Windows and under Wine or Proton, the ports at feature parity for the most
-    part; the original launcher recreated out of its features and screenshots, Bob Page at
-    Area 51 in (`docs/screenshots/area-51.jpg`, its timeline
-    `build/scratch-keep/site-2026-12/area-51.txt`); bug reporting as where a bug goes and what
-    a report says.
-  - `windows-x86_64`'s README and its port's: what is run on Windows 11 in the virtual
-    machine, as the runs' commits record it, and what is untried there. Whether a PC with a
-    GPU has run it on Windows is the owner's to say: the port's README has the virtual
-    machine's runs alone.
-  - DXEngine's README: Android, word for word as its `android` branch's README has it.
-  - The launcher's `main`: the `xbox360` and `android` branches in its README's table.
-  - `PORTING.md`: the `xbox360` and `android` branches' `LAUNCHER.md`, Android's engine
-    branch, and the port files the two brought.
-- **The launcher's repository by its name on GitHub, dxlauncher** (the owner's, 2026-12-17):
-  every doc's links to it, in the four repositories and their branches, and
-  `LAUNCHER-PIN.txt`'s address; `scripts/check-docs.sh` takes either name. The folder here and
-  the program stay `deusex-launcher`. CI's scripts keep the old name, which GitHub redirects,
-  until the next push of code (bugs.md X.26); `RELEASE-NOTES.md` keeps its one link by it, a
-  change to that file publishing its text again.
-- **`linux-x86_64` the launcher's default branch** (the owner's, 2026-12-17): the workspace's
-  README, `DEVELOPMENT.md`, `PORTING.md` and the launcher's `linux-x86_64` and `main` READMEs
-  say so, `main`'s opening as the recreation's own page. GitHub's setting is switched with
-  the push, not before it: `gh api -X PATCH repos/JuggyMcNutty/dxlauncher -f
-  default_branch=linux-x86_64`. The repositories' descriptions and topics on GitHub lack
-  Android, and the launcher's leads with the recreation: new ones are the owner's to approve.
-  The clone here, `deusex-launcher/main`, keeps `main` checked out, and its remote the old
-  address, which redirects.
-- **The engine's port branches**: `main` merged into `xbox360` and `android`, docs alone.
-  `android`'s README is `main`'s; `xbox360`'s is its own, the branch's side kept wherever
-  `main`'s README changes meet it (`git merge -X ours main`, after
-  `git merge-tree --write-tree -X ours xbox360 main` shows the merge changes nothing else).
-- **The audit's findings** (2026-12-17), found and not fixed: bugs.md X.26, X.27 and LPORT.35,
-  each in `ROADMAP.md`.
-- **`AGENTS.md`** is not yet brought to this state: its write waits on the owner's approval.
-  The text is `build/scratch-keep/site-2026-12/AGENTS.md.new`, what it changes
-  `AGENTS.md.diff` beside it: the `android` branches among its rules, `linux-x86_64` the
-  launcher's default, the repository's name, the playthrough in its status, and the owner's
-  rulings on what the READMEs and the site say.
-- **The site** (`port-ex-machina-site/`, beside the repositories and in none) follows the same
-  review; its README says what it shows and what the owner ruled out. The owner hosts it
-  himself, its address due: of its tools, `package.sh` packs the upload
-  (`build/site/port-ex-machina-site.zip`), and `set-address.sh` gives the page its address
-  when it has one.
-
 ## In progress
 
-- **The PortMaster package**: the Smart Pro plays it under spruceOS's PortMaster, the R36H
-  under dArkOS4Clone's, the Brick starts and draws it (the devices' table in the `portmaster`
-  branch's port README). The R36H (192.168.1.187, its stock login; 640x480, a Mali-G31 by
-  KMSDRM): the launcher draws by SDL3's KMSDRM, and a new profile begins on OpenGL ES at
-  640x480 (`63c2a97`), the engine's Vulkan making no surface there; its first profile is kept
-  aside on the device, `/roms/ports/deusex/conf.before-m26`. Next: ROCKNIX's Wayland, which
-  has no handheld here for now; the package's 640x480 screenshot; then CI and the release, and
-  `trimui-smartpro` retired, each when the owner says.
+- **The PortMaster package**: pinned, `DX-portmaster.zip` in the workspace's release from the
+  pins' run. The Smart Pro plays it under spruceOS's PortMaster, the R36H under dArkOS4Clone's,
+  the Brick starts and draws it (the devices' table in the `portmaster` branch's port README);
+  ROCKNIX is not run (the owner's, 2026-12-19). The R36H (192.168.1.187, its stock login) keeps
+  its first profile aside, `/roms/ports/deusex/conf.before-m26`. Next: the PortMaster-New pull
+  request, the owner's, its testers for the firmwares not run here; `trimui-smartpro` retired
+  when the owner says.
+
+- **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
+  `xbox360` and `android` apps run there, the fix having changed their host builds alone.
+
+- **`AGENTS.md`** is not yet brought to the project's state: its write waits on the owner's
+  approval. The text is `build/scratch-keep/site-2026-12/AGENTS.md.new`, what it changes
+  `AGENTS.md.diff` beside it: the `android` branches among its rules, `linux-x86_64` the
+  launcher's default, the repository's name, the playthrough in its status, and the owner's
+  rulings on what the READMEs and the site say; since, the PortMaster port too -- `portmaster`
+  among the launcher branches, its status, its to-do (the pull request, the owner's;
+  `trimui-smartpro` retired when he says).
+
+- **GitHub's descriptions and topics**: the repositories' lack Android and PortMaster, and the
+  launcher's leads with the recreation; new ones are the owner's to approve.
+
+- **The site** (`port-ex-machina-site/`, beside the repositories and in none) follows the
+  owner's review of 2026-12-17; its README says what it shows and what the owner ruled out.
+  The owner hosts it himself, its address due: of its tools, `package.sh` packs the upload
+  (`build/site/port-ex-machina-site.zip`), and `set-address.sh` gives the page its address
+  when it has one.
 
 - **The Xbox 360's runs due**: LPORT.27's second mod (its `-2`), then NET.49's and AUD.30's,
   by `build/scratch-keep/release-2026-12/xbox/runs/kit/README.txt` (their hooks, relay and

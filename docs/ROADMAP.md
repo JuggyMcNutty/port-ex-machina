@@ -14,8 +14,8 @@ the code ([the branches](PORTING.md#the-branches)).
 
 - **The "run due" item** a desktop run proves: REN.79 (a machine with two GPUs).
 - **CI's runner**: X.25, Windows' tests under Wine that hang there now and then.
-- **CI's scripts**, with the next push of code: X.26, the launcher's repository by the name
-  GitHub gives it, `dxlauncher`; X.27, DXEngine's pull requests into `android`.
+- **CI's scripts**: X.26's and X.27's runs, each a pull request -- into a launcher branch, its
+  `plan` giving the port its own commit; into DXEngine's `android`, its run building android.
 
 ## 2. Mods
 
@@ -39,8 +39,8 @@ the code ([the branches](PORTING.md#the-branches)).
 - **The Smart Pro** brought to the Xbox 360's tailoring.
 - **Android**: LPORT.34; LPORT.35 (linux-aarch64's port left on the branch); ENG.77
   (DXController's fork, or a dead zone past the stick's rest).
-- **PortMaster** (the launcher's `portmaster`, [`HANDOFF.md`](HANDOFF.md)): the package on the
-  owner's other handhelds, then CI and its release; LPORT.36 (Select+Start), LPORT.37
+- **PortMaster** (the launcher's `portmaster`, [`HANDOFF.md`](HANDOFF.md)): the PortMaster-New
+  pull request, the owner's, and `trimui-smartpro` retired when he says; LPORT.36 (Select+Start), LPORT.37
   (spruceOS's shutdown), LPORT.38 (the spruceOS app's game folder is the port's), LPORT.39
   (the launcher's log names the window's first size), LUI.26 (the launcher's pages reflowed
   for 640x480 screens, the owner's, later), WIN.65 (the game's UI past a 640x480 screen's

@@ -10,14 +10,14 @@ temporary debug hooks, its gotchas -- is DXEngine's
 Development happens on
 [linux-x86_64](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/ports/linux-x86_64/README.md).
 A change is clean when it builds and tests there *and* builds warning-free for each cross port
-that ships: the Smart Pro and linux-aarch64 build with the same GCC 13.2, but code linux-x86_64
-does not (the engine's SDL2 backend and the software device's NEON lanes, each port's own
-files); windows-x86_64 with Clang, code linux-x86_64 does not either (`src/platform/win32/`, the
-engine's Win32 window and D3D11), its tests passing under Wine; xbox360 with xsdk's GCC 15.3
-for a big-endian PowerPC, code no other port builds (`src/platform/xbox360/`, the engine's
-`xbox360` branch), its console code tested on the host by `test_xbox360`; android with the
-NDK's Clang for arm64 at API 30, code no other port builds (`src/platform/android/`, the
-engine's `android` branch); the engine with `-Wall` on
+that ships: the Smart Pro, PortMaster's package and linux-aarch64 build with the same GCC 13.2,
+but code linux-x86_64 does not (the engine's SDL2 backend and the software device's NEON lanes,
+each port's own files); windows-x86_64 with Clang, code linux-x86_64 does not either
+(`src/platform/win32/`, the engine's Win32 window and D3D11), its tests passing under Wine;
+xbox360 with xsdk's GCC 15.3 for a big-endian PowerPC, code no other port builds
+(`src/platform/xbox360/`, the engine's `xbox360` branch), its console code tested on the host
+by `test_xbox360`; android with the NDK's Clang for arm64 at API 30, code no other port builds
+(`src/platform/android/`, the engine's `android` branch); the engine with `-Wall` on
 DXCommon, DXEngine, DXWidgets and DXGPU, the third-party code in them too where it builds clean
 (glslang and VMA at the compilers' defaults, picoPNG without its one `maybe-uninitialized`;
 OpenMPT and OpenAL Soft projects of their own).
@@ -161,7 +161,9 @@ written this way:
     ([timelines](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#timelines)),
     a launcher's `shot` in a `DXL_UI_SCRIPT` -- and taken again when what they show changes,
     with every copy: this repository's README shows copies of DXEngine's and the launcher's,
-    and shots of its own.
+    and shots of its own. PortMaster's listing has one of its own, the package's
+    `screenshot.jpg` (the launcher's `ports/portmaster/package/`, where PortMaster wants it):
+    640x480 under 100 KB, from a device's screen (the plan the owner approved, 2026-12-18).
 12. **No stage label** in a README ("alpha", "beta"): its status says what plays.
 
 Editing docs with string replacement fails silently when the pattern does not match: prefer full
@@ -196,6 +198,16 @@ loudly instead of leaving stale instructions:
 - `test_cpumode`, on trimui-smartpro: the Smart Pro's game hook, `port-hooks.sh`, run against
   stand-in spruceOS helpers: each CPU mode the launcher offers (`src/core/cpumode.c`) runs its
   own helper there, and one the hook does not know takes the launcher's default.
+- `test_pmscript`, on portmaster: PortMaster's entry, `Deus Ex.sh`, run as PortMaster runs it,
+  against a ports folder of the test's own and a `control.txt` whose helpers (`get_controls`,
+  `pm_message`, `pm_platform_helper`, `pm_finish`), gptokeyb2 and the launcher are stand-ins
+  that write down what they were asked; and PortMaster-New's rules for the file: its standard
+  header, LF endings, committed 644.
+- `tools/pm-check.sh`, on portmaster, which `scripts/ci.sh package portmaster` runs on the
+  package's tree: PortMaster-New's checks for a pull request -- the programs, `shellcheck -S
+  error` and LF endings for the script, no symlinks, nothing over 90 MB, no nested folder or
+  `.gitkeep`, the licences, `gameinfo.xml`'s paths, a 640x480 screenshot under 100 KB, and
+  `port.json`'s `min_glibc` against what the programs need.
 - `scripts/dx.sh check` runs the first three, confirms every port has its required files, checks
   the glibc ceiling of whatever is staged (a Windows port's floor and the DLLs its programs
   import; Android's APK's libraries aligned for pages of 16 KiB; a port with nothing staged
