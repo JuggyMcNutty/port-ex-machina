@@ -270,7 +270,8 @@ deusex/                  the parent folder (a name without a space: no build is 
                          and the IDA databases
   goggamefiles/          GOG's install, for the RE: DeusEx.exe, which Steam's packs, and
                          its IDA database
-  reference/             the 1112f SDK, the IDA databases' backups, the wizard's
+  reference/             GOG's offline installer of the game (test_installer_gog's),
+                         the 1112f SDK, the IDA databases' backups, the wizard's
                          captures once dx-reverse-info's tools/wine/wizard-capture.sh
                          takes them, and mods/, each mod in a folder of its own,
                          DXD3D9 2.0 among them (docs/DEVELOPMENT.md)

@@ -52,13 +52,15 @@ dx_engine_dir() {
 
 # dx_link_workspace <launcher checkout>
 #
-# A port's toolchain files find deps/ beside its sources, and test_gamefiles
-# finds gamefiles/ there: both are the ones beside the repositories, two levels
-# up. Each checkout's build/ is its own (a device's host build and the
-# desktop's would otherwise share one).
+# A port's toolchain files find deps/ beside its sources, test_gamefiles
+# finds gamefiles/ there, and test_installer_gog GOG's installer of the game
+# in reference/: each the one beside the repositories, two levels up. Each
+# checkout's build/ is its own (a device's host build and the desktop's would
+# otherwise share one).
 dx_link_workspace() {
     ln -sfn ../../deps "$1/deps"
     ln -sfn ../../gamefiles "$1/gamefiles"
+    ln -sfn ../../reference "$1/reference"
 }
 
 # dx_git_identity <fresh clone>

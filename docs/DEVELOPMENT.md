@@ -38,7 +38,8 @@ clone ([an engine branch](PORTING.md#an-engine-branch)); each port of the launch
 (`LAUNCHER-PIN.txt`; `scripts/launcher.sh`), the RE not at all.
 
 `deusex-launcher/main` is the clone of the launcher's repository, dxlauncher on GitHub; each
-port is a worktree of it, on the branch of its name, with `deps/` and `gamefiles/` linked in.
+port is a worktree of it, on the branch of its name, with `deps/`, `gamefiles/` and `reference/`
+linked in.
 The worktrees link to the clone by relative paths (git 2.48 or later), so the parent folder can
 move; a worktree with absolute links breaks when it does
 (`git -C deusex-launcher/main worktree repair --relative-paths` mends it). A port's launcher
@@ -52,8 +53,10 @@ Beside the repositories, in no repository ([the layout](../README.md#layout)): `
 holds the IDA databases beside the game's binaries (`System/*.i64`), never committed, a fresh
 one given its types, strings and names by dx-reverse-info's scripts
 ([working on the binaries](https://github.com/JuggyMcNutty/dx-reverse-info/blob/main/README.md#working-on-the-binaries)),
-and `goggamefiles/`, GOG's install, `DeusEx.exe`'s, which Steam's packs;
-`reference/mods/` holds the mods ([the rule on them](../AGENTS.md#decided)), each extracted to
+and `goggamefiles/`, GOG's install, `DeusEx.exe`'s, which Steam's packs; `reference/` holds
+GOG's offline installer of the game (`setup_deus_ex_goty_*.exe`, the owner's), which the
+launcher's `test_installer_gog` unpacks; `reference/mods/` holds the mods
+([the rule on them](../AGENTS.md#decided)), each extracted to
 a folder of its own beside its installer, and its `README.md` says what each is, how it installs
 and what native code it carries; `reference/mods/DXD3D9_2.0` is a third-party Direct3D 9
 renderer for the original, a closed DLL built on Chris Dohnal's UTD3D9 1.3, whose source carries
@@ -256,11 +259,13 @@ here, so a run can be repeated on this machine:
 - A port's job fails on a compiler or linker warning in our own code, third-party code exempt,
   a console's toolchain and libraries' headers with it (`scripts/ci.sh warnings`), and on a
   skipped test but `test_gamefiles`, `test_gamefiles_saves` and `test_ui_audio` (its title
-  music), which need the game, and `test_gpu_probe`, which needs a GPU's Mesa driver (skipped
-  where an OpenGL ES context the test makes itself is no GPU's of Mesa's; a probe that fails a
-  failure), the test step's `DX_TEST_SKIPS` (`scripts/ci.sh skips`); `test_desktop_mime_cache`
-  runs on the runner's `update-desktop-database` (`desktop-file-utils`). A failed test is named
-  on the run's page, an annotation, without its log opened (`scripts/ci.sh failed`).
+  music), which need the game, `test_installer_gog`, which needs GOG's installer of it,
+  `test_inno_corpus`, whose Inno Setup installers CI does not fetch, and `test_gpu_probe`, which
+  needs a GPU's Mesa driver (skipped where an OpenGL ES context the test makes itself is no
+  GPU's of Mesa's; a probe that fails a failure), the test step's `DX_TEST_SKIPS`
+  (`scripts/ci.sh skips`); `test_desktop_mime_cache` runs on the runner's
+  `update-desktop-database` (`desktop-file-utils`). A failed test is named on the run's page, an
+  annotation, without its log opened (`scripts/ci.sh failed`).
 - The recreation's job is `scripts/recreation.sh test`: its build, with the runner's compiler
   and SDL2, and its tests.
 
