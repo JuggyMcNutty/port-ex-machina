@@ -28,7 +28,24 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d` and `13d440a`, `android` `a98d3b6`); this
   repository's
   retirement of the Smart Pro's build, the release-notes guard (`scripts/ci.sh notes`) and
-  `RELEASE-NOTES.md`.
+  `RELEASE-NOTES.md`; and GOG's installer's `d79c1b9` (below).
+
+- **GOG's installer unpacked by DXLauncher** (the owner's approval of its plan, 2026-12-20): a
+  player with no PC gives the launcher GOG's offline installer, and the first run unpacks the
+  game from it, on every port but the recreation's `main`. Committed on local branches of their
+  own, not yet on the ports' branches: `gog-installer` on linux-x86_64's `1762dea` (13 commits,
+  `7024a6d` to `823f912`), and on each other port's head its cherry-pick, tailoring and docs as
+  `gog-installer-<port>`: linux-aarch64 `16b20aa`, windows-x86_64 `8cfcc52`, android `aa193a3`,
+  portmaster `db3791c`, xbox360 `a9de33f`. This repository's `d79c1b9`, on `main`, links
+  `reference/` into each launcher checkout and has CI skip `test_installer_gog` and
+  `test_inno_corpus`; until a port's branch takes the feature's `.gitignore`, `reference` shows
+  untracked in its worktree, never to be added. On each branch `dx.sh test` passes,
+  windows-x86_64's under Wine too, its cross build is warning-free, and PortMaster's package
+  passes its checks; GOG's real installer unpacks through the window to innoextract's 290 files.
+  Not run: the devices (the Air X, a PortMaster handheld, the console) and Windows itself. With
+  the owner's go-ahead: each port's branch fast-forwarded to its `gog-installer` branch
+  (`git merge --ff-only`), a line for each port in `RELEASE-NOTES.md`, then the push and the
+  pins (port-ex-machina-release).
 
 - **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
   `xbox360` and `android` apps run there, the fix having changed their host builds alone.
