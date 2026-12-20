@@ -11,28 +11,28 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   pins' run, the Smart Pro's own build and branch retired (2026-12-20). The Smart Pro plays it
   under spruceOS's PortMaster, the R36H under dArkOS4Clone's, the Brick with the layout for no
   sticks (the devices' table in the `portmaster` branch's port README); ROCKNIX is not run (the
-  owner's, 2026-12-19). The R36H (192.168.1.187, its stock login) keeps its first profile aside,
-  `/roms/ports/deusex/conf.before-m26`. Next: the PortMaster-New pull request, the owner's, its
+  owner's, 2026-12-19). Next: the PortMaster-New pull request, the owner's, its
   testers for the firmwares not run here.
 
 - **Committed, not pushed** (the owner's go-ahead due; then the pins, `LAUNCHER-PIN.txt`'s
   `trimui-smartpro` line dropped in the working tree for the pins' commit): DXEngine `main`
   `49c118ab` (docs), `f757a572` (the pad's shift, the d-pad round the wheels, an Axis's
   `RAMP=`), `b0943054` (the profiling hooks re-based); `xbox360` `24bdd146` and `android`
-  `197a2e77` (main's doc lines, so that its merge is clean); dx-reverse-info `054269c`;
-  dxlauncher `portmaster` `82d9c12` (the layout for one stick or none); this repository's
+  `197a2e77` (main's doc lines), then `main` merged into each, `cfc8ef95` and `ad57093d`;
+  dx-reverse-info `054269c`;
+  dxlauncher `portmaster` `82d9c12` (the layout for one stick or none), `5763c6d` (every map
+  under each preset, the package's licences and README, device-sh.sh, zip-check.sh) and
+  `0a3f6fd` (LPORT.40 among its known defects), and each
+  branch's README for its players (`main` `8b666d8`, `linux-x86_64` `1762dea`, `linux-aarch64`
+  `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d`, `android` `a98d3b6`); this
+  repository's
   retirement of the Smart Pro's build, the release-notes guard (`scripts/ci.sh notes`) and
-  `RELEASE-NOTES.md`. The engine branches merge `main` at the pins (the release skill).
+  `RELEASE-NOTES.md`.
 
 - **The Brick's every map under each preset** (`scripts/dx.sh profile portmaster maps`, started
   2026-12-20 12:04, some 3.7 hours): when its report is in, the best preset chosen for a
   device like it, and the Brick given the normal build again (it has the profiling hooks'):
   `DEVICE=192.168.1.114 scripts/dx.sh deploy portmaster`.
-
-- **The 2026.12.20 release's notes**: its body with the hand-written notes spliced in, the Smart
-  Pro's steps link repointed to its release tag, is `build/release-notes/body-1220-new.md`;
-  `gh release edit 2026.12.20-ceac5f21 --repo JuggyMcNutty/port-ex-machina --notes-file` it, in
-  a session the owner is in (an unattended turn may not write to GitHub).
 
 - **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
   `xbox360` and `android` apps run there, the fix having changed their host builds alone.
