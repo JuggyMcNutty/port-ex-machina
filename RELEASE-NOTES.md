@@ -1,39 +1,41 @@
-## Android
+## TrimUI Smart Pro
 
-- **Deus Ex on Android**, one app, `DX-android.apk`: Android 11 or newer on an arm64 device with
-  Vulkan or OpenGL ES 3.1, a handheld with a pad or a phone by touch (played on a Mangmi Air X
-  and a Pixel 6 Pro). Copy your game's folder to the device (Games/DeusEx), install the app,
-  allow it to read your files, and play
-  ([installing it](https://github.com/JuggyMcNutty/deusex-launcher/blob/android/README.md#download)).
-- **A pad or touch**: with a pad, DXController drives the game as on the other handhelds; with
-  none, an on-screen pad -- a move stick, a drag to look, the buttons as a phone shooter lays
-  them out -- and the launcher by taps and drags.
-- **Saves cross**: a save made on the device loads on a PC, and a PC's on the device.
+- **Smart Pro players: switch to `DX-portmaster.zip`.** The spruceOS app,
+  `DX-trimui-smartpro.zip`, is retired, and this release has none: the PortMaster package plays
+  on the Smart Pro in its place. Unzip the package into `Roms/PORTS` on the SD card. The card
+  ignores letter case, so the app's game folder, `Roms/PORTS/DeusEx`, is the package's own:
+  before its first start, move the game's six folders (System, Maps, Music, Sounds, Textures,
+  Help) into its `gamedata`, and copy what is in `Saves/DXLauncher` into its `conf`, and your
+  profiles and saves come along. Then refresh the Ports list and start Deus Ex from it
+  ([installing it](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/README.md#download)).
+- **The game's speed is spruceOS's**: its CPU Mode for Ports (Performance unless you change it;
+  Overclock is faster), where the app had CPU modes of its own.
+- **Quit from the game's menu**: in the package, Select+Start, PortMaster's exit, and spruceOS's
+  shutdown -- the battery at 1%, the power key held, a restart -- end the game at once, as a
+  crash would: what you saved in the game is kept, the settings changed since it started are
+  not, where the app's shutdown saved them.
+- **Uninstalling Deus Ex in PortMaster** deletes its folder whole, the game and your saves in
+  it: copy its `conf` elsewhere first to keep your profiles and saves.
 
-## Windows
+## PortMaster's handhelds
 
-- **The programs start on Windows itself.** Windows refused DXLauncher, `dxl-cli` and
-  DXEngine of every earlier release (error 0xC000007B); they ran under Wine and Proton alone.
-- **A profile's delete asks first** where the Recycle Bin will not take it -- the bin turned
-  off, or smaller than the profile -- instead of deleting it for good while saying it went to
-  the bin.
-- **The launcher's window across displays of two scales**, a laptop's screen beside a monitor:
-  moved from one to the other, it keeps its size and stays on the screen, where it grew to fill
-  the screen or lay partly off it.
+- **Handhelds with one stick or none**, the TrimUI Brick among them: the package no longer asks
+  for two sticks. On such a handheld, L2 is a shift and the d-pad moves and turns (with one
+  stick, the stick moves and the d-pad looks and turns), a tap turning the view a little and a
+  hold faster; with L2 held, the buttons crouch, toggle the scope and the laser sight, lean and
+  quick save
+  ([the controls](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/ports/portmaster/package/README.md#controls)).
+  On the Brick the game is started and drawn so far, not yet played by hand.
+- **The weapon and augmentation wheels by the d-pad** there: hold L1 or R1, pick a slot with the
+  d-pad, let go.
+- **The launcher's Controller page** shows each button's role there, and its role with L2 held.
+- **The package's README shows the game's controls**, DXController's, where it showed the
+  launcher's own layout, which plays only with DXController off; and how to leave DXLauncher:
+  Quit, on Home.
 
 ## Every platform
 
-- **Online with DXController on**: a public server joined from the game's own Multiplayer menu
-  plays -- the launcher starts the game again on it without the mod, which stock servers
-  refuse -- and the pad finds its way through the multiplayer screens, with the game's own
-  layout in a multiplayer game.
-- **Multiplayer's Connection**, in the launcher: the rate the game asks of a server, DSL or
-  better, or a local network's.
-- **Mouse look after Alt+Tab**: switching away and back no longer stops the view turning at the
-  screen's edge.
-- **HDTP's coronas and sprites** draw whole, not as a grid of small ones.
-- **Linux**: the X11 window holds the pointer from the game's start.
-- **Smart Pro**: spruceOS's shutdown -- the battery at 1%, the power key held, a restart --
-  ends the game as quitting does, its settings saved.
-- **Xbox 360**: the game's name and Loading, or Joining and the server, from the start, not a
-  black screen.
+- **The ports' pages, rewritten for players**: the READMEs for Linux, Windows, Android and the
+  Xbox 360 now say what each needs, how to install, update and remove it, the first run, the
+  controls, where your files are, and each platform's gotchas
+  ([the ports](https://github.com/JuggyMcNutty/port-ex-machina#engine-ports)).

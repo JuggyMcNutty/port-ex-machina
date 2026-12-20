@@ -103,9 +103,6 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       PORT: ${{ matrix.port }}
-      # The Smart Pro's libraries from TrimUI's SDK, not the device
-      # (its ports/trimui-smartpro/fetch-sysroot.sh).
-      DX_SMARTPRO_SYSROOT: ${{ matrix.port == 'trimui-smartpro' && 'sdk' || '' }}
     steps:
       - name: the workspace
         uses: actions/checkout@v7

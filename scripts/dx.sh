@@ -18,7 +18,7 @@
 # docs/PORTING.md.
 set -euo pipefail
 . "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
-export DX_WORKSPACE   # the Smart Pro's fetch-sysroot.sh loads lib/common.sh from it
+export DX_WORKSPACE   # PortMaster's fetch-sysroot.sh loads lib/common.sh from it
 
 RE_URL="https://github.com/JuggyMcNutty/dx-reverse-info.git"
 
@@ -29,8 +29,10 @@ load_port() {
     [ -n "$PORT" ] || die "which port? ($(dx_ports | tr '\n' ' '))"
     SRC="$DX_LAUNCHER/$PORT"
     # A port is pinned once its branch is pushed (scripts/launcher.sh pin);
-    # before that, its worktree alone makes it one, with a warning.
-    if ! dx_ports | grep -qx -- "$PORT"; then
+    # before that, its worktree alone makes it one, with a warning. (A here
+    # string, not a pipe: grep -q stops reading at its match, and under
+    # pipefail the writer's SIGPIPE would fail the test.)
+    if ! grep -qx -- "$PORT" <<< "$(dx_ports)"; then
         [ -e "$SRC/.git" ] || die "no port '$PORT' (have: $(dx_ports | tr '\n' ' '))"
         say "warning: $PORT is not pinned in LAUNCHER-PIN.txt -- its worktree's branch, unpushed"
     fi
@@ -202,6 +204,11 @@ cmd_check() {
     else
         say "skipped: no launcher clone (scripts/launcher.sh fetch)"
     fi
+
+    # The release the pins' push would publish has the owner's words of its
+    # own (scripts/ci.sh notes; CI's plan refuses the push otherwise).
+    say "== release notes"
+    "$DX_WORKSPACE/scripts/ci.sh" notes || rc=1
 
     say "== ports"
     for p in $(dx_ports); do

@@ -14,6 +14,7 @@
 #                                            (PortMaster's DX-portmaster.zip alone, as PortMaster installs it)
 #                                            (this repository's release takes DX-<port> alone)
 #   scripts/ci.sh publish <dir>              the releases, of the files in <dir> (DX_CI_DRY=1: say what, publish nothing)
+#   scripts/ci.sh notes                      before the pins' push: whether its release has RELEASE-NOTES.md of its own
 #
 # plan reads the caller's event from CI_PORTS (pins: the workspace's pinned
 # set; all: every pinned port; a port; main: the recreation), CI_REPO,
@@ -166,6 +167,16 @@ cmd_plan() {
     if [ "$ports" = pins ] && [ "$build" = true ] && [ "$CI_REF" = refs/heads/main ] &&
        { [ "$CI_EVENT" = push ] || [ "$CI_EVENT" = workflow_dispatch ]; }; then
         release=true
+        # A release says what changed for players in words of its own: the
+        # pins' push whose RELEASE-NOTES.md is the last release's builds
+        # nothing (notes_fresh)
+        local prev
+        prev="$(last_release port-ex-machina '20')"
+        if ! notes_fresh "$prev" "$CI_SHA"; then
+            [ "$CI_EVENT" != push ] ||
+                die "RELEASE-NOTES.md is the last release's (${prev:0:7}): write what changed for players, commit it with the pins and push again"
+            say "warning: RELEASE-NOTES.md is the last release's: this run's release has no words of its own"
+        fi
     fi
     [ "$build" = true ] || list=()
 
@@ -262,9 +273,9 @@ cmd_failed() {
 # (PORT_ENGINE_FILES), its notices, OpenAL Soft's where the port ships it
 # and on Windows its runtime's, and on the Xbox 360 the DXEngine.args its
 # title takes its words from; DXLauncher-<port>, the app but the engine. A
-# zip for the Windows port, the Smart Pro and the Xbox 360 (whose app folder
-# is DeusEx, as spruceOS's App/ takes it and as the console's Apps\DeusEx
-# is), else a tarball; DXLauncher's folder, DXEngine's, or DeusEx.
+# zip for the Windows port and the Xbox 360 (whose app folder is DeusEx, as
+# the console's Apps\DeusEx is), else a tarball; DXLauncher's folder,
+# DXEngine's, or DeusEx.
 cmd_package() {
     local p="${1:?which port?}" b="$DX_ROOT/build/${1:-}" tmp f files ext dir
     [ -d "$b/app" ] || die "nothing staged -- scripts/dx.sh stage $p"
@@ -297,8 +308,8 @@ cmd_package() {
     for f in $files DXEngine-LICENSE.md; do
         [ -f "$b/app/$f" ] || die "the staged app lacks $f -- scripts/dx.sh build $p, then stage"
     done
-    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; *) ext=tar.gz ;; esac
-    case "$p" in trimui-smartpro|xbox360) dir=DeusEx ;; *) dir=DXLauncher ;; esac
+    case "$p" in windows-x86_64|xbox360) ext=zip ;; *) ext=tar.gz ;; esac
+    case "$p" in xbox360) dir=DeusEx ;; *) dir=DXLauncher ;; esac
     tmp="$(mktemp -d "$b/.package.XXXXXX")"
     mkdir -p "$tmp/app" "$tmp/engine/DXEngine" "$tmp/launcher"
     cp -a "$b/app" "$tmp/app/$dir"
@@ -543,6 +554,39 @@ release() {
     echo "::notice::$repo $tag: ${*##*/}"
 }
 
+# notes_fresh <the last release's commit or nothing> <commit>: whether
+# RELEASE-NOTES.md changed since that release, so that a release's own words
+# open its notes (the owner's, 2026-12-20: every release has them); true
+# where there is no release to compare with.
+notes_fresh() {
+    local prev="$1" sha="$2"
+    [ -n "$prev" ] && git -C "$DX_WORKSPACE" cat-file -e "$prev^{commit}" 2>/dev/null || return 0
+    ! git -C "$DX_WORKSPACE" diff --quiet "$prev" "$sha" -- RELEASE-NOTES.md
+}
+
+# notes: before the pins' push (scripts/dx.sh check), whether the release it
+# would publish has its own words: the pins as committed, against the last
+# release, and RELEASE-NOTES.md since it. Needs the network; says so and
+# passes without it.
+cmd_notes() {
+    local prev
+    CI_TMP="$(mktemp -d)"; trap 'rm -rf "$CI_TMP"' EXIT
+    CI_EVENT=push
+    CI_SHA="$(git -C "$DX_WORKSPACE" rev-parse HEAD)"
+    if ! prev="$(last_release port-ex-machina '20' 2>/dev/null)" || [ -z "$prev" ]; then
+        echo "SKIP the last release cannot be read (no network?)"
+        return 0
+    fi
+    if ! pins_changed_code >/dev/null 2>&1; then
+        echo "OK   no code since the last release (${prev:0:7}): no release, no notes due"
+    elif notes_fresh "$prev" "$CI_SHA"; then
+        echo "OK   RELEASE-NOTES.md changed since the last release (${prev:0:7})"
+    else
+        echo "FAIL RELEASE-NOTES.md is the last release's (${prev:0:7}), and the pins' push would publish code: write what changed for players" >&2
+        return 1
+    fi
+}
+
 # The notes. Each names what it is built from, links what changed since the
 # release before it, and says where the others are.
 # This repository's notes: RELEASE-NOTES.md, the owner's words for players,
@@ -601,13 +645,12 @@ port_row() {   # <port>
         linux-x86_64)    what="Linux, x86_64 (glibc 2.28 or newer)" ;;
         linux-aarch64)   what="Linux, aarch64 (glibc 2.28 or newer)" ;;
         windows-x86_64)  what="Windows 10 (1903) or newer, x86_64" ;;
-        trimui-smartpro) what="TrimUI Smart Pro (spruceOS)" ;;
         xbox360)         what="Xbox 360 (RGH or JTAG)" ;;
         android)         what="Android 11 or newer, arm64 (a pad, or touch)" ;;
-        portmaster)      what="PortMaster's aarch64 handhelds, two sticks" ;;
+        portmaster)      what="PortMaster's aarch64 handhelds (two sticks, one or none)" ;;
         *)               what="$p" ;;
     esac
-    case "$p" in windows-x86_64|trimui-smartpro|xbox360|portmaster) ext=zip ;; android) ext=apk ;; *) ext=tar.gz ;; esac
+    case "$p" in windows-x86_64|xbox360|portmaster) ext=zip ;; android) ext=apk ;; *) ext=tar.gz ;; esac
     printf '| %s | [`DX-%s.%s`](%s/port-ex-machina/releases/download/%s/DX-%s.%s) | [steps](%s/dxlauncher/blob/%s/README.md#download) |' \
         "$what" "$p" "$ext" "$OWNER_URL" "$RELEASE_TAG" "$p" "$ext" "$OWNER_URL" "$p"
 }
@@ -673,6 +716,7 @@ case "$cmd" in
     failed)   cmd_failed "$@" ;;
     package)  cmd_package "$@" ;;
     publish)  cmd_publish "$@" ;;
+    notes)    cmd_notes ;;
     -h|--help|help) usage ;;
     *)        die "unknown command '$cmd' (scripts/ci.sh help)" ;;
 esac

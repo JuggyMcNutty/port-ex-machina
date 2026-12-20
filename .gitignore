@@ -20,6 +20,7 @@
 
 # Editor / OS / local tool state
 /.claude/settings.local.json
+/.hermes/
 .cache/
 compile_commands.json
 *.swp

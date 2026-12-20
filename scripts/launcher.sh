@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The launcher: deusex-launcher, our own repository. Its main branch recreates
+# The launcher: dxlauncher on GitHub, our own repository. Its main branch recreates
 # the original launcher; every other branch is a port. LAUNCHER-PIN.txt names
 # the repository and, per port, the commit this workspace builds. The clone is
 # deusex-launcher/main, beside this repository, with a worktree per port in
@@ -43,7 +43,8 @@ cmd_fetch() {
         wt="$LAUNCHER_DIR/$p"
         if [ ! -e "$wt/.git" ]; then
             # With the tags: a commit no branch holds stays reachable
-            # through its tag (trimui-smartpro-tabbed).
+            # through its tag (the deleted trimui-smartpro's, by its
+            # releases' tags and trimui-smartpro-tabbed).
             git -C "$MAIN" fetch --quiet --tags origin
             git -C "$MAIN" worktree add -q -B "$p" "$wt" "$(pinned "$p")"
             git -C "$wt" branch -q --set-upstream-to "origin/$p"

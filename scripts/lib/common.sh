@@ -1,6 +1,6 @@
 # Shared by scripts/dx.sh, engine.sh, launcher.sh, recreation.sh, wine.sh,
 # check-docs.sh and ci.sh; by the ports' port.sh files (on their launcher
-# branches, sourced by dx.sh, engine.sh and ci.sh) and the Smart Pro's
+# branches, sourced by dx.sh, engine.sh and ci.sh) and PortMaster's
 # fetch-sysroot.sh; and by the engine's tools/host-tools.sh. Sourced, never run; expects bash with
 # set -euo pipefail.
 
@@ -102,38 +102,66 @@ dx_ssh_sync() {
     done < <(cd "$src" && find . -type f -print0 | sort -z)
     [ ${#files[@]} -gt 0 ] || die "nothing to send in $src"
     local manifest; manifest="$(cd "$src" && md5sum "${files[@]}")"
+    # tar takes the device's folder as a word of its command, which an SSH
+    # without a shell splits at a blank (dx_ssh_script)
+    [[ "$dst" =~ ^[A-Za-z0-9/._+-]+$ ]] || die "the device's folder has a character a command's word cannot carry: $dst"
 
-    # busybox sh on the far side; the scripts use no single quotes.
-    local differs='cd "$1" && while read -r sum f; do
-        [ -f "$f" ] && [ "$(md5sum "$f" | cut -d" " -f1)" = "$sum" ] || echo "$f"
-    done'
-    local keep='cd "$1" && p=.prev-$(date +%Y%m%d-%H%M%S) && n=0 && while read -r f; do
-        [ -f "$f" ] || continue
-        mkdir -p "$p/$(dirname "$f")" && cp -p "$f" "$p/$f" && n=$((n + 1))
-    done; if [ $n -gt 0 ]; then echo "$p"; fi'
-
-    # Not mapfile < <(...): that hides ssh's exit status, and an unreachable
-    # device would read as one that already has everything.
+    # busybox sh on the far side, each step a script on sh -s's input with
+    # its own input inline. Not mapfile < <(...): that hides ssh's exit
+    # status, and an unreachable device would read as one that already has
+    # everything.
     local out
-    out="$(printf '%s\n' "$manifest" | dx_ssh "mkdir -p '$dst' && sh -c '$differs' sh '$dst'")" ||
+    out="$({ printf 'mkdir -p %s && cd %s || exit 1\n' "$(dx_sq "$dst")" "$(dx_sq "$dst")"
+             cat <<'EOS'
+while read -r sum f; do
+    [ -f "$f" ] && [ "$(md5sum "$f" | cut -d" " -f1)" = "$sum" ] || echo "$f"
+done <<'DX_EOF'
+EOS
+             printf '%s\nDX_EOF\n' "$manifest"; } | dx_ssh_script)" ||
         die "cannot reach $DEVICE_USER@$DEVICE (asleep?) -- nothing was sent"
     [ -z "$out" ] || mapfile -t changed <<< "$out"
     if [ ${#changed[@]} -eq 0 ]; then
         say "the device already has this build (${#files[@]} files)"
     else
         local prev
-        prev="$(printf '%s\n' "${changed[@]}" | dx_ssh "sh -c '$keep' sh '$dst'")"
-        (cd "$src" && tar -cf - "${changed[@]}") | dx_ssh "tar -C '$dst' -xf -"
+        prev="$({ printf 'cd %s || exit 1\n' "$(dx_sq "$dst")"
+                  cat <<'EOS'
+p=.prev-$(date +%Y%m%d-%H%M%S); n=0
+while read -r f; do
+    [ -f "$f" ] || continue
+    mkdir -p "$p/$(dirname "$f")" && cp -p "$f" "$p/$f" && n=$((n + 1))
+done <<'DX_EOF'
+EOS
+                  printf '%s\n' "${changed[@]}"
+                  printf 'DX_EOF\nif [ "$n" -gt 0 ]; then echo "$p"; fi\n'; } | dx_ssh_script)"
+        (cd "$src" && tar -cf - "${changed[@]}") | dx_ssh tar -C "$dst" -xf -
         say "sent ${#changed[@]} of ${#files[@]} files: ${changed[*]#./}"
         [ -z "$prev" ] || say "the device's previous copies: $dst/$prev"
     fi
 
-    local sums; sums="$(printf '%s\n' "${files[@]}" | dx_ssh "cd '$dst' && xargs md5sum")"
+    local sums
+    sums="$({ printf 'cd %s || exit 1\n' "$(dx_sq "$dst")"
+              printf 'xargs md5sum <<%s\n' "'DX_EOF'"
+              printf '%s\n' "${files[@]}"
+              printf 'DX_EOF\n'; } | dx_ssh_script)"
     if [ "$sums" != "$manifest" ]; then
         diff <(printf '%s\n' "$manifest") <(printf '%s\n' "$sums") >&2 || true
         die "the device's copy does not match $src"
     fi
     say "verified ${#files[@]} files on the device"
+}
+
+# dx_ssh_script: the POSIX sh script on stdin run on the device by sh -s, so
+# that it runs where the SSH gives a command no shell as anywhere else:
+# spruceOS 4.2.0's dropbear wrapper execs a command's words as they come, so
+# a quote, a ;, a && or a $VAR in the command itself fails there.
+dx_ssh_script() {
+    dx_ssh 'sh -s'
+}
+
+# dx_sq <word>: the word single-quoted for a device's sh script.
+dx_sq() {
+    printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
 }
 
 # ---- Bootlin toolchains -----------------------------------------------------
@@ -263,7 +291,7 @@ dx_fetch_llvm_mingw() {
     local imports
     imports="$("$dir/bin/llvm-readobj" --coff-imports "$tmp/c.exe" "$tmp/cxx.exe")" || die "$name builds no PE program"
     rm -rf "$tmp"
-    if printf '%s\n' "$imports" | grep -qiE 'Name: (libc\+\+|libunwind|libwinpthread)'; then
+    if grep -qiE 'Name: (libc\+\+|libunwind|libwinpthread)' <<< "$imports"; then
         die "$name links its own runtime DLLs into a static program"
     fi
     touch "$dir/.dx-ready"

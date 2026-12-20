@@ -30,8 +30,10 @@ git is the record. Every session loads it, so keep it small.
   a README's screenshots ([docs](docs/DEVELOPMENT.md#docs)) and, the owner allowing it alone of
   what is made from the game's, DXController's patch from the stock `DeusEx.u` to its v1.6.1
   one (`DeusEx-v1.6.1.dxlpatch` in each port branch's `data/dxcontroller/`); never the mod's
-  changed `DeusEx.u` itself, nor `DXController.u`, fetched at its pin. All four repositories are
-  public. The RE is behaviour in our own words, never decompiled code.
+  changed `DeusEx.u` itself, nor, in our four, `DXController.u`, fetched at its pin (another
+  project's repository that ships a port, PortMaster-New's, may carry it: the owner's,
+  2026-12-20). All four repositories are public. The RE is behaviour in our own words, never
+  decompiled code.
 - **Never push, pin or publish without the owner's go-ahead, given in this session for this
   push.** The owner decides, never the agent: not because the work is done, the checks pass, a
   plan or handoff lists the push as next, or an earlier session was told yes. A push of pins
@@ -44,15 +46,17 @@ git is the record. Every session loads it, so keep it small.
   ([how it is kept](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#how-it-is-kept)).
 - **Launcher branches**: `main`, the original recreated as close to 1:1 as possible, and a
   branch per targeted platform, each tailored to it, so far that includes (`linux-x86_64`,
-  `linux-aarch64`, `windows-x86_64`, `trimui-smartpro`, `xbox360`). None merges another: a change
-  crosses only by a deliberate cherry-pick ([the branches](docs/PORTING.md#the-branches)).
+  `linux-aarch64`, `windows-x86_64`, `portmaster`, `xbox360`, `android`). `linux-x86_64` is
+  the repository's default branch. None merges another: a change crosses only by a deliberate
+  cherry-pick ([the branches](docs/PORTING.md#the-branches)). The repository is dxlauncher on
+  GitHub; its folder here is `deusex-launcher/`, the name the launcher's program keeps.
 - **Engine branches**: `main`, and a branch for a port whose engine has code of its own
-  (`xbox360`), which holds that code alone and merges `main` at each pin; a change that serves
-  every port goes on `main` ([an engine branch](docs/PORTING.md#an-engine-branch)). A change for
-  speed that gives the original's results by another route, proven so, goes where any change
-  goes; one whose results differ from the original's, or that would hold back another port or
-  make another target harder to maintain, goes on `experimental-performance`, branched from
-  `xbox360` and merging it, made when the first such change comes.
+  (`xbox360`, `android`), which holds that code alone and merges `main` at each pin; a change
+  that serves every port goes on `main` ([an engine branch](docs/PORTING.md#an-engine-branch)).
+  A change for speed that gives the original's results by another route, proven so, goes where
+  any change goes; one whose results differ from the original's, or that would hold back
+  another port or make another target harder to maintain, goes on `experimental-performance`,
+  branched from `xbox360` and merging it, a branch of the clone here, not on GitHub.
 - **Done** means `scripts/dx.sh test` and `scripts/dx.sh check` pass, and every cross port that
   ships ([the list](docs/DEVELOPMENT.md#the-development-platform-linux-x86_64)) builds
   warning-free, Windows' tests passing under Wine (`scripts/dx.sh test windows-x86_64`). An
@@ -64,14 +68,15 @@ git is the record. Every session loads it, so keep it small.
 ## Status
 
 Each port's: [the ports](README.md#engine-ports); linux-x86_64 is the main platform developed
-for. The Xbox 360's engine plays on the console, Liberty Island drawn by the Vulkan device at
-some 25 frames a second, saves crossing to and from the PC, a new game from the menu within its
-memory by scripted runs, DXController's among them (ENG.62, the owner's game due), and runs as a
-dedicated server; DXLauncher's title plays it there, handing the game to
-the engine's title and taking it back, its pages the console's: the Smart Pro's tailoring, the
-settings cut, the game in `game:/Game` with no first run's pages, the mods dropped in
-`game:/Mods` and switched on there, DXController always on, a public server joined from the
-game's own menu without it (ENG.74, ENG.75). DXCapture's scripted runs on the
+for. The game is played through end to end by hand on DXEngine, one playthrough, on
+linux-x86_64 (the owner's, 2026-12-17). The Xbox 360's engine plays on the console, Liberty
+Island drawn by the Vulkan device at some 26 frames a second, saves crossing to and from the
+PC, a new game from the menu within its memory by scripted runs, DXController's among them
+(ENG.62, the owner's game due), and runs as a dedicated server; DXLauncher's title plays it
+there, handing the game to the engine's title and taking it back, its pages the console's: the
+handhelds' tailoring, the settings cut, the game in `game:/Game` with no first run's pages, the
+mods dropped in `game:/Mods` and switched on there, DXController always on, a public server
+joined from the game's own menu without it (ENG.74, ENG.75). DXCapture's scripted runs on the
 console (the port's `tools/consolecap.sh`), its sound among them, show it as the desktop but for
 what the port's README's Verified names. The launcher's
 branch `xbox360` holds the port (`ports/xbox360`), the engine's its code (`DXEngine-xbox360/`).
@@ -79,7 +84,11 @@ Android plays as one app (the launcher's and the engine's branches `android`): o
 with its pad and a Pixel 6 Pro by touch, DXLauncher its first activity, the engine in a second
 process of the app, DXController always on, an on-screen pad where no pad is attached, Liberty
 Island on Vulkan at some 40 frames a second on the handheld; its CI builds the APK, signs it
-with the owner's release key and checks it ([CI](docs/DEVELOPMENT.md#ci)). The road to 1.0 is
+with the owner's release key and checks it ([CI](docs/DEVELOPMENT.md#ci)). PortMaster's
+handhelds play one package, `DX-portmaster.zip` (the launcher's branch `portmaster`, built to
+PortMaster-New's rules): on the TrimUI Smart Pro under spruceOS and the R36H under dArkOS4Clone,
+and on the TrimUI Brick, which has no sticks, by the mod's layout reshaped for a d-pad. The
+road to 1.0 is
 [`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; what is in
 progress, [`docs/HANDOFF.md`](docs/HANDOFF.md).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,
@@ -121,10 +130,10 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   unless a profile's option says no. Its `DXController.u` is our fork's build
   ([JuggyMcNutty/DXController](https://github.com/JuggyMcNutty/DXController): v1.6.1 with the
   multiplayer screens' navigation, offered upstream) at a pinned release, fetched
-  with a port's dependencies, never in a repository; its changed `DeusEx.u`, v1.6.1's, is
+  with a port's dependencies, never in our repositories; its changed `DeusEx.u`, v1.6.1's, is
   made on the player's machine by the patch DXLauncher ships; DXEngine's part is a mode of its
   pad, written from the mod's documented behaviour, none of its code
-  ([the option](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#dxcontroller),
+  ([the option](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/docs/LAUNCHER.md#dxcontroller),
   [the mode](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#the-pads-dxcontroller-mode)).
 - **The tests run headless** (the owner's, 2026-12-12): the launchers' UI scripts on SDL's
   offscreen window, here and on CI's runners alike, a stand-in install where there is no game.
@@ -139,7 +148,7 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   desktop with none plays.
 - **CI builds at the pins**: the workspace's push of pins that change code builds every port
   on GitHub's CI and publishes the apps in a release here, the engine alone in DXEngine's and
-  each port's launcher alone in deusex-launcher's; DXEngine and the launcher run the same jobs
+  each port's launcher alone in dxlauncher's; DXEngine and the launcher run the same jobs
   on pull requests and by hand, never on a push, which would build against the old pins
   ([CI](docs/DEVELOPMENT.md#ci)).
 - **The Xbox 360 on xsdk**: titles on the retail kernel of an RGH or JTAG console, developed and
@@ -147,24 +156,39 @@ one); `scripts/recreation.sh` builds, installs, checks and runs it. The RE,
   [xsdk](https://github.com/xenosworks/xsdk)'s toolchain (nxdk is the original Xbox's), its SDL3
   (SDL-xenon) and its Vulkan (vulkan4xenon), each pinned by commit; the engine a title of its
   own first, DXLauncher's title after; the console reached over xbdm; the launcher's branch begun
-  from linux-x86_64, the console tailoring cherry-picked from trimui-smartpro's, and its settings
-  cut to what the console can use: none it cannot take or that would hurt it there.
+  from linux-x86_64, the console tailoring cherry-picked from the Smart Pro's branch (since folded
+  into `portmaster`), and its settings cut to what the console can use: none it cannot take or
+  that would hurt it there.
+- **PortMaster's handhelds by one package** (the owner's, 2026-12-20): `portmaster`, built to
+  PortMaster-New's rules, the engine on each firmware's own SDL2, GL and OpenAL, in the place of
+  the Smart Pro's own build and branch; a device's sticks, PortMaster's `ANALOG_STICKS`, choose its
+  controls, the mod's layout reshaped for one stick or none, the left trigger a shift. Its
+  pull request is the owner's, opened where PortMaster's crew says (PortMaster-New or its
+  multiverse) once PortMaster's testers have run the firmwares its template names.
 - **Windows at 10 1903 or newer, x86_64**: the UCRT and a UTF-8 code page; built here by
   llvm-mingw (Clang), pinned as the SDKs are, the C++ runtime and SDL3 linked in, OpenAL Soft
   beside the engine as `OpenAL32.dll` (LGPL); proven under Proton's wine and on Windows 11 in
   a virtual machine ([dependencies](docs/DEVELOPMENT.md#dependencies)), which has no GPU, so
   the Vulkan device is not run on Windows itself. Its engine builds D3D11, which no launcher
   offers until it matches the Vulkan device.
+- **What the READMEs and the site say** (the owner's, 2026-12-17): the game is played through,
+  and one engine plays on every port, so no port's README says the game is not played through
+  there; the ports are at feature parity for the most part; the original launcher recreated is
+  the branch DXLauncher began from, never advertised as a feature; no picture sets the
+  original beside DXEngine, the two meant to be alike.
+- **The website**: one static page in `port-ex-machina-site/`, beside the repositories and in
+  none, its words the READMEs' and its pictures copies of their screenshots; the owner hosts
+  it himself, its address due (2026-12-17). Its README says what it shows and how it is made.
 
 ## To do
 
 Decided work for later sessions, each deleted when it is done. The road to 1.0, every item
 here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
-- **One linux-aarch64 engine build for every aarch64 target**, the Smart Pro included (its
-  launcher stays its own), with what differs between devices found at run time: every GPU fully
-  supported (Snapdragon, Mali, PowerVR), on development boards the owner is acquiring; the
-  engine's build-time device choices moved to run time (the Smart Pro's borderless fullscreen;
+- **One linux-aarch64 engine build for every aarch64 target**, PortMaster's package's included
+  (its launcher stays its own), with what differs between devices found at run time: every GPU
+  fully supported (Snapdragon, Mali, PowerVR), on development boards the owner is acquiring; the
+  engine's build-time device choices moved to run time (the package's borderless fullscreen;
   X11 and Wayland, compiled out of its build); one sysroot for all
   ([running on our devices](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/ENGINE.md#running-on-our-devices)).
 - **D3D11 to parity**: windows-x86_64's D3D11 device brought to the Vulkan device's picture
@@ -226,9 +250,10 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   port's README, the start). Its first release is out (2026-12-04), built by the CI at the pins.
 - **The code review's open items**: what of the Xbox 360's review is still to run, found and
   not fixed, suspected or not reviewed is [`docs/HANDOFF.md`](docs/HANDOFF.md)'s last part.
-- **The Smart Pro brought to the Xbox 360's tailoring** (the owner's, 2026-12-12, later work):
-  `trimui-smartpro`'s launcher given the cuts `xbox360` and `android` carry where it lacks them,
-  its README and `docs/LAUNCHER.md` laid out as the Xbox 360's.
+- **PortMaster's package brought to the Xbox 360's tailoring** (the owner's for the Smart Pro,
+  2026-12-12, later work; the package is its launcher now): `portmaster`'s launcher given the
+  cuts `xbox360` and `android` carry where it lacks them, its README and `docs/LAUNCHER.md` laid
+  out as the Xbox 360's.
 - **Cheats with the pad** (the owner's, 2026-11-27; the design his, 2026-12-04): a player with
   no keyboard has no console for `god`, `allammo` and the rest: an in-game menu on a pad
   combination, through DXController's windows, its cheats toggled live.
@@ -241,13 +266,17 @@ Bugs found and not yet fixed: [`docs/bugs.md`](docs/bugs.md), each fix citing it
 reports: each repository's GitHub issues ([which takes what](README.md#reporting-bugs)).
 Known defects, each by its bugs.md ID in the doc that owns its code: DXLauncher's
 (linux-x86_64, linux-aarch64)
-[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/deusex-launcher/blob/linux-x86_64/docs/LAUNCHER.md#known-defects),
+[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/docs/LAUNCHER.md#known-defects),
 windows-x86_64's copy of it
-[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/deusex-launcher/blob/windows-x86_64/docs/LAUNCHER.md#known-defects),
-the Smart Pro's tailored copy of it
-[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/deusex-launcher/blob/trimui-smartpro/docs/LAUNCHER.md#known-defects),
+[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/dxlauncher/blob/windows-x86_64/docs/LAUNCHER.md#known-defects),
+the tailored copies of it, PortMaster's
+[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/docs/LAUNCHER.md#known-defects),
+the Xbox 360's
+[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/dxlauncher/blob/xbox360/docs/LAUNCHER.md#known-defects)
+and Android's
+[`docs/LAUNCHER.md`](https://github.com/JuggyMcNutty/dxlauncher/blob/android/docs/LAUNCHER.md#known-defects),
 and the recreation's
-[README](https://github.com/JuggyMcNutty/deusex-launcher/blob/main/README.md#known-defects).
+[README](https://github.com/JuggyMcNutty/dxlauncher/blob/main/README.md#known-defects).
 Where the engine differs from the original: each section's "Differs" in
 [`NATIVES.md`](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md), the
 owner's "by choice" or open by its bugs.md ID.

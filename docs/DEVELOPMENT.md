@@ -10,9 +10,9 @@ temporary debug hooks, its gotchas -- is DXEngine's
 Development happens on
 [linux-x86_64](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/ports/linux-x86_64/README.md).
 A change is clean when it builds and tests there *and* builds warning-free for each cross port
-that ships: the Smart Pro, PortMaster's package and linux-aarch64 build with the same GCC 13.2,
-but code linux-x86_64 does not (the engine's SDL2 backend and the software device's NEON lanes,
-each port's own files); windows-x86_64 with Clang, code linux-x86_64 does not either
+that ships: PortMaster's package and linux-aarch64 build with the same GCC 13.2, but code
+linux-x86_64 does not (the engine's SDL2 backend and the software device's NEON lanes, each
+port's own files); windows-x86_64 with Clang, code linux-x86_64 does not either
 (`src/platform/win32/`, the engine's Win32 window and D3D11), its tests passing under Wine;
 xbox360 with xsdk's GCC 15.3 for a big-endian PowerPC, code no other port builds
 (`src/platform/xbox360/`, the engine's `xbox360` branch), its console code tested on the host
@@ -104,8 +104,9 @@ Besides:
 - **The owner's SSH key, for pushing**: pushing takes `git@github.com:` remotes and an SSH key
   on the owner's account. The fetches' HTTPS clones need no credentials: all four repositories
   are public.
-- **The Smart Pro awake on the network**, for its `deps` (the sysroot comes from the device)
-  and `deploy`.
+- **A PortMaster handheld awake on the network, its SSH on**, for portmaster's `deploy` (the
+  Smart Pro unless `DEVICE` names another) and `profile` (the Smart Pro alone); its `deps`,
+  build, stage, tests and package need no device.
 - **The Xbox 360 on the network, its xbdm answering**, for its `deploy`, `run` and `profile`;
   its `deps`, build, stage and tests need no console.
 - **An Android device paired over Wi-Fi** (Developer options, Wireless debugging, `adb pair`
@@ -195,9 +196,6 @@ loudly instead of leaving stale instructions:
   the profile played, the launch data and its 1,020 bytes, a profile's id within FATX's 42
   characters, the game and the mods in their fixed folders, made at the first start,
   DXController always on, anti-aliasing Off.
-- `test_cpumode`, on trimui-smartpro: the Smart Pro's game hook, `port-hooks.sh`, run against
-  stand-in spruceOS helpers: each CPU mode the launcher offers (`src/core/cpumode.c`) runs its
-  own helper there, and one the hook does not know takes the launcher's default.
 - `test_pmscript`, on portmaster: PortMaster's entry, `Deus Ex.sh`, run as PortMaster runs it,
   against a ports folder of the test's own and a `control.txt` whose helpers (`get_controls`,
   `pm_message`, `pm_platform_helper`, `pm_finish`), gptokeyb2 and the launcher are stand-ins
@@ -242,9 +240,9 @@ here, so a run can be repeated on this machine:
   installs what the runner lacks (`scripts/ci-apt-install.sh`, apt bounded in time), runs
   `scripts/dx.sh deps`, `build`, `stage` and `test`, and packs the staged app
   (`scripts/ci.sh package`). Windows' tests run under the Proton build this machine's Steam
-  has, pinned in `scripts/ci.sh`, on an Xvfb display; the Smart Pro's libraries come from
-  TrimUI's SDK
-  ([the toolchains](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)).
+  has, pinned in `scripts/ci.sh`, on an Xvfb display; PortMaster's package's sysroot comes from
+  TrimUI's SDK and pinned packages, no device
+  ([the toolchains](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/ports/portmaster/README.md#the-toolchains)).
   The Xbox 360's job installs what xsdk's toolchain build needs and builds the toolchain from
   source on its first run, its limits longer for it (90 minutes for `deps`, 150 for the job);
   later runs restore the toolchain from the runner's cache, keyed on the port's `port.sh` and
@@ -278,9 +276,12 @@ run builds what they would have.
 
 **Releases** (`scripts/ci.sh publish`). This repository's are for players: their notes are
 [`RELEASE-NOTES.md`](../RELEASE-NOTES.md), the owner's own words on what a player will notice,
-written for each release and pushed with its pins (where it has not changed since the last
-release, a line that the builds are the latest's stands in), then a table of the downloads and
-their install steps, then a link to the comparison of each engine and launcher pin that moved.
+written for each release and pushed with its pins, then a table of the downloads and their
+install steps, then a link to the comparison of each engine and launcher pin that moved. A
+release always has words of its own (the owner's, 2026-12-20): `scripts/dx.sh check` fails, and
+CI's plan refuses the pins' push, where the pins bring code since the last release and
+`RELEASE-NOTES.md` has not changed since it (`scripts/ci.sh notes`); a run started by hand only
+warns, and its notes open with a line that the builds are the latest's.
 DXEngine's and dxlauncher's name the commits built and list what changed since the release
 before them, commit by commit.
 
@@ -291,14 +292,15 @@ before them, commit by commit.
 | DXEngine, one per port whose engine is a branch of its own | `<port>-<date>-<sha8>`, the branch's commit | `DXEngine-<port>`: that port's engine alone | when the branch's code changed since its last, or its build did |
 | dxlauncher, one per port | `<port>-<date>-<sha8>`, the branch's commit | `DXLauncher-<port>`: the launcher alone | when that branch's code changed since its last |
 
-Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port,
-the Smart Pro and the Xbox 360 (the Smart Pro's and the console's app folder `DeusEx`, as
-spruceOS takes it and as the console's `Apps\DeusEx` is; the console's engine-alone zip with
-the `DXEngine.args` its title takes its words from); Android's is one APK, `DX-android.apk`,
-the launcher and the engine in it, no file of either alone, and no DXEngine or dxlauncher
-release of its own; `scripts/ci.sh package` makes all three from the staged app (Android's
-one), and they are each run's artifact too, kept two days (the releases keep the files), a
-pull request's among them.
+Each file is a tarball, its files root's (owner and group 0), or a zip for the Windows port
+and the Xbox 360 (the console's app folder `DeusEx`, as its `Apps\DeusEx` is, and its
+engine-alone zip with the `DXEngine.args` its title takes its words from); PortMaster's is one
+zip, `DX-portmaster.zip`, as PortMaster's own packages are (`Deus Ex.sh` and `deusex/` at its
+top, laid out and checked by the port's `port_package`), and Android's one APK,
+`DX-android.apk`: the launcher and the engine in each, no file of either alone, and no
+DXEngine or dxlauncher release of their own; `scripts/ci.sh package` makes all three from the
+staged app (PortMaster's and Android's one), and they are each run's artifact too, kept two
+days (the releases keep the files), a pull request's among them.
 
 **`RELEASES_TOKEN`** makes DXEngine's and dxlauncher's releases from this repository's runs,
 which GitHub's own token cannot: a fine-grained token of the owner's with Contents read and
@@ -321,9 +323,9 @@ These apply everywhere:
   build, built with a toolchain whose own glibc is at most the ceiling: every port's 2.28 by
   Godot's Buildroot SDKs (`dx_fetch_buildroot`); Bootlin's (`dx_fetch_bootlin`) for a device
   older than that. A device's own libraries may need more than the ceiling, which GNU ld
-  rejects: the link then ignores what shared libraries leave undefined, as
-  [the Smart Pro's](https://github.com/JuggyMcNutty/dxlauncher/blob/trimui-smartpro/ports/trimui-smartpro/README.md#the-toolchains)
-  does.
+  rejects: the link then ignores what shared libraries leave undefined, as PortMaster's
+  package's engine does against TrimUI's SDK
+  ([its toolchain file](https://github.com/JuggyMcNutty/dxlauncher/blob/portmaster/ports/portmaster/toolchain-cxx.cmake)).
 - **Started without `--ini`, as an engine run by hand is, DXEngine
   reads `DXE-DeusEx.ini`/`DXE-User.ini` in the game's `System` once it has first written them**
   (a setting saved, the window resized, or its exit),
