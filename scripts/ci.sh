@@ -37,7 +37,7 @@ usage() { sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 2; }
 # way.
 is_code() {   # <repository> <path>
     case "$1:$2" in
-        DXEngine:LICENSE.md|deusex-launcher:THIRD-PARTY.md) return 0 ;;
+        DXEngine:LICENSE.md|dxlauncher:THIRD-PARTY.md) return 0 ;;
         *.md|*:docs/*) return 1 ;;
         port-ex-machina:LICENSE|port-ex-machina:tools/probes/*|port-ex-machina:scripts/check-docs.sh) return 1 ;;
         DXEngine:tools/dxcap/*|DXEngine:tools/dxcap.sh|DXEngine:tools/perf/*|DXEngine:tools/calcvel/*) return 1 ;;
@@ -128,7 +128,7 @@ pins_changed_code() {
         new="$(launcher_pin "$p" < "$DX_WORKSPACE/LAUNCHER-PIN.txt")"
         [ "$old" != "$new" ] || continue
         if [ -z "$old" ]; then say "$p: newly pinned -- building"; return 0; fi
-        if code_between deusex-launcher "$old" "$new"; then return 0; fi
+        if code_between dxlauncher "$old" "$new"; then return 0; fi
     done
     return 1
 }
@@ -176,7 +176,7 @@ cmd_plan() {
     local matrix="" launcher eng_port
     for p in ${list[@]+"${list[@]}"}; do
         launcher="$(launcher_pin "$p" < "$DX_WORKSPACE/LAUNCHER-PIN.txt")"
-        [ "$repo" != deusex-launcher ] || launcher="$CI_SHA"
+        [ "$repo" != dxlauncher ] || launcher="$CI_SHA"
         [ -n "$launcher" ] || die "$p is not pinned in LAUNCHER-PIN.txt"
         matrix+="${matrix:+,}{\"port\":\"$p\",\"launcher\":\"$launcher\""
         b="$(engine_port_branch "$p" < "$pins")"
@@ -192,7 +192,7 @@ cmd_plan() {
     printf 'ports=%s\n' "${#list[@]}"
     printf 'matrix={"include":[%s]}\n' "$matrix"
     printf 'recreation=%s\n' "$([ "$ports" = main ] && echo true || echo false)"
-    printf 'main=%s\n' "$([ "$repo" = deusex-launcher ] && echo "$CI_SHA" || echo main)"
+    printf 'main=%s\n' "$([ "$repo" = dxlauncher ] && echo "$CI_SHA" || echo main)"
     printf 'release=%s\n' "$release"
 }
 
@@ -284,6 +284,7 @@ cmd_package() {
     # in it as here (under || it would not) and a failed step ends the run.
     if [ "$p" = portmaster ]; then
         (
+            # shellcheck disable=SC2034  # port.sh's port_package reads them
             SRC="$DX_LAUNCHER/$p" PORT_DIR="$DX_LAUNCHER/$p/ports/$p" BUILD="$b" APP="$b/app"
             # shellcheck source=/dev/null
             . "$PORT_DIR/port.sh"
@@ -367,7 +368,7 @@ archive() {   # <parent folder> <its folder to pack> <file>
 # day <date>-<sha8>.2 and on (free_tag); DXEngine's again, one per port whose
 # engine is a branch of its own (ENGINE-PIN.txt's port lines), its engine
 # alone (DXEngine-<port>.*), tagged <port>-<date>-<sha8> on the branch's
-# commit, when its code or its build changed so; and deusex-launcher's, one
+# commit, when its code or its build changed so; and dxlauncher's, one
 # per port, its launcher alone (DXLauncher-<port>.*), tagged
 # <port>-<date>-<sha8> on its branch's commit, when that branch's code
 # changed since its last. The two others need RELEASES_TOKEN, a token that
@@ -386,6 +387,9 @@ cmd_publish() {
     mapfile -t branched < <(engine_branch_ports < "$ws/ENGINE-PIN.txt")
     for p in $(dx_ports); do
         for b in ${branched[@]+"${branched[@]}"}; do [ "$b" != "$p" ] || continue 2; done
+        # PortMaster's engine is in its package alone (cmd_package): none to
+        # release alone, nor to judge main's engine release by
+        [ "$p" != portmaster ] || continue
         mains+=("$p")
     done
     # This repository's release: each port's app alone, the engine and the
@@ -395,7 +399,7 @@ cmd_publish() {
     release "${GITHUB_REPOSITORY:-JuggyMcNutty/port-ex-machina}" "$RELEASE_TAG" "$sha" "$CI_TMP/notes-ws.md" \
         ${all[@]+"${all[@]}"} || rc=1
     if [ -z "${RELEASES_TOKEN:-}" ] && [ -z "${DX_CI_DRY:-}" ]; then
-        echo "::warning::no RELEASES_TOKEN: neither DXEngine's release nor deusex-launcher's published"
+        echo "::warning::no RELEASES_TOKEN: neither DXEngine's release nor dxlauncher's published"
         return "$rc"
     fi
     # main's engine: the files of the ports that build it, not a branch's
@@ -426,13 +430,16 @@ cmd_publish() {
                 ${files[@]+"${files[@]}"} || rc=1
         fi
     done
+    # Each launcher branch's: its port's launcher alone; none for Android's
+    # APK or PortMaster's zip, each its port's one file, the workspace's
+    # release's (cmd_package)
     for p in $(dx_ports); do
-        [ "$p" != android ] || continue
+        case "$p" in android|portmaster) continue ;; esac
         pin="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
-        last="$(last_release deusex-launcher "$p-20")"
-        if [ -z "$last" ] || code_between deusex-launcher "$last" "$pin"; then
+        last="$(last_release dxlauncher "$p-20")"
+        if [ -z "$last" ] || code_between dxlauncher "$last" "$pin"; then
             notes_launcher "$p" "$last" "$pin" "$sha" > "$CI_TMP/notes-$p.md"
-            release JuggyMcNutty/deusex-launcher "$p-$date-${pin:0:8}" "$pin" "$CI_TMP/notes-$p.md" \
+            release JuggyMcNutty/dxlauncher "$p-$date-${pin:0:8}" "$pin" "$CI_TMP/notes-$p.md" \
                 "$dist"/DXLauncher-"$p".* || rc=1
         fi
     done
@@ -447,7 +454,7 @@ cmd_publish() {
 # pinned one where none is; or a port named whose engine branch is newly
 # pinned. The first empty or unknown: changed.
 engine_build_changed() {
-    local old="$1" new="$2" f p a b files dir="$CI_TMP/deusex-launcher.git"; shift 2
+    local old="$1" new="$2" f p a b files dir="$CI_TMP/dxlauncher.git"; shift 2
     [ -n "$old" ] && git -C "$DX_WORKSPACE" cat-file -e "$old^{commit}" 2>/dev/null || return 0
     [ $# -gt 0 ] || set -- $(dx_ports)
     files="$(git -C "$DX_WORKSPACE" diff --no-renames --name-only "$old" "$new")" ||
@@ -466,9 +473,9 @@ engine_build_changed() {
         b="$(git -C "$DX_WORKSPACE" show "$new:LAUNCHER-PIN.txt" | launcher_pin "$p")"
         [ "$a" != "$b" ] || continue
         [ -n "$a" ] || { say "the engine's build: $p newly pinned"; return 0; }
-        [ -d "$dir" ] || owner_git clone -q --bare --filter=blob:none "$OWNER_GIT/deusex-launcher.git" "$dir"
+        [ -d "$dir" ] || owner_git clone -q --bare --filter=blob:none "$OWNER_GIT/dxlauncher.git" "$dir"
         files="$(git -C "$dir" diff --no-renames --name-only "$a" "$b")" ||
-            die "deusex-launcher: no diff of ${a:0:7}..${b:0:7}"
+            die "dxlauncher: no diff of ${a:0:7}..${b:0:7}"
         while read -r f; do
             case "$f" in
                 "ports/$p/engine.cmake"|"ports/$p/"toolchain*.cmake|"ports/$p/port.sh"|cmake/deps.lock)
@@ -573,7 +580,7 @@ notes_workspace() {   # <commit> <the last release's commit or nothing>
     for p in $(dx_ports); do
         new="$(launcher_pin "$p" < "$ws/LAUNCHER-PIN.txt")"
         old="$(pin_at "$prev" LAUNCHER-PIN.txt | launcher_pin "$p")"
-        [ "$old" = "$new" ] || rows+=("DXLauncher for $p: $(compare deusex-launcher "$old" "$new")")
+        [ "$old" = "$new" ] || rows+=("DXLauncher for $p: $(compare dxlauncher "$old" "$new")")
     done
     if [ "${#rows[@]}" -gt 0 ]; then
         printf '**Changes**, commit by commit:\n\n'
@@ -597,10 +604,11 @@ port_row() {   # <port>
         trimui-smartpro) what="TrimUI Smart Pro (spruceOS)" ;;
         xbox360)         what="Xbox 360 (RGH or JTAG)" ;;
         android)         what="Android 11 or newer, arm64 (a pad, or touch)" ;;
+        portmaster)      what="PortMaster's aarch64 handhelds, two sticks" ;;
         *)               what="$p" ;;
     esac
-    case "$p" in windows-x86_64|trimui-smartpro|xbox360) ext=zip ;; android) ext=apk ;; *) ext=tar.gz ;; esac
-    printf '| %s | [`DX-%s.%s`](%s/port-ex-machina/releases/download/%s/DX-%s.%s) | [steps](%s/deusex-launcher/blob/%s/README.md#download) |' \
+    case "$p" in windows-x86_64|trimui-smartpro|xbox360|portmaster) ext=zip ;; android) ext=apk ;; *) ext=tar.gz ;; esac
+    printf '| %s | [`DX-%s.%s`](%s/port-ex-machina/releases/download/%s/DX-%s.%s) | [steps](%s/dxlauncher/blob/%s/README.md#download) |' \
         "$what" "$p" "$ext" "$OWNER_URL" "$RELEASE_TAG" "$p" "$ext" "$OWNER_URL" "$p"
 }
 
@@ -619,10 +627,10 @@ notes_engine_branch() {   # <port> <branch> <last released commit or nothing> <c
 }
 
 notes_launcher() {   # <port> <last released commit or nothing> <commit> <workspace commit>
-    printf 'DXLauncher for %s alone, at [`%s`](%s/deusex-launcher/commit/%s), the head of branch [`%s`](%s/deusex-launcher/tree/%s) that [Port Ex Machina](%s/port-ex-machina) pins ([`%s`](%s/port-ex-machina/commit/%s)). The engine is in [DXEngine'\''s releases](%s/DXEngine/releases); both together, in [Port Ex Machina'\''s](%s/port-ex-machina/releases).\n\n' \
+    printf 'DXLauncher for %s alone, at [`%s`](%s/dxlauncher/commit/%s), the head of branch [`%s`](%s/dxlauncher/tree/%s) that [Port Ex Machina](%s/port-ex-machina) pins ([`%s`](%s/port-ex-machina/commit/%s)). The engine is in [DXEngine'\''s releases](%s/DXEngine/releases); both together, in [Port Ex Machina'\''s](%s/port-ex-machina/releases).\n\n' \
         "$1" "${3:0:8}" "$OWNER_URL" "$3" "$1" "$OWNER_URL" "$1" "$OWNER_URL" "${4:0:8}" "$OWNER_URL" "$4" "$OWNER_URL" "$OWNER_URL"
     game_files
-    changes deusex-launcher "$2" "$3"
+    changes dxlauncher "$2" "$3"
 }
 
 game_files() {

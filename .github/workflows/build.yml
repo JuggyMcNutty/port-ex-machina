@@ -64,7 +64,7 @@ jobs:
           path: dist
           merge-multiple: true
 
-      # This repository's release, and DXEngine's and deusex-launcher's where
+      # This repository's release, and DXEngine's and dxlauncher's where
       # their code changed (scripts/ci.sh publish), by RELEASES_TOKEN, a
       # token that may write to them; what each holds, or gh's complaint, as
       # annotations, which the run's page shows to anyone.
