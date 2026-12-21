@@ -41,11 +41,18 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   `test_inno_corpus`; until a port's branch takes the feature's `.gitignore`, `reference` shows
   untracked in its worktree, never to be added. On each branch `dx.sh test` passes,
   windows-x86_64's under Wine too, its cross build is warning-free, and PortMaster's package
-  passes its checks; GOG's real installer unpacks through the window to innoextract's 290 files.
-  Not run: the devices (the Air X, a PortMaster handheld, the console) and Windows itself. With
-  the owner's go-ahead: each port's branch fast-forwarded to its `gog-installer` branch
-  (`git merge --ff-only`), a line for each port in `RELEASE-NOTES.md`, then the push and the
-  pins (port-ex-machina-release).
+  passes its checks; GOG's real installer, through the first run's window to Your profile,
+  unpacks the same 290 files, byte for byte, on linux-x86_64 (Xvfb; then played on DXEngine,
+  DXController's `DeusEx.u` made from the unpacked one), on Windows 11 in the VM (NTFS;
+  `GetDiskFreeSpaceExW` refusing a drive with no room) and on the R36H (exFAT, 640x480, in 62 s;
+  then played there), each run's shots and logs in
+  `build/scratch-keep/gog-installer-2026-12-20/`. Not run: the Air X (its wireless debugging
+  off) and the console (off). The owner's to decide: on PortMaster, with the installer alone in
+  `gamedata`, The game's first row, which has the focus, is `gamedata` in red, no game there,
+  and the installer the second; focusing the installer where `--game`'s folder holds no game is
+  a change to the feature, before its push or after. With the owner's go-ahead: each port's
+  branch fast-forwarded to its `gog-installer` branch (`git merge --ff-only`), a line for each
+  port in `RELEASE-NOTES.md`, then the push and the pins (port-ex-machina-release).
 
 - **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
   `xbox360` and `android` apps run there, the fix having changed their host builds alone.
