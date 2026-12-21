@@ -33,24 +33,24 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
 - **GOG's installer unpacked by DXLauncher** (the owner's approval of its plan, 2026-12-20): a
   player with no PC gives the launcher GOG's offline installer, and the first run unpacks the
   game from it, on every port but the recreation's `main`. Committed on local branches of their
-  own, not yet on the ports' branches: `gog-installer` on linux-x86_64's `1762dea` (13 commits,
-  `7024a6d` to `823f912`), and on each other port's head its cherry-pick, tailoring and docs as
-  `gog-installer-<port>`: linux-aarch64 `16b20aa`, windows-x86_64 `8cfcc52`, android `aa193a3`,
-  portmaster `db3791c`, xbox360 `a9de33f`. This repository's `d79c1b9`, on `main`, links
-  `reference/` into each launcher checkout and has CI skip `test_installer_gog` and
-  `test_inno_corpus`; until a port's branch takes the feature's `.gitignore`, `reference` shows
-  untracked in its worktree, never to be added. On each branch `dx.sh test` passes,
-  windows-x86_64's under Wine too, its cross build is warning-free, and PortMaster's package
-  passes its checks; GOG's real installer, through the first run's window to Your profile,
-  unpacks the same 290 files, byte for byte, on linux-x86_64 (Xvfb; then played on DXEngine,
-  DXController's `DeusEx.u` made from the unpacked one), on Windows 11 in the VM (NTFS;
-  `GetDiskFreeSpaceExW` refusing a drive with no room) and on the R36H (exFAT, 640x480, in 62 s;
-  then played there), each run's shots and logs in
-  `build/scratch-keep/gog-installer-2026-12-20/`. Not run: the Air X (its wireless debugging
-  off) and the console (off). The owner's to decide: on PortMaster, with the installer alone in
-  `gamedata`, The game's first row, which has the focus, is `gamedata` in red, no game there,
-  and the installer the second; focusing the installer where `--game`'s folder holds no game is
-  a change to the feature, before its push or after. With the owner's go-ahead: each port's
+  own, not yet on the ports' branches: `gog-installer` on linux-x86_64's `1762dea` (17 commits,
+  `7024a6d` to `414cb0a`), and on each other port's head its cherry-picks, tailoring and docs as
+  `gog-installer-<port>`: linux-aarch64 `6a0c856`, windows-x86_64 `0df2f3b`, android `ecdeb47`,
+  portmaster `efe5426`, xbox360 `c56a2ac` (its own: `dxl_fs_replace` giving `game:` by its device
+  path, as the console refuses a rename into another folder through `game:`). The game focuses
+  the installer where `--game`'s folder holds no game (the owner's choice). This repository's
+  `d79c1b9`, on `main`, links `reference/` into each launcher checkout and has CI skip
+  `test_installer_gog` and `test_inno_corpus`; until a port's branch takes the feature's
+  `.gitignore`, `reference` shows untracked in its worktree, never to be added. On each branch
+  `dx.sh test` passes, windows-x86_64's under Wine too, its cross build is warning-free, and
+  PortMaster's package passes its checks. GOG's real installer, through the first run's pages,
+  unpacks the same 290 files, byte for byte, and the game plays from them: on linux-x86_64
+  (Xvfb; DXController's `DeusEx.u` made from the unpacked one), on the R36H (exFAT) and the
+  Brick, on the Air X (into Games/DeusEx, the owner's copy there moved aside for the run and
+  put back) and on the Xbox 360 (into `game:/Game`, in 2 min 17 s); on Windows 11 in the VM
+  (NTFS; `GetDiskFreeSpaceExW` refusing a drive with no room) at the heads before the focus and
+  the move up's change. Each run's shots and logs are in
+  `build/scratch-keep/gog-installer-2026-12-20/`. With the owner's go-ahead: each port's
   branch fast-forwarded to its `gog-installer` branch (`git merge --ff-only`), a line for each
   port in `RELEASE-NOTES.md`, then the push and the pins (port-ex-machina-release).
 
