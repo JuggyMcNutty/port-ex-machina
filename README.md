@@ -24,8 +24,9 @@ None of the game's files are included. Made with AI assistance.
   [Surreal Engine](https://github.com/dpjudas/SurrealEngine), each feature checked against the
   original by scripted runs of both engines; on Vulkan, OpenGL or OpenGL ES, or on the CPU alone
   where the GPU has no driver, with a gamepad or a keyboard and mouse.
-- **A launcher made for it.** DXLauncher finds the game and keeps each way of playing in a
-  profile, with its own settings, saves and screenshots; multiplayer, mods with no code of
+- **A launcher made for it.** DXLauncher finds the game, or unpacks it from GOG's offline
+  installer with no PC needed, and keeps each way of playing in a profile, with its own settings,
+  saves and screenshots; multiplayer, mods with no code of
   their own ([which play](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)),
   dsgls's DXController for full controller support, recovery after a crash and a big screen
   for the television, all in the game's own look and sound.

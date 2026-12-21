@@ -14,46 +14,6 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   owner's, 2026-12-19). Next: the PortMaster-New pull request, the owner's, its
   testers for the firmwares not run here.
 
-- **Committed, not pushed** (the owner's go-ahead due; then the pins, `LAUNCHER-PIN.txt`'s
-  `trimui-smartpro` line dropped in the working tree for the pins' commit): DXEngine `main`
-  `49c118ab` (docs), `f757a572` (the pad's shift, the d-pad round the wheels, an Axis's
-  `RAMP=`), `b0943054` (the profiling hooks re-based); `xbox360` `24bdd146` and `android`
-  `197a2e77` (main's doc lines), then `main` merged into each, `cfc8ef95` and `ad57093d`;
-  dx-reverse-info `054269c`;
-  dxlauncher `portmaster` `82d9c12` (the layout for one stick or none), `5763c6d` (every map
-  under each preset, the package's licences and README, device-sh.sh, zip-check.sh),
-  `0a3f6fd` (LPORT.40 among its known defects) and `c0abb53` (the Brick's every map under each
-  preset, the defaults kept), and each
-  branch's README for its players (`main` `8b666d8`, `linux-x86_64` `1762dea`, `linux-aarch64`
-  `c061d4e`, `windows-x86_64` `227f531`, `xbox360` `394969d` and `13d440a`, `android` `a98d3b6`); this
-  repository's
-  retirement of the Smart Pro's build, the release-notes guard (`scripts/ci.sh notes`) and
-  `RELEASE-NOTES.md`; and GOG's installer's `d79c1b9` (below).
-
-- **GOG's installer unpacked by DXLauncher** (the owner's approval of its plan, 2026-12-20): a
-  player with no PC gives the launcher GOG's offline installer, and the first run unpacks the
-  game from it, on every port but the recreation's `main`. Committed on local branches of their
-  own, not yet on the ports' branches: `gog-installer` on linux-x86_64's `1762dea` (17 commits,
-  `7024a6d` to `414cb0a`), and on each other port's head its cherry-picks, tailoring and docs as
-  `gog-installer-<port>`: linux-aarch64 `6a0c856`, windows-x86_64 `0df2f3b`, android `ecdeb47`,
-  portmaster `efe5426`, xbox360 `c56a2ac` (its own: `dxl_fs_replace` giving `game:` by its device
-  path, as the console refuses a rename into another folder through `game:`). The game focuses
-  the installer where `--game`'s folder holds no game (the owner's choice). This repository's
-  `d79c1b9`, on `main`, links `reference/` into each launcher checkout and has CI skip
-  `test_installer_gog` and `test_inno_corpus`; until a port's branch takes the feature's
-  `.gitignore`, `reference` shows untracked in its worktree, never to be added. On each branch
-  `dx.sh test` passes, windows-x86_64's under Wine too, its cross build is warning-free, and
-  PortMaster's package passes its checks. GOG's real installer, through the first run's pages,
-  unpacks the same 290 files, byte for byte, and the game plays from them: on linux-x86_64
-  (Xvfb; DXController's `DeusEx.u` made from the unpacked one), on the R36H (exFAT) and the
-  Brick, on the Air X (into Games/DeusEx, the owner's copy there moved aside for the run and
-  put back) and on the Xbox 360 (into `game:/Game`, in 2 min 17 s); on Windows 11 in the VM
-  (NTFS; `GetDiskFreeSpaceExW` refusing a drive with no room) at the heads before the focus and
-  the move up's change. Each run's shots and logs are in
-  `build/scratch-keep/gog-installer-2026-12-20/`. With the owner's go-ahead: each port's
-  branch fast-forwarded to its `gog-installer` branch (`git merge --ff-only`), a line for each
-  port in `RELEASE-NOTES.md`, then the push and the pins (port-ex-machina-release).
-
 - **The CMake 4.5 fix on the console and the Air X** (the owner's, 2026-12-19): the release's
   `xbox360` and `android` apps run there, the fix having changed their host builds alone.
 
@@ -88,11 +48,10 @@ the road ahead is [`ROADMAP.md`](ROADMAP.md).
   upstream as [dsgls/DXController#9](https://github.com/dsgls/DXController/pull/9) (branch
   `multiplayer-screens-nav`, on dsgls's `master`, the same scripts), not run on the original
   `DeusEx.exe`: should dsgls take it and release, the launchers'
-  `cmake/deps.lock` can go back to his release. On the Air X from this session: the app's
-  DXController.u (its files folder's app-data/dxcontroller) the fork's (v1.6.1's kept as
-  `.v161`; the next APK install copies the same file), and the default profile's `DeusEx.ini`
-  with `[DXController.DXControllerDebug] bNavDebugLog=True` added (the ini before kept as
-  `DeusEx.ini.before-navlog`): put back, or left, as the owner likes.
+  `cmake/deps.lock` can go back to his release. On the Air X: the app's DXController.u (its
+  files folder's app-data/dxcontroller) the fork's, which each APK install copies there (v1.6.1's,
+  kept beside it as `.v161`, went when a test build's install copied the folder again,
+  2026-12-20).
 - **The "run due" items** ([ROADMAP.md](ROADMAP.md)): the tools are installed (weston, cage,
   mutter, fcitx5 with Mozc; Xvfb at `:77` for X11 runs, lavapipe for Vulkan); WIN.46's uinput
   device, `tools/dxcap/scroll2d.py`, is written beside `MouseLookConsole`, its run not made.
@@ -135,7 +94,8 @@ The launcher's `xbox360` branch:
   branch's `docs/LAUNCHER.md`, the engine's features still naming `audit-natives`.
 - **`DXLauncher.args`' words taken again at every hand-back** (`L1` C11): a development file's.
 - **No host test of the console's pages** -- Welcome, Home and Mods as the console cuts them,
-  the still pad -- nor of `src/platform/xbox360/`'s files but the game's start (`L2` 9).
+  the still pad -- nor of `src/platform/xbox360/`'s files but the game's start and
+  `src/platform/xbox360/fs.c`'s rename (`test_xbox360_fs`) (`L2` 9).
 - **`xbdm.py`'s sync trusts its manifest** for a file present at its size (`L3` C6).
 
 ### Suspected, for a run on the console

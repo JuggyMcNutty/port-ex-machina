@@ -87,8 +87,11 @@ Island on Vulkan at some 40 frames a second on the handheld; its CI builds the A
 with the owner's release key and checks it ([CI](docs/DEVELOPMENT.md#ci)). PortMaster's
 handhelds play one package, `DX-portmaster.zip` (the launcher's branch `portmaster`, built to
 PortMaster-New's rules): on the TrimUI Smart Pro under spruceOS and the R36H under dArkOS4Clone,
-and on the TrimUI Brick, which has no sticks, by the mod's layout reshaped for a d-pad. The
-road to 1.0 is
+and on the TrimUI Brick, which has no sticks, by the mod's layout reshaped for a d-pad. On every
+port, a player with no PC gives DXLauncher GOG's offline installer of the game, and its first
+run unpacks the game from it
+([GOG's installer](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/docs/LAUNCHER.md#the-first-run)).
+The road to 1.0 is
 [`docs/ROADMAP.md`](docs/ROADMAP.md), the 1.0 release deferred by the owner; what is in
 progress, [`docs/HANDOFF.md`](docs/HANDOFF.md).
 The engine, [DXEngine](https://github.com/JuggyMcNutty/DXEngine) on branch `main`,

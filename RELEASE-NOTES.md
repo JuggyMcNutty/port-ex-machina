@@ -36,6 +36,18 @@
 
 ## Every platform
 
+- **GOG's installer instead of the game**: with no PC to run it on, give DXLauncher GOG's
+  offline installer of Deus Ex, `setup_deus_ex_*.exe`, and its first run unpacks the game from
+  it, once it has checked there is room for its 760 MB; the installer stays, to delete:
+  - Linux and Windows: the installer in your `Downloads` or home folder, or a folder you show it
+    with **Browse...**; the game goes into `Deus Ex` beside it, or **Another folder...**.
+  - Android: the installer in the device's `Download` folder, where your browser saves it; the
+    game goes into Games/DeusEx.
+  - PortMaster's handhelds: the installer alone in the package's `gamedata`; the game goes
+    there.
+  - Xbox 360: the installer in the `Game` folder beside the titles, renamed
+    `setup_deus_ex_goty.exe`, as the console's drive takes names of 42 characters at most; the
+    game goes there.
 - **The ports' pages, rewritten for players**: the READMEs for Linux, Windows, Android and the
   Xbox 360 now say what each needs, how to install, update and remove it, the first run, the
   controls, where your files are, and each platform's gotchas
