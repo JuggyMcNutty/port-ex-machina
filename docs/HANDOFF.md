@@ -43,12 +43,6 @@ device stands is the devices' table in the branch's
     set in a scratch copy of the profile, the engine a hooks build beside it, EmulationStation
     stopped for it, which `tools/profile-maps.sh`, spruceOS's, does not do.
 
-### CI
-
-- **The runners' decimal comma**: `ports.yml` makes the locale `de_DE.UTF-8` on a runner for
-  the launcher's decimal-comma tests ([CI](DEVELOPMENT.md#ci)). Not yet run on GitHub: the
-  next run's log has the step, or its warning where a runner cannot make the locale.
-
 ### The Xbox 360
 
 - **Runs due**: LPORT.27's second mod (its `-2`), then NET.49's and AUD.30's, by

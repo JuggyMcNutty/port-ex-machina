@@ -17,7 +17,8 @@ An ID is an open item of [`bugs.md`](bugs.md).
 - **The "run due" item** a desktop run proves: REN.79 (a machine with two GPUs).
 - **The launchers' core**: LCORE.46 (a number of 128 bytes or more in an ini, read short under a
   locale with a decimal comma).
-- **CI's runner**: X.25, Windows' tests under Wine that hang there now and then.
+- **CI's runner**: X.25, Windows' tests under Wine that hang there now and then; X.28, the
+  controller wizard's timed UI script, which a stall of the runner fails.
 - **The tests' display**: LPORT.44 (Windows' tests under Wine are given the desktop's display
   here, one showing a small window for under a second).
 - **CI's scripts**: X.26's and X.27's runs, each a pull request -- into a launcher branch, its
