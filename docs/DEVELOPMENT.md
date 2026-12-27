@@ -36,7 +36,7 @@ its one `maybe-uninitialized`. OpenMPT and OpenAL Soft are projects of their own
 | What runs | Where it draws |
 |---|---|
 | `scripts/dx.sh test <port>`: a launcher branch's host tests | nowhere: the UI scripts on SDL's offscreen window, the rest with no window ([how it is tested](https://github.com/JuggyMcNutty/dxlauncher/blob/linux-x86_64/docs/LAUNCHER.md#how-it-is-tested)). `DXL_UI_ON_DESK=1` puts a UI script's run on the desktop, to watch it |
-| `scripts/dx.sh test windows-x86_64`: the same tests cross-built, under Wine | on the display Wine is given: an Xvfb on CI's runner; here the desktop's, where one test shows a small window for under a second ([LPORT.44](bugs.md#lport-the-launchers-ports-win32-portmasters-package-android-the-xbox-360-the-sysroots)) |
+| `scripts/dx.sh test windows-x86_64`: the same tests cross-built, under Wine | on an Xvfb of their own, which the port's `port_test` starts and ends, here and on CI's runner alike ([how it is tested](https://github.com/JuggyMcNutty/dxlauncher/blob/windows-x86_64/docs/LAUNCHER.md#how-it-is-tested)) |
 | `scripts/recreation.sh check`: the recreation's live check | on an Xvfb of its own |
 | the engines' scripted runs, DXEngine's `tools/dxcap.sh` | on an Xvfb of their own, by its `tools/dxcap/vfb.sh`. The desktop's display is for the GPU's own picture and frame rate or a Wayland backend, each such run the owner's to allow ([the display](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-display)) |
 
@@ -102,7 +102,7 @@ Its packages, with pacman's multilib repository enabled:
 | the harness and `recreation.sh check` | `xdotool`, ImageMagick, gdb, Python 3 (pyenv's, below) |
 | the harness's `DXCAP_FPS` | MangoHud (`mangohud`, `lib32-mangohud`) |
 | the software device against Mesa's CPU drivers | `vulkan-swrast`, Mesa's lavapipe ([the software device](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-software-device)) |
-| the recreation's private display and the harness's | `xorg-server-xvfb` ([the display](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-display)) |
+| the recreation's private display, the harness's, and the one Windows' tests under Wine draw on | `xorg-server-xvfb` ([the display](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/DEVELOPMENT.md#the-display)) |
 | the harness's runs under a Wayland compositor | `sway`, `weston`, `cage` and `mutter` |
 | the harness's runs under an input method | `fcitx5` with its Chinese addons and Mozc |
 | deploying | `sshpass` |

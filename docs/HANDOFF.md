@@ -1,9 +1,18 @@
 # Handoff
 
-Where the work stands for the next session: what is in progress, and the Xbox 360 code
-review's open items. A plan: each item is deleted as it is done, and the file with the last
-([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s;
-the road ahead is [`ROADMAP.md`](ROADMAP.md).
+Where the work stands for the next session: what is pushed and waits for its pin, what is in
+progress, and the Xbox 360 code review's open items. A plan: each item is deleted as it is
+done, and the file with the last ([docs](DEVELOPMENT.md#docs)). The rules it works under are
+[`../AGENTS.md`](../AGENTS.md)'s; the road ahead is [`ROADMAP.md`](ROADMAP.md).
+
+## Pushed, not pinned
+
+dxlauncher's `windows-x86_64` is one commit past its pin: LPORT.44's fix, the port's tests
+under Wine drawing on an Xvfb of their own. It changes nothing in a player's app.
+
+- **The owner's to rule**: its pin now, which builds every port and publishes a release with
+  notes of its own, or with the next release's pins.
+- Until it is pinned, `scripts/dx.sh check` fails on that pin's line alone.
 
 ## In progress
 
