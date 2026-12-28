@@ -112,7 +112,6 @@ item below names its report.
   builds.
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
   playback and an HX travel, the map's collection within its load (`E5`).
-- **On GitHub**: a pull request's run in DXEngine or the launcher into an `xbox360` branch.
 
 ### Upstream
 
