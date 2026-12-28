@@ -19,8 +19,6 @@ An ID is an open item of [`bugs.md`](bugs.md).
   locale with a decimal comma).
 - **CI's runner**: X.25, Windows' tests under Wine that hang there now and then; X.28, the
   controller wizard's timed UI script, which a stall of the runner fails.
-- **CI's scripts**: X.26's and X.27's runs, each a pull request -- into a launcher branch, its
-  `plan` giving the port its own commit; into DXEngine's `android`, its run building android.
 
 ## 2. Mods
 

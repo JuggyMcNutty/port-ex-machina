@@ -261,7 +261,7 @@ build against the old ones.
 | Workflow | Runs on | Builds |
 |---|---|---|
 | this repository's `.github/workflows/build.yml` | a push to `main`, a pull request into it, by hand | every pinned port, then the release |
-| DXEngine's `.github/workflows/build.yml`, the same file on every branch | a pull request into `main` or a port's engine branch (`xbox360`), by hand | into `main`: every pinned port, `main` at the pull request's commit, a port's engine branch at its pin; into a port's engine branch: that port alone, the branch at the pull request's commit |
+| DXEngine's `.github/workflows/build.yml`, the same file on every branch | a pull request into `main` or a port's engine branch (`xbox360`, `android`), by hand | into `main`: every pinned port, `main` at the pull request's commit, a port's engine branch at its pin; into a port's engine branch: that port alone, the branch at the pull request's commit |
 | each launcher branch's `.github/workflows/build.yml`, the same file on every branch | a pull request into the branch, by hand | the branch's port; on `main`, the recreation |
 
 Each calls this repository's `.github/workflows/ports.yml`, every step of which is a script

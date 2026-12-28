@@ -8,11 +8,9 @@ done, and the file with the last ([docs](DEVELOPMENT.md#docs)). The rules it wor
 ## Pushed, not pinned
 
 dxlauncher's `windows-x86_64` is one commit past its pin: LPORT.44's fix, the port's tests
-under Wine drawing on an Xvfb of their own. It changes nothing in a player's app.
-
-- **The owner's to rule**: its pin now, which builds every port and publishes a release with
-  notes of its own, or with the next release's pins.
-- Until it is pinned, `scripts/dx.sh check` fails on that pin's line alone.
+under Wine drawing on an Xvfb of their own. It changes nothing in a player's app, so no release
+is made for it alone: the next release's pins take it (the owner's, 2026-12-27). Until then
+`scripts/dx.sh check` fails on that pin's line alone.
 
 ## In progress
 
