@@ -1,16 +1,9 @@
 # Handoff
 
-Where the work stands for the next session: what is pushed and waits for its pin, what is in
-progress, and the Xbox 360 code review's open items. A plan: each item is deleted as it is
-done, and the file with the last ([docs](DEVELOPMENT.md#docs)). The rules it works under are
-[`../AGENTS.md`](../AGENTS.md)'s; the road ahead is [`ROADMAP.md`](ROADMAP.md).
-
-## Pushed, not pinned
-
-dxlauncher's `windows-x86_64` is one commit past its pin: LPORT.44's fix, the port's tests
-under Wine drawing on an Xvfb of their own. It changes nothing in a player's app, so no release
-is made for it alone: the next release's pins take it (the owner's, 2026-12-27). Until then
-`scripts/dx.sh check` fails on that pin's line alone.
+Where the work stands for the next session: what is in progress, and the Xbox 360 code review's
+open items. A plan: each item is deleted as it is done, and the file with the last
+([docs](DEVELOPMENT.md#docs)). The rules it works under are [`../AGENTS.md`](../AGENTS.md)'s;
+the road ahead is [`ROADMAP.md`](ROADMAP.md).
 
 ## In progress
 
@@ -41,6 +34,11 @@ device stands is the devices' table in the branch's
     the release's package; that package's programs on the R36H and the Brick, beside the ones
     built here (their libraries, `DXEngine --version`, `dxl-cli --probe`); the engine's chain
     on Windows itself, on Android and on a firmware with no Vulkan loader.
+  - **Testers' runs due** of the release with the GL device's queue (DXEngine `51275d1e`): an
+    H700's rate, by Settings' Performance figures, whose OpenGL ES driver a player measured at 5
+    to 8 ms a write into a light map page (Ganimoth's patches, on an RG CubeXX); and an RG552
+    under AmberELEC, its exFAT card's profile made and OpenGL ES found by the launcher's probe
+    (dxlauncher `portmaster` `6d9adcf`).
   - **The owner's to rule**: whether the port asks for the `performance` governors itself
     while the game plays; whether half the mod's speed is right for the stick, not yet judged
     by hand.

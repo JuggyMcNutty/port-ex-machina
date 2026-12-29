@@ -2,8 +2,8 @@
 # verifies it, pin (after pushing an engine commit) moves it. The engine's docs/ENGINE.md.
 repo    https://github.com/JuggyMcNutty/DXEngine.git
 branch  main
-commit  a7ded65154d350bc37c4cd1d4f5bdfc36c58bff4
+commit  d4e98e5a2005f55ecfa7f073f2c9dc63ad2cc9a4
 # A port whose engine is a branch of its own: the port, the branch, its commit;
 # the branch is checked out beside the clone, in DXEngine-<branch>/.
-port    xbox360          xbox360          2e29c667c54208477878b685420c7b47231805dc
-port    android          android          2b9f9527963f70c403127306f8f910bfa9f7a698
+port    xbox360          xbox360          ab8a86dfb66997f58e2d12ee2bedf62de25a55bc
+port    android          android          e6d5aaecf68f4bb22986f817e02a62dce37ab8ce
