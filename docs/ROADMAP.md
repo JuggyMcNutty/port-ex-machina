@@ -30,6 +30,8 @@ An ID is an open item of [`bugs.md`](bugs.md).
 
 ## 3. The engine
 
+- **ENG.78**: DXController's wheels take the wrong slot when the stick is let go first: fixed in
+  the fork, its release and the pin in every launcher branch due.
 - **D3D11 to parity** with the Vulkan device (REN.96's run among it), then offered
   by windows-x86_64's launcher.
 - **One linux-aarch64 engine build** for every aarch64 device, PortMaster's package's among them.
@@ -56,6 +58,8 @@ An ID is an open item of [`bugs.md`](bugs.md).
     clocks not known);
   - LPORT.42 (the right stick too quick there; a new profile begins at half the mod's speed,
     not yet judged by hand);
+  - LPORT.45 (the game's screens cut at the sides on a square panel: Performance's scale, the
+    owner's to rule);
   - LUI.26 (the launcher's pages reflowed for 640x480 screens; the owner's, later);
   - WIN.65 (the game's UI past a 640x480 screen's edges).
 

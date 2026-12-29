@@ -74,6 +74,10 @@ this machine alone.
   and `build-dxcontroller.sh`, which builds `DXController.u` under Proton against v1.6.1's
   `DeusEx.u` (`build/dxcap/dxc/`); `padpress.sh` presses the Air X's own pad over adb
   (`sendevent`).
+- **Next, `v1.6.1-pem.2`** ([bugs.md](bugs.md)'s ENG.78, the wheels' slot): committed in the
+  clone, not pushed; its zip is ready in `build/dxcontroller-src/rel/`. The owner's go-ahead due
+  for the push and the release, then each launcher branch's `cmake/deps.lock`, and for the
+  offer upstream (branch `wheel-stick-release`).
 - **Not solved**: UCC's batchexport of the stock source asserts in its class exporter, cause
   not found. A change to the fork's `build/dxcontroller-src/src/DeusEx/Classes` overlay needs
   that solved first.
