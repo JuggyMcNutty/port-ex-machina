@@ -27,6 +27,8 @@ An ID is an open item of [`bugs.md`](bugs.md).
   (DXEngine's `tools/dxcap.sh`, `DXCAP_SOURCE_INI`): the menu's flyby and a new game's first
   map alike but for what NATIVES.md says. Next: each played further, a mission's length,
   against the original.
+- **Revision and The Nameless Mod**, whose DLLs' code DXEngine has yet to carry:
+  [`plans/revision-tnm.md`](../plans/revision-tnm.md), the desktops first, then the other ports.
 
 ## 3. The engine
 
