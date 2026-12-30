@@ -94,8 +94,8 @@ and the owner is told what is ready. Nothing is pushed or pinned without the go-
 
 - **GOG's installer holds no Revision**: `revision_1.6.3.0` is in its file's name alone. Steam's
   is the one copy here.
-- **ModDB** answers a download with a browser's challenge: the standalone TNM is the owner's to
-  fetch.
+- **ModDB's standalone TNM** (`The_Nameless_Mod_Installer_2025-11-5_1723.exe`) has not been updated
+  since: the Workshop's copy is the one matched.
 - **TNM's ini names the game's own** `GameEngine`, `Render`, `ViewportManager` and audio: `RF.dll`
   and `RenderExt.dll` lie in its folder, and nothing in the ini loads them.
 - **RF's `LoadMap`** (10 KB) is the game engine's written again, as are its `Browse`, `SaveGame`
@@ -116,8 +116,6 @@ DXLauncher on linux-x86_64 and windows-x86_64.
 - [ ] **The owner's play by hand**: each mod's campaign, or a mission's length of it, on
       linux-x86_64: the conversations, the fights and the sound by ear, which no scripted run
       judges.
-- [ ] **The Nameless Mod standalone**, from ModDB, fetched by the owner: inventoried beside the
-      Workshop's, imported, its first map run.
 - [ ] **On Windows itself**: each mod's menu and first map in the virtual machine.
 - [ ] **The other ports** (handhelds, Android, the Xbox 360): the launcher's change
       cherry-picked, memory and speed with HDTP and New Vision measured first.
