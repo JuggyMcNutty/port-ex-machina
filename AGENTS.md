@@ -127,13 +127,7 @@ progress, [`docs/HANDOFF.md`](docs/HANDOFF.md).
   Never: `Editor.dll`, `Window.dll`'s code, the Glide, Metal and SGL drivers, `Setup.exe`, the
   GOG DLL, `RGalaxy.dll`.
 - **Mods**: the abandoned ones (HX, HXFix, Hotel Carone, The Zodiac) are read as the game's DLLs
-  are, when a need comes up. Of the active ones (Deus Ex Randomizer, GMDX, Transcended, Revision,
-  The Nameless Mod, Vanilla? Madder.) and the libraries they ship, nothing goes in a repository or
-  is published: their content is played as it ships. One with native code of its own (Revision, The
-  Nameless Mod, Vanilla? Madder.) does not play: its natives, and what its DLLs change in the
-  engine, are its developers' work, not possible without their permission. Running them from the
-  player's own DLLs (a mod loader) is set aside: what such a DLL changes in the original engine
-  reaches only the loader's copy
+  are, when a need comes up
   ([mods](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)).
 - **DXController with every app**: dsgls's controller mod (GPLv3 or later) plays the game
   unless a profile's option says no. Its `DXController.u` is our fork's build
