@@ -23,10 +23,8 @@ An ID is an open item of [`bugs.md`](bugs.md).
 ## 2. Mods
 
 - **The ones with no natives**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended, and HX, each run side by side with the original from its DXLauncher profile
-  (DXEngine's `tools/dxcap.sh`, `DXCAP_SOURCE_INI`): the menu's flyby and a new game's first
-  map alike but for what NATIVES.md says. Next: each played further, a mission's length,
-  against the original.
+  Transcended, and HX, are the original's by scripted runs of every map, their menus, saves
+  and travel. Next: each played a mission's length by hand.
 - **Revision and The Nameless Mod** play on the desktops, their maps, saves, menus and net play
   as the original's by scripted runs. Next: each played by hand, then the other ports
   ([`plans/revision-tnm.md`](../plans/revision-tnm.md)).

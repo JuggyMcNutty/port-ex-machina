@@ -204,10 +204,8 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   and features, then offered by its launcher, its GPU probe naming the D3D11 adapter
   ([where it stands](https://github.com/JuggyMcNutty/DXEngine/blob/main/README.md#for-advanced-users)).
 - **Mods with no natives of their own**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended each import into DXLauncher's Mods and play their menu and a new game's first map
-  side by side with the original (DXEngine's `tools/dxcap/mods.sh`); next, each played a
-  mission's length against the original. HX's co-op plays through DXLauncher, the original's
-  `HX.exe` joining DXEngine's host too.
+  Transcended, and HX's co-op, are the original's by scripted runs, map by map, in menus, saves
+  and travel (DXEngine's `tools/dxcap/mods.sh`); next, each played a mission's length by hand.
 - **Revision and The Nameless Mod** (the owner's, 2026-12-29) play on linux-x86_64 and
   windows-x86_64 as the original by scripted runs
   ([what was run](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods));
