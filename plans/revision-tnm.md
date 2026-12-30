@@ -102,60 +102,27 @@ and the owner is told what is ready. Nothing is pushed or pinned without the go-
   and ten natives (1000, 1050, 1051, 1410, 2051, 3001, 3011, 3012, 3016, 3093): read against the
   game's for what differs.
 
-## Steps
+## Done
 
-### 0. The rule and the ground
+Each piece, how it was proven and what differs by choice is
+[NATIVES.md's Mods](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods);
+what the DLLs do, dx-reverse-info's docs. In short: both mods' natives (the audit at 0), RF's
+game engine, RenderExt, the achievements and Ogg music, every mode and option of Revision, 219
+maps, menus, saves both ways, travel, Revision's net play both ways, and the import into
+DXLauncher on linux-x86_64 and windows-x86_64.
 
-- [x] Remove the active/abandoned rule: `AGENTS.md` Decided ("Mods" reworded: any mod's DLLs
-      read when a need comes up; "Never" keeps what it lists of the game's own),
-      `reference/mods/README.md`, dx-reverse-info's `README.md`, NATIVES.md's wording.
-- [x] AGENTS.md's To do and ROADMAP.md: this work as an item, the other ports' part named.
-- [ ] Fetch ModDB's standalone TNM into `reference/mods/` and unpack GOG's Revision beside
-      it; inventory both (`reference/mods/_inventory/`), diff their binaries and packages against Steam's.
-- [x] The original side of the runs: `Revision.exe` and `TNM.exe` under Wine on the Xvfb
-      (GOG's copy if Steam's will not start without Steam); `mods.sh` given `revision`, `tnm`.
-- [x] A first run of each on DXEngine as it is, to list what stops it beyond the audit.
+## Steps left
 
-### 1. The shared framework
-
-- [ ] `Revision.exe` / `TNM.exe`: the launch, the `*Substitute` and `ObjectFixed` classes,
-      their command line and inis (`RevisionDefault.ini`), read and documented; the engine's.
-- [ ] The changed game DLLs: `Engine.dll`'s byte, `Extension.dll`'s 16, `ConSys.dll` rebuilt,
-      the SDK's `Core.dll`; 2063 from HX's. Done: 2063, and what the bytes of `Engine.dll` (the
-      brush tracker's room) and `Extension.dll` (a mouse move not doubled, DXEngine's for Revision
-      too) are. Next: the rest of `ConSys.dll`.
-- [x] `EngineI`: `GamePlatform`'s 25 natives and `InputDevice`; achievements and stats in a
-      file under the engine's own folder, the in-game lists working, no Steam or Galaxy.
-- [x] `DXOgg`: its 7 natives on the engine's audio, the intro and loop files, volume, position.
-- [ ] `RF`: its game engine, console, the natives classes, `LevelPatch`, the demo fix.
-- [ ] `RenderExt`: what it adds to `Render.dll`'s picture, each on its ini key.
-- [ ] `WinDrvLite`, `Window`, the ini's audio and render device classes: mapped to the
-      engine's own, their keys that change behaviour honoured.
-
-### 2. Revision
-
-- [ ] `Revision.dll`: `RevGameEngine` and `RevConsole`.
-- [ ] Imported into DXLauncher's Mods as a profile, Steam's and GOG's; the audit at 0.
-- [ ] Side by side: the menu, the intro, a new game's first map; then a mission's length;
-      then save, load and travel across maps.
-- [ ] Every mode: Revision's own, Biomod, Shifter, Human Renovation, Vanilla; HDTP and New
-      Vision on and off; both soundtracks.
-- [ ] Multiplayer: each engine hosting the other's client.
-- [ ] The campaign: scripted runs of each mission's start; the owner's play by hand.
-
-### 3. The Nameless Mod
-
-- [ ] `TNMNative` (25 natives, `tnmCanvas`), `TNMFU` (6, its hooks), `TNMSaveBugHotfix` (3),
-      TNM's `Render.dll`.
-- [ ] Imported as a profile from the Workshop item and from the standalone install.
-- [ ] The same ladder: menu, intro, first map, a mission's length, saves and travel,
-      multiplayer (`TNMMP.u`), the campaign's starts; the owner's play.
-
-### 4. After
-
-- [ ] windows-x86_64: the launcher's cherry-pick, its tests under Wine.
-- [ ] The other ports (handhelds, Android, the Xbox 360): a To do item, memory and speed with
-      HDTP and New Vision measured first.
+- [ ] **The owner's play by hand**: each mod's campaign, or a mission's length of it, on
+      linux-x86_64: the conversations, the fights and the sound by ear, which no scripted run
+      judges.
+- [ ] **The Nameless Mod standalone**, from ModDB, fetched by the owner: inventoried beside the
+      Workshop's, imported, its first map run.
+- [ ] **On Windows itself**: each mod's menu and first map in the virtual machine.
+- [ ] **The other ports** (handhelds, Android, the Xbox 360): the launcher's change
+      cherry-picked, memory and speed with HDTP and New Vision measured first.
+- [ ] **`ALAudio.dll`**, an audio device Revision ships and its ini does not name: its lip sync
+      and reverb settings read if the owner wants them.
 
 ## Verification
 

@@ -208,11 +208,12 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
   side by side with the original (DXEngine's `tools/dxcap/mods.sh`); next, each played a
   mission's length against the original. HX's co-op plays through DXLauncher, the original's
   `HX.exe` joining DXEngine's host too.
-- **Revision and The Nameless Mod** (the owner's, 2026-12-29), to parity with the original: their
-  DLLs read and documented, DXEngine's code for them, their campaigns, Revision's modes, net play,
-  achievements and stats kept locally, RenderExt's picture; linux-x86_64 and windows-x86_64 first,
-  the other ports after, memory and speed measured there first. The steps:
-  [`plans/revision-tnm.md`](plans/revision-tnm.md).
+- **Revision and The Nameless Mod** (the owner's, 2026-12-29) play on linux-x86_64 and
+  windows-x86_64 as the original by scripted runs
+  ([what was run](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods));
+  what is due, the owner's play by hand of each and then the other ports, memory and speed
+  with HDTP and New Vision measured there first, is
+  [`plans/revision-tnm.md`](plans/revision-tnm.md)'s.
 - **The Xbox 360 port**:
   - **By hand on the console**: a new game from DXLauncher's menu played there (the runs that
     reproduced its end at Liberty Island's start are within the title's memory: bugs.md

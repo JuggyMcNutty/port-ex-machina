@@ -26,8 +26,8 @@ None of the game's files are included. Made with AI assistance.
   where the GPU has no driver, with a gamepad or a keyboard and mouse.
 - **A launcher made for it.** DXLauncher finds the game, or unpacks it from GOG's offline
   installer with no PC needed, and keeps each way of playing in a profile, with its own settings,
-  saves and screenshots; multiplayer, mods with no code of
-  their own ([which play](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)),
+  saves and screenshots; multiplayer, mods, Revision and
+  The Nameless Mod among them ([which play](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)),
   dsgls's DXController for full controller support, recovery after a crash and a big screen
   for the television, all in the game's own look and sound.
 - **Linux, Windows, Android, handhelds and a console.** Desktop Linux on x86_64, Linux on
