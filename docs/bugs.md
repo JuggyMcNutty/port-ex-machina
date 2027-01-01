@@ -46,7 +46,7 @@ open item is said:
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 2 |
+| [REN](#ren-the-renderer) | the renderer | 4 |
 | [AUD](#aud-the-audio) | the audio | 1 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 10 |
 | [WIN](#win-the-game-window) | the game window | 1 |
@@ -110,6 +110,8 @@ owner rules.
 |---|---|---|---|
 | REN.79 | Fixed (DXEngine a09a2738; the launchers' c16bd12 and its picks), the choice between two GPUs' run due: no setting named the GPU the Vulkan device takes, the first after its sort, discrete first, whatever the system prefers (`DXGPU/src/vulkanbuilders.cpp`). `Settings.json`'s `RenderDevice` has `Device`, a GPU's name or a part of it: the GPU of that very name, else the first whose name holds it, the CPU driver never matched, one that matches none logged with the GPUs that are fit; Settings' Graphics page offers Automatic and each GPU the probe names (`vulkan-device` in the engine's `--version`). Run here, one GPU and llvmpipe: a part of its name takes it, a name none has and the CPU driver's are logged and the first taken. Two GPUs fit to draw, this machine has not. Every Vulkan port | On screen | Run due: a machine with two GPUs fit to draw: the GPU row lists both, and the log's `GPU taken` names the one chosen |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
+| REN.105 | 02_NYC_Bar's dark walls are about one level of 255 brighter than the original's, before gamma, in two of four lockstep pictures: 7% and 15% of those shots' brightness. It is in the lighting: with the client's `NoLighting` on, the two engines' walls are within 3%, ours the darker. Not the detail textures, the volumetric light, the shiny surfaces, the coronas nor the per-zone span buffers (the build before them gives the same), and `D3DDrv` and `OpenGLDrv` agree. Cause not found | Two shots of one map | Run: `LockstepConsole`, `Shot=50` |
+| REN.106 | Under Revision's `RenderExt.dll` two actors count as drawn in one engine alone: 02_NYC_BatteryPark's `TrashCan8` on the first tick in DXEngine, 15_Area51_Bunker's `Barrel15` from tick 314 in the original. With the game's own `Render.dll` in the original the can agrees, so that one is a difference of `RenderExt.dll`'s not yet read; the barrel's could not be tried so, the original stopping on that map. Their `LastRenderTime` alone differs in 400 ticks | Two actors of two maps | Run: `LockstepConsole`, `LOCKSTEP_DRAWN` |
 
 ## AUD: the audio
 
