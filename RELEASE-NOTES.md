@@ -1,31 +1,31 @@
 ## Every platform
 
-- **The game's performance figures, from the launcher**: Settings, Display, Performance figures
-  shows them over the game: the frame rate, where a frame's time goes, or everything the
-  renderer counts. They are off until asked for.
-- **A memory card that takes no links** no longer stops the launcher at "The profile was not
-  made: cannot link", which a tester met on an RG552 under AmberELEC with an exFAT card.
+- **Closer to the original game**: how people, doors, lifts, projectiles and falling things
+  move, what characters hear, and what mirrors show were compared with the original moment by
+  moment over its whole campaign, and the differences found were put right. Characters no
+  longer hear noises from twice as far as they should.
+
+## Linux and Windows
+
+- **Mods play better, and more of them**: the aim is every mod. Those with native code of their
+  own are not tried on the other platforms yet.
+- **A mod that keeps its own settings file** keeps its own brightness and volumes.
 
 ## On OpenGL ES
 
-- **Faster**, the picture the same: the game sends a frame to the graphics driver in one go.
-  Frames a second from a level's start, the handhelds at their full clocks:
-
-  | Device | Liberty Island | Hong Kong's market | Area 51 |
-  |---|---|---|---|
-  | R36H | 20 to 24 | 22 to 25 | 55 to 70 |
-  | TrimUI Smart Pro | 27 to 29 | 32 to 35 | 58 to 59 |
-  | Mangmi Air X (Android) | 17 to 29 | not measured | not measured |
-
-  The game on Vulkan runs as before. Thanks to
-  [Ganimoth](https://github.com/Ganimoth), who found what slowed these handhelds and sent
-  [patches](https://github.com/Ganimoth/port-ex-machina/tree/performance-patches/patches)
-  measured on an Anbernic RG CubeXX: this is the first of them, its frame queue, reworked for
-  every device.
-- **Some 10 MB less memory** on the R36H and the Smart Pro.
+- **Faster on handhelds whose graphics driver is slow to change a lit surface**, the picture the
+  same. An Anbernic RG CubeXX, from a level's start, by the contributor's own measurements: 23 to
+  29 frames a second on Liberty Island, 34 to 40 in Hong Kong's market, 30 to 44 in Battery Park.
+  On a TrimUI Smart Pro, Liberty Island goes from 29 to 31; an R36H gains nothing from it.
 
 ## PortMaster's handhelds
 
-- **The launcher looks further for OpenGL ES** where a firmware draws straight to the screen, so
-  that it is found and chosen without being set by hand. It is written for AmberELEC, whose
-  RG552 reported no graphics driver, and not yet run there.
+- **Square screens**: a new profile no longer cuts the game's text off at the left and right
+  edges. A profile made before keeps its render scale: make a new one, or raise it in Settings.
+
+## Thanks
+
+- [Knifethrower](https://github.com/Knifethrower) wrote this release's OpenGL ES speed-up and
+  measured it on three handhelds
+  ([DXEngine's pull request 3](https://github.com/JuggyMcNutty/DXEngine/pull/3)).
+- [Ganimoth](https://github.com/Ganimoth) first found the slow lit surfaces behind it.
