@@ -37,7 +37,7 @@ An ID is an open item of [`bugs.md`](bugs.md).
 ## 4. The devices
 
 - **The Xbox 360**:
-  - 30 frames a second at 720p;
+  - 30 frames a second at 720p; REN.107 (the frame some 0.4 ms longer than it was);
   - NET.49, AUD.30, ENG.68, ENG.70, ENG.76, X.19, LUI.25;
   - LPORT.27's run on the console;
   - the "owner's play due" items: ENG.62, ENG.67, ENG.69, ENG.71, ENG.72, LUI.23, LUI.24;

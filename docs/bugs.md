@@ -46,7 +46,7 @@ open item is said:
 | [DX](#dx-deusexs-natives) | DeusEx's natives | 0 |
 | [EXT](#ext-the-window-tree-extension) | the window tree (Extension) | 0 |
 | [NET](#net-the-network) | the network | 1 |
-| [REN](#ren-the-renderer) | the renderer | 4 |
+| [REN](#ren-the-renderer) | the renderer | 5 |
 | [AUD](#aud-the-audio) | the audio | 1 |
 | [ENG](#eng-the-engine-its-input-and-its-config) | the engine, its input and its config | 10 |
 | [WIN](#win-the-game-window) | the game window | 1 |
@@ -112,6 +112,7 @@ owner rules.
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
 | REN.105 | 02_NYC_Bar's dark walls are about one level of 255 brighter than the original's, before gamma, in two of four lockstep pictures: 7% and 15% of those shots' brightness. It is in the lighting: with the client's `NoLighting` on, the two engines' walls are within 3%, ours the darker. Not the detail textures, the volumetric light, the shiny surfaces, the coronas nor the per-zone span buffers (the build before them gives the same), and `D3DDrv` and `OpenGLDrv` agree. Cause not found | Two shots of one map | Run: `LockstepConsole`, `Shot=50` |
 | REN.106 | Under a mod's `RenderExt.dll` three actors count as drawn in one engine alone or at another tick: 02_NYC_BatteryPark's `TrashCan8` on the first tick in DXEngine, 15_Area51_Bunker's `Barrel15` from tick 314 in the original. With the game's own `Render.dll` in the original the can agrees, so that one is a difference of `RenderExt.dll`'s not yet read; the barrel's could not be tried so, the original stopping on that map. The third, 05_NYC_UNATCOHQ's `plant40`, is last drawn a tick apart at tick 196, thought the same and not traced. Their `LastRenderTime` alone differs in 400 ticks | Three actors of three maps | Run: `LockstepConsole`, `LOCKSTEP_DRAWN` |
+| REN.107 | A frame is 0.3 to 0.6 ms longer than at DXEngine `d4e98e5a`, since the walk and the meshes' poses were made the original's: the Xbox 360 38.0 to 38.3 ms on Liberty Island and 38.2 to 38.7 in Hong Kong's market; on Vulkan the Smart Pro 28.9 to 29.5 and 27.7 to 28.0; on OpenGL ES the R36H 41.0 to 41.6 and 40.5 to 40.8. It was some 2 ms on the Xbox 360 until `5ee49453` had the walk take a zone portal's rows, and a mesh's draw its pose, as the workers made them. What is left is not traced: on the handhelds the hooks put it in the visibility walk and the scripts | Under a frame a second | Run, 2027-01-01: `PerfConsole` on the Xbox 360, no hooks, two or three runs of each engine by turns; the hooks' logs on the Smart Pro and the R36H, the means of whole runs, two or three of each |
 
 ## AUD: the audio
 
