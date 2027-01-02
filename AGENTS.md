@@ -126,8 +126,10 @@ progress, [`docs/HANDOFF.md`](docs/HANDOFF.md).
   `ALAudio.dll`, `OpenGLDrv.dll` beyond its gamma ramp (the look is judged against `D3DDrv`).
   Never: `Editor.dll`, `Window.dll`'s code, the Glide, Metal and SGL drivers, `Setup.exe`, the
   GOG DLL, `RGalaxy.dll`.
-- **Mods**: any mod's DLLs are read as the game's are, when a need comes up, but GMDX: Augmented
-  Edition's, whose licence bars AI agents from its code
+- **Mods**: every mod is to play, none targeted, and no doc names one, but as a file, a class or
+  an ini's word the code goes by (the owner's, 2027-01-01). Any mod's DLLs are read as the game's
+  are, when a need comes up, but those of one whose licence bars AI agents from its code, which
+  the workspace's `reference/mods/README.md` names: a mod's licence is read first
   ([mods](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods)).
 - **DXController with every app**: dsgls's controller mod (GPLv3 or later) plays the game
   unless a profile's option says no. Its `DXController.u` is our fork's build
@@ -203,15 +205,11 @@ here and bugs.md's open ones in order: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 - **D3D11 to parity**: windows-x86_64's D3D11 device brought to the Vulkan device's picture
   and features, then offered by its launcher, its GPU probe naming the D3D11 adapter
   ([where it stands](https://github.com/JuggyMcNutty/DXEngine/blob/main/README.md#for-advanced-users)).
-- **Mods with no natives of their own**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended, and HX's co-op, are the original's by scripted runs, map by map, in menus, saves
-  and travel (DXEngine's `tools/dxcap/mods.sh`); next, each played a mission's length by hand.
-- **Revision and The Nameless Mod** (the owner's, 2026-12-29) play on linux-x86_64 and
-  windows-x86_64 as the original by scripted runs
+- **Mods**: those run so far are the original's by scripted runs, map by map, in menus, saves and
+  travel, on the desktops
   ([what was run](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods));
-  what is due, the owner's play by hand of each and then the other ports, memory and speed
-  with HDTP and New Vision measured there first, is
-  [`plans/revision-tnm.md`](plans/revision-tnm.md)'s.
+  what is due, play by hand, the other ports, and the native code of the mods not yet run, is
+  [`plans/mods.md`](plans/mods.md)'s.
 - **The Xbox 360 port**:
   - **By hand on the console**: a new game from DXLauncher's menu played there (the runs that
     reproduced its end at Liberty Island's start are within the title's memory: bugs.md

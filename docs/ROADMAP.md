@@ -22,12 +22,9 @@ An ID is an open item of [`bugs.md`](bugs.md).
 
 ## 2. Mods
 
-- **The ones with no natives**: The Zodiac, Hotel Carone, GMDX, Deus Ex Randomizer and
-  Transcended, and HX, are the original's by scripted runs of every map, their menus, saves
-  and travel. Next: each played a mission's length by hand.
-- **Revision and The Nameless Mod** play on the desktops, their maps, saves, menus and net play
-  as the original's by scripted runs. Next: each played by hand, then the other ports
-  ([`plans/revision-tnm.md`](../plans/revision-tnm.md)).
+- **Every mod is to play**, none targeted. Those run so far are the original's by scripted runs,
+  on the desktops. Next: play by hand, the other ports, and the native code of the mods not yet
+  run ([`plans/mods.md`](../plans/mods.md)).
 
 ## 3. The engine
 

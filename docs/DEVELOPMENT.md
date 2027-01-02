@@ -325,8 +325,8 @@ DXEngine's and dxlauncher's name the commits built and list what changed since t
 before them, commit by commit.
 
 The notes (the owner's, 2027-01-01) end with **Thanks**: each contributor since the last
-release, named as they name themselves, and what each gave, a pull request, a finding or a
-report. On mods they stay general, naming none.
+release, named as they name themselves, and what each gave, a pull request or a finding; the
+testers' own part of it is to come. On mods they stay general, naming none.
 
 A release always has words of its own (the owner's, 2026-12-20): `scripts/dx.sh check` fails,
 and CI's plan refuses the pins' push, where the pins bring code since the last release and

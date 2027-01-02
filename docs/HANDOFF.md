@@ -113,7 +113,7 @@ item below names its report.
   figures, the lip sync's lead timed on the console, the SDL3 mix loop, which the console alone
   builds.
 - **Sanitizer runs of a net game**: a listen server's map change, a client's join, a demo's
-  playback and an HX travel, the map's collection within its load (`E5`).
+  playback and a co-op travel, the map's collection within its load (`E5`).
 
 ### Upstream
 

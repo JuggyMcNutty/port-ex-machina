@@ -56,7 +56,7 @@ open item is said:
 | [LUI](#lui-the-launchers-screens-and-ui-kit) | the launchers' screens and UI kit | 4 |
 | [LPORT](#lport-the-launchers-ports-win32-portmasters-package-android-the-xbox-360-the-sysroots) | the launchers' ports (Win32, PortMaster's package, Android, the Xbox 360, the sysroots) | 11 |
 | [X](#x-the-harness-the-scripts-and-ci) | the harness, the scripts and CI | 3 |
-| [HX](#hx-hxs-game-on-dxengine) | HX's game on DXEngine: what `HX.dll` does that DXEngine does not yet | 0 |
+| [HX](#hx-the-co-op-game-of-hxdll) | the co-op game of `HX.dll`: what it does that DXEngine does not yet | 0 |
 
 ## D: for the owner
 
@@ -111,7 +111,7 @@ owner rules.
 | REN.79 | Fixed (DXEngine a09a2738; the launchers' c16bd12 and its picks), the choice between two GPUs' run due: no setting named the GPU the Vulkan device takes, the first after its sort, discrete first, whatever the system prefers (`DXGPU/src/vulkanbuilders.cpp`). `Settings.json`'s `RenderDevice` has `Device`, a GPU's name or a part of it: the GPU of that very name, else the first whose name holds it, the CPU driver never matched, one that matches none logged with the GPUs that are fit; Settings' Graphics page offers Automatic and each GPU the probe names (`vulkan-device` in the engine's `--version`). Run here, one GPU and llvmpipe: a part of its name takes it, a name none has and the CPU driver's are logged and the first taken. Two GPUs fit to draw, this machine has not. Every Vulkan port | On screen | Run due: a machine with two GPUs fit to draw: the GPU row lists both, and the log's `GPU taken` names the one chosen |
 | REN.96 | Housekeeping, not seen directly: the D3D11 device, which no launcher offers, has no handling of a device that is lost (`DXGI_ERROR_DEVICE_REMOVED` or `_RESET` from `Present` and from the device's calls: `RenderDevice/D3D11/`): the game's end naming the cause is the Vulkan and GL devices' alone (DXEngine 99889618). Part of D3D11's parity with the Vulkan device | Housekeeping, not seen directly | Read |
 | REN.105 | 02_NYC_Bar's dark walls are about one level of 255 brighter than the original's, before gamma, in two of four lockstep pictures: 7% and 15% of those shots' brightness. It is in the lighting: with the client's `NoLighting` on, the two engines' walls are within 3%, ours the darker. Not the detail textures, the volumetric light, the shiny surfaces, the coronas nor the per-zone span buffers (the build before them gives the same), and `D3DDrv` and `OpenGLDrv` agree. Cause not found | Two shots of one map | Run: `LockstepConsole`, `Shot=50` |
-| REN.106 | Under Revision's `RenderExt.dll` three actors count as drawn in one engine alone or at another tick: 02_NYC_BatteryPark's `TrashCan8` on the first tick in DXEngine, 15_Area51_Bunker's `Barrel15` from tick 314 in the original. With the game's own `Render.dll` in the original the can agrees, so that one is a difference of `RenderExt.dll`'s not yet read; the barrel's could not be tried so, the original stopping on that map. The third, 2.0's 05_NYC_UNATCOHQ's `plant40`, is last drawn a tick apart at tick 196, thought the same and not traced. Their `LastRenderTime` alone differs in 400 ticks | Three actors of three maps | Run: `LockstepConsole`, `LOCKSTEP_DRAWN` |
+| REN.106 | Under a mod's `RenderExt.dll` three actors count as drawn in one engine alone or at another tick: 02_NYC_BatteryPark's `TrashCan8` on the first tick in DXEngine, 15_Area51_Bunker's `Barrel15` from tick 314 in the original. With the game's own `Render.dll` in the original the can agrees, so that one is a difference of `RenderExt.dll`'s not yet read; the barrel's could not be tried so, the original stopping on that map. The third, 05_NYC_UNATCOHQ's `plant40`, is last drawn a tick apart at tick 196, thought the same and not traced. Their `LastRenderTime` alone differs in 400 ticks | Three actors of three maps | Run: `LockstepConsole`, `LOCKSTEP_DRAWN` |
 
 ## AUD: the audio
 
@@ -189,10 +189,10 @@ owner rules.
 | X.25 | Windows' tests under Wine hang now and then on CI's runner, to ctest's 600 s: in run 49951400031 `test_padmap` once its checks had passed (its `ok` printed, the process not ending) and `test_browser` after `wine client error:5c4: write: Bad file descriptor`, its connection to the Wine server gone; the run before, at the same pins, passed every test. The port's test step keeps its Wine server for the run (`wineserver -p 60`), so not the server's idle exit; what broke it is not known | -- | Read: run 49951400031's log. Run due: the Windows tests under Wine repeated on CI's runner until one hangs, the Wine server's own log kept (`WINEDEBUG=+server`) |
 | X.28 | The launcher's timed UI script of the controller wizard fails now and then on CI's runner, and with it the port's job and the release, until the job is run again: `test_ui_scripts_padwizard`'s `tests/ui/padwizard_pad_only.script` holds the pad's bottom face button 1.3 s for the wizard's own Skip, which the wizard counts at its frames, a second from the first frame that sees the button held (`src/screens/padwizard.c`, `HOLD_S`). A stall of the runner within a hold, longer than the 0.3 s to spare, lets the button go before a frame has counted the second: no Skip, the wizard a step behind the script, and at the script's end "expected settings Controller, padwizard is up". Seen in two releases' runs, each passing once its job was run again: linux-aarch64's job of run 50811825651 and windows-x86_64's host tests of run 52177313615, whose log shows the runner stalled 3 to 5 s three times within the script. The fix: the script's hold ends at the wizard's Skip, waited for with a limit, in the place of a time | -- | Read: both runs' first attempts, their jobs' annotations (`78/81 Test #74` and `78/80 Test #73: test_ui_scripts_padwizard ***Failed`) and the second's log: the hold begun at 22:04:22 let go at 22:04:23 with no Skip logged, the script's next line 5 s later, 4 Skips of the script's 5; `src/screens/padwizard.c`, the hold counted from the frame that first sees it |
 
-## HX: HX's game on DXEngine
+## HX: the co-op game of HX.dll
 
-What HX's `HX.dll` does that DXEngine does not yet, for the player's own HX
-([HX in NATIVES.md](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#mods);
+What `HX.dll` does that DXEngine does not yet, for the player's own copy of the mod
+([NATIVES.md](https://github.com/JuggyMcNutty/DXEngine/blob/main/docs/NATIVES.md#hxdll);
 [hx-dll.md](https://github.com/JuggyMcNutty/dx-reverse-info/blob/main/hx-dll.md)).
 
 | ID | What | Said in NATIVES.md | Proof |
@@ -258,7 +258,7 @@ What HX's `HX.dll` does that DXEngine does not yet, for the player's own HX
 | PHYS | One mass rule in two copies that differ: the buoyancy over the mass floored at 1 falling (`DXEngine/DXEngine/Packages/Engine/Actors/UActor_PhysFalling.cpp:113`), over the mass as it is walking (`UActor_PhysWalking.cpp:407`) | The original has the two rules itself: `physFalling` the mass floored at 1, `calcVelocity` the mass as it is (engine-dll.md, Moving); the walking copy's 1 for a mass of exactly 0 is a guard against 0/0, as its comment says |
 | VM | `Cross` of two vectors rounds each product to a float, where the original's x87 rounds once (`DXEngine/DXEngine/Native/NObject.cpp:378`) | Alike in both: `Nat6Console`'s cross products in a console's tick give the same values in both engines |
 | EXT | The Save Game screen opens with the new save's name field over the first save's name, the list's `lineSize` 0 before its first draw (`MenuScreenSaveGame.MoveEditControl`) | The new row is row 0 in both engines, the list newest first, so its field sits at y 1 in both whatever `lineSize` holds (`SaveEditConsole`); the `lineSize` itself is EXT.41 |
-| HX | HX's frame wait sleeps 1 ms while 1.5 ms or more is left, then spins: some 1 ms of busy CPU a frame, a dedicated server with no players too (`DXEngine/DXEngine/Engine.cpp:3786`) | HX's own behaviour (`HX.exe`), as NATIVES.md (Mods) says; it neither stops play nor loses data |
+| HX | The co-op game's frame wait sleeps 1 ms while 1.5 ms or more is left, then spins: some 1 ms of busy CPU a frame, a dedicated server with no players too (`DXEngine/DXEngine/Engine.cpp:3786`) | The original's own behaviour (`HX.exe`), as NATIVES.md (Mods) says; it neither stops play nor loses data |
 | ENG | DXEngine keeps a map's objects at each load, the memory a long game holds growing with it (a lead for ENG.62 the dxcap data sweep read) | Ten loads each of Liberty Island and Battery Park, each crossing a mission (`reload-fresh.txt`), linux-x86_64, 2026-11-22: the collection's survivors 42,233 to 42,235 on the island and 38,532 to 38,535 on Battery Park, resident 328.2 to 331.0 MB and 316.0 to 319.9 MB |
 | AUD | UBSan's "null pointer passed as argument 1" in libopenmpt's `FileDataMemory::Read` at a module song's load (`Thirdparty/openmpt/src/mpt/io_read/filedata_memory.hpp`; the sixth sweep's sanitizer runs) | A copy of no bytes into an empty vector, libopenmpt's own code as its upstream ships it: nothing is read or written |
 | ENG | On the Xbox 360 the travel from the intro warns `Accessed None` (`ThemeConsole`) | `MissionIntro.PreTravel`'s `Player`, None because the console's slow first frames (ENG.64) let the console's script travel before the intro's mission script began (no `InitStateMachine` line), so the intro had lowered no volume to put back |
@@ -286,7 +286,7 @@ What no sweep has read, by area: the next sweep's ground.
   load by DXEngine (`VM/NativeFunc.cpp:43-48`); `UMapProperty.cpp`, `UNameProperty.cpp`,
   `UStrProperty.cpp`, `UTextBuffer` and `UConst`; `VM/Iterator.cpp` from `ZoneActors` on.
 - **PKG:** `UModel`'s reads up to version 61 (`0x103acaa0`) and `0x103a9b20`'s element format;
-  Fire.dll's serializers' version tests; version 69 (Revision's 40 packages); Core's parse of a
+  Fire.dll's serializers' version tests; version 69 (a mod's 40 packages); Core's parse of a
   malformed GUID; the original server's answer to a `HAVE` of a newer generation; the original's
   failed join on screen against DXEngine's "Connection failed"; a slot's save of Liberty Island,
   7,985 KB in DXEngine against the original's 7,865 (`MissingSlotConsole`'s
@@ -386,5 +386,5 @@ What no sweep has read, by area: the next sweep's ground.
   (`src/core/finder_places_win32.c:48`); whether a profile named `con` or `aux` can be made on
   Windows; the Smart Pro's memory (3 GB in PortMaster's port README) by `free -m` on the
   device, the package's toolchain files and spruceOS's own scripts; `tests/*_win32.c`.
-- **Mods:** GMDX 9.0.3's own Liberty Island: `CrateUnbreakableMed9 fell out of the world!` in
-  DXEngine's run, where the game's island loses no crate; the original's run with GMDX not yet made.
+- **Mods:** one mod's own Liberty Island: `CrateUnbreakableMed9 fell out of the world!` in
+  DXEngine's run, where the game's island loses no crate; the original's run with that mod not yet made.
