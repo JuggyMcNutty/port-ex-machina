@@ -35,8 +35,8 @@
 # GitHub, its folder here deusex-launcher/: a link names it dxlauncher, or
 # deusex-launcher, which GitHub redirects to it. A link to a commit of one of
 # the four must name one its checkout has (the launcher's share one
-# repository); one to a repository itself, to its issues, to its releases or
-# to a file of its latest release, is taken as is, as is any link into another
+# repository); one to a repository itself, to its issues, to a pull request,
+# to its releases or to a file of its latest release, is taken as is, as is any link into another
 # repository of the owner's (the DXController fork), which has no checkout
 # here.
 #
@@ -223,7 +223,7 @@ check_url() {
         git -C "$clone" cat-file -e "$sha^{commit}" 2>/dev/null && return 0
         fail "NO COMMIT $doc:$line: $url"; return 1
     fi
-    if [[ "$rest" =~ ^[^/]+(/issues|/releases(/latest/download/[^/]+)?)?/?$ ]]; then
+    if [[ "$rest" =~ ^[^/]+(/issues|/pull/[0-9]+|/releases(/latest/download/[^/]+)?)?/?$ ]]; then
         return 0                            # the repository itself, its issues, releases, a latest file
     fi
     [[ "$rest" =~ ^[^/]+/(blob|tree)/([^/]+)/(.+)$ ]] || { fail "BAD LINK $doc:$line: $url"; return 1; }

@@ -296,7 +296,7 @@ adds:
 
   | Test | Skipped on a runner for want of |
   |---|---|
-  | `test_gamefiles`, `test_gamefiles_saves` | the game |
+  | `test_gamefiles`, `test_gamefiles_saves` | the game; the second a numbered save in its `Save` too (`Save0001`), a quick save not enough |
   | `test_ui_audio` | the game: its title music |
   | `test_installer_gog` | GOG's installer of the game |
   | `test_inno_corpus` | Inno Setup's own installers, which CI does not fetch |
@@ -323,6 +323,10 @@ written for each release and pushed with its pins; then a table of the downloads
 install steps; then a link to the comparison of each engine and launcher pin that moved.
 DXEngine's and dxlauncher's name the commits built and list what changed since the release
 before them, commit by commit.
+
+The notes (the owner's, 2027-01-01) end with **Thanks**: each contributor since the last
+release, named as they name themselves, and what each gave, a pull request, a finding or a
+report. On mods they stay general, naming none.
 
 A release always has words of its own (the owner's, 2026-12-20): `scripts/dx.sh check` fails,
 and CI's plan refuses the pins' push, where the pins bring code since the last release and

@@ -34,9 +34,9 @@ device stands is the devices' table in the branch's
     the release's package; that package's programs on the R36H and the Brick, beside the ones
     built here (their libraries, `DXEngine --version`, `dxl-cli --probe`); the engine's chain
     on Windows itself, on Android and on a firmware with no Vulkan loader.
-  - **Testers' runs due** of the release with the GL device's queue (DXEngine `51275d1e`): an
-    H700's rate, by Settings' Performance figures, whose OpenGL ES driver a player measured at 5
-    to 8 ms a write into a light map page (Ganimoth's patches, on an RG CubeXX); and an RG552
+  - **Testers' runs due** of the release with the GL device's queue (DXEngine `51275d1e`) and a
+    light maps' page going round three images (`79866996`, Knifethrower's, measured on an RG
+    CubeXX): the RG40XX-H's rate, by Settings' Performance figures; and an RG552
     under AmberELEC, its exFAT card's profile made and OpenGL ES found by the launcher's probe
     (dxlauncher `portmaster` `6d9adcf`).
   - **The owner's to rule**: whether the port asks for the `performance` governors itself
